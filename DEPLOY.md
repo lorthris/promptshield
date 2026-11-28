@@ -52,7 +52,7 @@ Deploy the files in `docs/` (or `web/`) to make the interactive sandbox public.
 
 1. Create a public repository on GitHub (using `gh repo create promptshield --public`).
 2. Push this repository to GitHub.
-3. In repository settings, set **Pages** to deploy from the `main` branch under the `/web` folder.
+3. In repository settings, set **Pages** to deploy from the `master` branch under the `/docs` folder.
 
 ## 4. When to Collect Money
 
