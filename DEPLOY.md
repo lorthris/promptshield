@@ -30,12 +30,7 @@ The product is published on Gumroad.
 
 ### Bank Setup on Gumroad
 
-To receive your money:
-
-1. Open your Gumroad dashboard and go to **Settings** -> **Payouts**.
-2. Select **Australia** as your country.
-3. Enter your Australian Bank State Branch (BSB) number and Account number.
-4. Complete the identity verification form required by Australian financial regulations.
+Open [Settings → Payments](https://gumroad.com/settings/payments) to check your payout method and verification status. For a new Australian bank payout setup, enter the bank details Gumroad requests and complete any outstanding verification steps.
 
 ## 3. Deploy the Web Showcase (Zero Cost)
 
@@ -56,8 +51,10 @@ Deploy the files in `docs/` (or `web/`) to make the interactive sandbox public.
 
 ## 4. When to Collect Money
 
-- **Gumroad Schedule:** Payouts occur automatically every Friday for balances above $10 USD.
-- **Deposit Method:** Direct electronic funds transfer into your Australian bank account.
+Gumroad's published rules, checked on 29 November 2026, list Wednesday as the day it sends Australian bank payouts in AUD. The standard minimum is US$100. Sellers can choose weekly, monthly or quarterly payouts, set a higher threshold or pause payouts. Bank processing can take another two to seven business days. [Gumroad payout guide](https://gumroad.com/help/article/13-getting-paid)
+
+The PromptShield seller settings are unverified. Before budgeting for a deposit, check the method, currency, frequency and minimum in **Settings → Payments**. After account review, the [Payouts dashboard](https://gumroad.com/payouts) shows the scheduled date. Confirm receipt against the bank deposit.
+
 - **Taxes:** The Merchant of Record automatically collects and remits goods and services tax (GST) and international value-added tax (VAT).
 
 ## 5. Traffic and Distribution
