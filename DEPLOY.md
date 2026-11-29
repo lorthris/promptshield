@@ -51,9 +51,11 @@ Deploy the files in `docs/` (or `web/`) to make the interactive sandbox public.
 
 ## 4. When to Collect Money
 
-Gumroad's published rules, checked on 29 November 2026, list Wednesday as the day it sends Australian bank payouts in AUD. The standard minimum is US$100. Sellers can choose weekly, monthly or quarterly payouts, set a higher threshold or pause payouts. Bank processing can take another two to seven business days. [Gumroad payout guide](https://gumroad.com/help/article/13-getting-paid)
+On 29 November 2026, the PromptShield account owner confirmed a weekly payout schedule and a minimum threshold of $100. The owner did not confirm the threshold currency, payout method or deposit currency.
 
-The PromptShield seller settings are unverified. Before budgeting for a deposit, check the method, currency, frequency and minimum in **Settings → Payments**. After account review, the [Payouts dashboard](https://gumroad.com/payouts) shows the scheduled date. Confirm receipt against the bank deposit.
+Gumroad's published rules, checked the same day, list a standard minimum of US$100. For Australian bank payouts, Gumroad sends AUD on Wednesday and the bank can take another two to seven business days to credit the deposit. [Gumroad payout guide](https://gumroad.com/help/article/13-getting-paid)
+
+Before budgeting for a deposit, check the current settings in **Settings → Payments**. After account review, the [Payouts dashboard](https://gumroad.com/payouts) shows the scheduled date. Confirm receipt against the bank deposit.
 
 - **Taxes:** The Merchant of Record automatically collects and remits goods and services tax (GST) and international value-added tax (VAT).
 
