@@ -103,20 +103,20 @@
   "conditional_artifacts": [],
   "coverage": {
     "access_counts": {
-      "content": 59,
+      "content": 62,
       "metadata": 1
     },
-    "path_count": 60,
+    "path_count": 63,
     "provenance": "derived from inventory.manifest; no test execution claim",
     "role_counts": {
-      "documentation": 13,
+      "documentation": 15,
       "generated": 5,
-      "source": 39,
+      "source": 40,
       "test": 5
     },
     "tracking_counts": {
       "intended": 1,
-      "tracked": 59
+      "tracked": 62
     }
   },
   "domain_relationships": [
@@ -275,6 +275,51 @@
         },
         "roles": [
           "source"
+        ],
+        "tracking": "tracked"
+      },
+      ".github/ISSUE_TEMPLATE/config.yml": {
+        "access": "content",
+        "kind": "file",
+        "owner": "governance.ci",
+        "policy": {
+          "basis": "authored inventory rule",
+          "index_excluded": false,
+          "inventory_excluded": false,
+          "rule": "inventory.2"
+        },
+        "roles": [
+          "source"
+        ],
+        "tracking": "tracked"
+      },
+      ".github/ISSUE_TEMPLATE/defect.md": {
+        "access": "content",
+        "kind": "file",
+        "owner": "governance.ci",
+        "policy": {
+          "basis": "authored inventory rule",
+          "index_excluded": false,
+          "inventory_excluded": false,
+          "rule": "inventory.2"
+        },
+        "roles": [
+          "documentation"
+        ],
+        "tracking": "tracked"
+      },
+      ".github/ISSUE_TEMPLATE/improvement.md": {
+        "access": "content",
+        "kind": "file",
+        "owner": "governance.ci",
+        "policy": {
+          "basis": "authored inventory rule",
+          "index_excluded": false,
+          "inventory_excluded": false,
+          "rule": "inventory.2"
+        },
+        "roles": [
+          "documentation"
         ],
         "tracking": "tracked"
       },
@@ -1154,6 +1199,9 @@
     "path_index": {
       ".editorconfig": "project.boundary",
       ".gitattributes": "project.boundary",
+      ".github/ISSUE_TEMPLATE/config.yml": "governance.ci",
+      ".github/ISSUE_TEMPLATE/defect.md": "governance.ci",
+      ".github/ISSUE_TEMPLATE/improvement.md": "governance.ci",
       ".github/workflows/publish.yml": "governance.ci",
       ".github/workflows/security.yml": "governance.ci",
       ".gitignore": "project.boundary",
@@ -1216,8 +1264,8 @@
   "metadata": {
     "generated_by": "scripts/project_map.py",
     "generation_command": "python scripts/project_map.py build",
-    "inventory_path_sha256": "c54441a40196c123bc61bce7cc5313a0e824625665aa0a910e11391110ec27fd",
-    "source_sha256": "2aaf05934bc57620a1c7899fc41a5581284df79eaa898a79e3779c1680177342"
+    "inventory_path_sha256": "a5f38b5941a78c831e553b7252232bf4195d3de436ff1f05e0c20de223d8c8c4",
+    "source_sha256": "f3407ecb14d4ef3e177108eff094a550db8209d658303c433d1a468bdbeea1cf"
   },
   "nodes": [
     {
@@ -1488,36 +1536,42 @@
       "confidence": null,
       "coverage": {
         "access_counts": {
-          "content": 2
+          "content": 5
         },
-        "path_count": 2,
+        "path_count": 5,
         "provenance": "derived from inventory.manifest; no test execution claim",
         "role_counts": {
-          "source": 2
+          "documentation": 2,
+          "source": 3
         },
         "tracking_counts": {
-          "tracked": 2
+          "tracked": 5
         }
       },
       "domain": "domain.operations",
       "evidence": [
         {
-          "claim": "Repository evidence for ci workflows.",
-          "locator": "# PromptShield",
-          "path": "README.md"
+          "claim": "Runs the verification gate on pushes and pull requests.",
+          "locator": "name: PromptShield Security CI",
+          "path": ".github/workflows/security.yml"
+        },
+        {
+          "claim": "Prompts bug reporters for evidence, impact and a completion check.",
+          "locator": "name: Defect",
+          "path": ".github/ISSUE_TEMPLATE/defect.md"
         }
       ],
       "id": "governance.ci",
       "incoming_relationships": [
         "relation.2"
       ],
-      "inventory_count": 2,
+      "inventory_count": 5,
       "lifecycle": {
         "governance": "not_applicable",
         "implementation": "implemented",
         "operation": "conditional"
       },
-      "name": "CI workflows",
+      "name": "GitHub workflows and issue templates",
       "outgoing_relationships": [],
       "paths": [
         ".github"
@@ -1525,7 +1579,7 @@
       "phases": [],
       "plans": [],
       "prerequisites": [],
-      "purpose": "CI workflows.",
+      "purpose": "Runs repository checks and provides forms for reporting bugs and proposing features.",
       "rationale": null,
       "tags": [],
       "type": "component"
@@ -2348,9 +2402,9 @@
       "classification": "current",
       "evidence": [
         {
-          "claim": "Repository evidence for ci workflows.",
-          "locator": "# PromptShield",
-          "path": "README.md"
+          "claim": "The repository defines its security checks in a GitHub Actions workflow.",
+          "locator": "name: PromptShield Security CI",
+          "path": ".github/workflows/security.yml"
         }
       ],
       "id": "relation.2",
@@ -2788,9 +2842,9 @@
     "by_type": {
       "component": 19
     },
-    "inventory_paths": 59,
+    "inventory_paths": 62,
     "legacy_paths": 0,
-    "mapped_nonlegacy_paths": 59,
+    "mapped_nonlegacy_paths": 62,
     "nodes": 19,
     "relationships": 30
   },

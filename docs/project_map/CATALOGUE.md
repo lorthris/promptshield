@@ -46,9 +46,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 60 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 59
-- Non-legacy content ownership projection paths: 59
+- Complete manifest paths: 63 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 62
+- Non-legacy content ownership projection paths: 62
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -95,7 +95,7 @@ Operations components.
 | --- | --- | --- | --- | --- | --- |
 | `governance.map` Authored map and generated navigation | component | `current` | `implemented/conditional/not_applicable` | none | Authored map and generated navigation. |
 | `quality.tests` Automated verification | component | `current` | `implemented/conditional/not_applicable` | none | Own shared test fixtures and tests whose component targets have no authored association. |
-| `governance.ci` CI workflows | component | `current` | `implemented/conditional/not_applicable` | none | CI workflows. |
+| `governance.ci` GitHub workflows and issue templates | component | `current` | `implemented/conditional/not_applicable` | none | Runs repository checks and provides forms for reporting bugs and proposing features. |
 | `quality.tests.interface_cli` Tests for Command-line interface | component | `current` | `implemented/conditional/not_applicable` | none | Test only the component contracts named by the source imports and assertions. |
 | `quality.tests.interface_cli-interface_clipboard` Tests for Command-line interface, Local clipboard sanitisation | component | `current` | `implemented/conditional/not_applicable` | none | Test only the component contracts named by the source imports and assertions. |
 | `quality.tests.engine_guard` Tests for Prompt injection checks | component | `current` | `implemented/conditional/not_applicable` | none | Test only the component contracts named by the source imports and assertions. |
@@ -285,7 +285,7 @@ component identifier finds what it depends on and what depends on it.
 - tests from `quality.tests.interface_cli-interface_clipboard` (current): tests
 - tests from `quality.tests.interface_cli` (current): tests
 
-### `governance.ci` CI workflows
+### `governance.ci` GitHub workflows and issue templates
 
 - contains from `project.boundary` (current): Repository component
 
@@ -378,7 +378,7 @@ directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 - `engine.detector` (1): promptshield/ (1)
 - `engine.guard` (1): promptshield/ (1)
 - `engine.redactor` (1): promptshield/ (1)
-- `governance.ci` (2): .github/workflows/ (2)
+- `governance.ci` (5): .github/ISSUE_TEMPLATE/ (3), .github/workflows/ (2)
 - `governance.map` (7): docs/project_map/ (6), scripts/ (1)
 - `interface.cli` (2): promptshield/ (2)
 - `interface.clipboard` (1): promptshield/ (1)

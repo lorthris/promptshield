@@ -138,8 +138,8 @@
     },
     {
       "id": "governance.ci",
-      "name": "CI workflows",
-      "purpose": "CI workflows.",
+      "name": "GitHub workflows and issue templates",
+      "purpose": "Runs repository checks and provides forms for reporting bugs and proposing features.",
       "type": "component",
       "domain": "domain.operations",
       "classification": "current",
@@ -153,9 +153,14 @@
       ],
       "evidence": [
         {
-          "path": "README.md",
-          "locator": "# PromptShield",
-          "claim": "Repository evidence for ci workflows."
+          "path": ".github/workflows/security.yml",
+          "locator": "name: PromptShield Security CI",
+          "claim": "Runs the verification gate on pushes and pull requests."
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/defect.md",
+          "locator": "name: Defect",
+          "claim": "Prompts bug reporters for evidence, impact and a completion check."
         }
       ],
       "phases": [],
@@ -644,9 +649,9 @@
       "label": "Repository component",
       "evidence": [
         {
-          "path": "README.md",
-          "locator": "# PromptShield",
-          "claim": "Repository evidence for ci workflows."
+          "path": ".github/workflows/security.yml",
+          "locator": "name: PromptShield Security CI",
+          "claim": "The repository defines its security checks in a GitHub Actions workflow."
         }
       ]
     },
