@@ -11,21 +11,22 @@ Local secret and PII detection, deterministic redaction, prompt injection checks
 
 ## Ask the map first
 
-One command answers each question in a few hundred tokens, from the committed map
-and a live index of the working tree. Run it before you search, edit or close a defect.
+Run a lookup before searching, editing or closing a defect. The commands below
+combine the committed map with a live index of the checkout. Check warnings for
+missing or stale evidence. Related tests do not prove coverage.
 
 | Question | Command |
 | --- | --- |
-| Who owns this file, what tests and cites it, is it one of a class? | `python scripts/project_map.py q <path>` |
-| Where else does this defect live? | `python scripts/project_map.py class <path or symbol>` |
-| Which tests exercise this file? | `python scripts/project_map.py tests <path>` |
-| What else moves when this changes? | `python scripts/project_map.py impact <path>` |
+| Who owns this file and which tests and references link to it? | `python scripts/project_map.py q <path>` |
+| Which related code needs checking for the same defect? | `python scripts/project_map.py class <path or symbol>` |
+| Which tests relate to this file? | `python scripts/project_map.py tests <path>` |
+| Which callers and components could a change affect? | `python scripts/project_map.py impact <path>` |
 | Where is this function defined and used? | `python scripts/project_map.py q <symbol>` |
-| How many places do this, and whose are they? | `python scripts/project_map.py grep <regex>` |
+| Which tracked files match this pattern and who owns them? | `python scripts/project_map.py grep <regex>` |
 | What does this component do and depend on? | `python scripts/project_map.py q <component id>` |
 | Which doc section, component or file covers a topic? | `python scripts/project_map.py q <words>` |
 | Who owns this directory? | `python scripts/project_map.py q <directory>/` |
-| Every command on one card | `python scripts/project_map.py brief` |
+| Which live lookup should I use? | `python scripts/project_map.py brief` |
 
 ## Orientation
 
