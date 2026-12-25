@@ -1048,7 +1048,9 @@ class TestCLI(unittest.TestCase):
     def test_action_fails_when_the_scanner_cannot_load(self):
         self.write("c.txt", "public notes")
         self.assertEqual(self.run_action("c.txt", "false").returncode, 0)
-        run = self.run_action("c.txt", "false", self.temp_dir / "nothing")
+        # A missing folder would fall back to an installed promptshield.
+        self.write("broken/promptshield/__init__.py", "raise ImportError")
+        run = self.run_action("c.txt", "false", self.temp_dir / "broken")
         self.assertNotEqual(run.returncode, 0, run.stdout)
 
     @unittest.skipUnless(os.name == "posix" and sys.version_info >= (3, 11), "needs bash and -P")
