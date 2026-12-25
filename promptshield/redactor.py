@@ -9,6 +9,22 @@ from typing import Dict, List, Optional
 from promptshield.detector import Detector, Finding
 
 
+class SessionError(Exception):
+    """A session or mapping file cannot be read or written, or holds no token mapping."""
+
+
+def read_mapping(path: Path) -> Dict[str, str]:
+    """Read a pseudonym-to-value JSON file, raising SessionError if it cannot be used."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            mapping = json.load(f)
+    except (OSError, ValueError) as e:
+        raise SessionError(f"Cannot read token mapping {path}: {e}") from e
+    if not isinstance(mapping, dict) or not all(isinstance(v, str) for v in mapping.values()):
+        raise SessionError(f"Not a token mapping: {path}")
+    return mapping
+
+
 @dataclass
 class RedactionResult:
     """Result of a redaction operation."""
@@ -111,25 +127,20 @@ class Redactor:
         return restored_text
 
     def _save_session(self, session_id: str, mapping: Dict[str, str]) -> None:
-        self.session_dir.mkdir(parents=True, exist_ok=True)
         session_file = self.session_dir / f"{session_id}.json"
-        existing = {}
-        if session_file.exists():
-            try:
-                with open(session_file, "r", encoding="utf-8") as f:
-                    existing = json.load(f)
-            except Exception:
-                existing = {}
+        existing = self._load_session(session_id)
         existing.update(mapping)
-        with open(session_file, "w", encoding="utf-8") as f:
-            json.dump(existing, f, indent=2)
+        try:
+            self.session_dir.mkdir(parents=True, exist_ok=True)
+            with open(session_file, "w", encoding="utf-8") as f:
+                json.dump(existing, f, indent=2)
+        except OSError as e:
+            raise SessionError(f"Cannot write session {session_file}: {e}") from e
 
     def _load_session(self, session_id: str) -> Dict[str, str]:
-        session_file = self.session_dir / f"{session_id}.json"
-        if not session_file.exists():
-            return {}
         try:
-            with open(session_file, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return {}
+            return read_mapping(self.session_dir / f"{session_id}.json")
+        except SessionError as e:
+            if isinstance(e.__cause__, FileNotFoundError):
+                return {}
+            raise

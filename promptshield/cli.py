@@ -5,21 +5,85 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple, Union
 
-from promptshield.detector import Detector
-from promptshield.guard import PromptGuard
-from promptshield.redactor import Redactor
+from promptshield.detector import Detector, Finding
+from promptshield.guard import GuardResult, PromptGuard
+from promptshield.redactor import Redactor, SessionError, read_mapping
+
+SCAN_EXTENSIONS = frozenset(
+    {
+        ".py",
+        ".js",
+        ".ts",
+        ".jsx",
+        ".tsx",
+        ".json",
+        ".yaml",
+        ".yml",
+        ".md",
+        ".txt",
+        ".env",
+        ".sh",
+        ".bash",
+        ".ps1",
+        ".toml",
+        ".ini",
+        ".cfg",
+        ".sql",
+        ".html",
+        ".tfvars",
+        ".pem",
+        ".key",
+    }
+)
+
+# Files that hold secrets by design and have no extension in the list above.
+SECRET_FILE_NAMES = frozenset(
+    {
+        ".env",
+        ".envrc",
+        ".npmrc",
+        ".pypirc",
+        ".netrc",
+        "_netrc",
+        ".git-credentials",
+        "credentials",
+        "id_rsa",
+        "id_dsa",
+        "id_ecdsa",
+        "id_ed25519",
+    }
+)
 
 
-def get_stdin_or_file_content(path_arg: Optional[str]) -> str:
-    """Read content from named file or standard input."""
+def is_scanned_in_folder(name: str) -> bool:
+    """Tell whether a folder scan reads a file of this name."""
+    name = name.lower()
+    return (
+        name in SECRET_FILE_NAMES
+        or name.startswith(".env.")
+        or Path(name).suffix in SCAN_EXTENSIONS
+    )
+
+
+def report_unreadable(path: str, error: OSError) -> None:
+    """Name a path that could not be read on standard error."""
+    sys.stderr.write(f"Error: Cannot read {path}: {error.strerror or error}\n")
+
+
+def read_input(path_arg: Optional[str]) -> Optional[str]:
+    """Read a file or standard input, or name a path that cannot be read and return None."""
     if path_arg and path_arg != "-":
         target = Path(path_arg)
-        if not target.exists():
-            sys.stderr.write(f"Error: File not found: {path_arg}\n")
-            sys.exit(2)
-        return target.read_text(encoding="utf-8", errors="replace")
+        try:
+            if not target.exists():
+                sys.stderr.write(f"Error: File not found: {path_arg}\n")
+                return None
+            return target.read_text(encoding="utf-8", errors="replace")
+        except OSError as e:
+            report_unreadable(path_arg, e)
+            return None
     if sys.stdin.isatty():
         sys.stderr.write(
             "PromptShield: Reading from standard input (Ctrl+Z and Enter to complete)...\n"
@@ -27,143 +91,166 @@ def get_stdin_or_file_content(path_arg: Optional[str]) -> str:
     return sys.stdin.read()
 
 
-def cmd_scan(args: argparse.Namespace) -> int:
-    """Scan input and report detected sensitive findings."""
-    detector = Detector(check_entropy=not args.no_entropy)
+def get_stdin_or_file_content(path_arg: Optional[str]) -> str:
+    """Read content from named file or standard input, exiting 2 if it cannot be read."""
+    content = read_input(path_arg)
+    if content is None:
+        sys.exit(2)
+    return content
 
-    # Check if target is a directory
-    if args.file and args.file != "-":
-        target = Path(args.file)
-        if not target.exists():
-            sys.stderr.write(f"Error: Path not found: {args.file}\n")
-            return 2
-        if target.is_dir():
-            files_to_scan = []
-            skip_dirs = {
-                ".git",
-                "__pycache__",
-                "venv",
-                ".venv",
-                "env",
-                "node_modules",
-                "dist_output",
-                ".idea",
-                ".vscode",
-            }
-            for root, dirs, files in os.walk(target):
-                dirs[:] = [d for d in dirs if d not in skip_dirs]
-                for f in files:
-                    ext = Path(f).suffix.lower()
-                    if ext in [
-                        ".py",
-                        ".js",
-                        ".ts",
-                        ".jsx",
-                        ".tsx",
-                        ".json",
-                        ".yaml",
-                        ".yml",
-                        ".md",
-                        ".txt",
-                        ".env",
-                        ".sh",
-                        ".bash",
-                        ".ps1",
-                        ".toml",
-                        ".ini",
-                        ".cfg",
-                        ".sql",
-                        ".html",
-                    ]:
-                        files_to_scan.append(Path(root) / f)
 
-            all_results = {}
-            total_findings = 0
-            for p in files_to_scan:
-                try:
-                    content = p.read_text(encoding="utf-8", errors="replace")
-                    findings = detector.scan(content)
-                    if findings:
-                        total_findings += len(findings)
-                        all_results[str(p)] = findings
-                except Exception:
-                    continue
+def detector_for(path: Path, detector: Detector) -> Detector:
+    # A certificate in a .pem file is high-entropy text, so only signatures judge it.
+    return Detector(check_entropy=False) if path.suffix.lower() == ".pem" else detector
 
-            if args.json:
-                json_out = {
-                    file_path: [
-                        {
-                            "category": f.category,
-                            "rule_name": f.rule_name,
-                            "value_masked": f.value[:4] + "..." + f.value[-4:]
-                            if len(f.value) > 8
-                            else "***",
-                            "start": f.start,
-                            "end": f.end,
-                            "confidence": f.confidence,
-                        }
-                        for f in findings
-                    ]
-                    for file_path, findings in all_results.items()
-                }
-                sys.stdout.write(json.dumps(json_out, indent=2) + "\n")
-            else:
-                if total_findings == 0:
+
+def findings_to_json(findings: List[Finding]) -> List[Dict[str, object]]:
+    return [
+        {
+            "category": f.category,
+            "rule_name": f.rule_name,
+            "value_masked": f.value[:4] + "..." + f.value[-4:] if len(f.value) > 8 else "***",
+            "start": f.start,
+            "end": f.end,
+            "confidence": f.confidence,
+        }
+        for f in findings
+    ]
+
+
+def scan_folder(
+    name: str, detector: Detector, as_json: bool
+) -> Tuple[int, Dict[str, List[Dict[str, object]]]]:
+    """Scan a folder, returning the exit code and the JSON findings by file."""
+    files_to_scan = []
+    unreadable: List[Tuple[str, OSError]] = []
+    skip_dirs = {
+        ".git",
+        "__pycache__",
+        "venv",
+        ".venv",
+        "env",
+        "node_modules",
+        "dist_output",
+        ".idea",
+        ".vscode",
+    }
+    # Without onerror, os.walk drops a folder it cannot list and says nothing.
+    for root, dirs, files in os.walk(
+        Path(name), onerror=lambda e: unreadable.append((e.filename, e))
+    ):
+        dirs[:] = [d for d in dirs if d not in skip_dirs]
+        for f in files:
+            if is_scanned_in_folder(f):
+                files_to_scan.append(Path(root) / f)
+
+    all_results = {}
+    total_findings = 0
+    scanned = 0
+    for p in files_to_scan:
+        try:
+            content = p.read_text(encoding="utf-8", errors="replace")
+        except OSError as e:
+            unreadable.append((str(p), e))
+            continue
+        scanned += 1
+        findings = detector_for(p, detector).scan(content)
+        if findings:
+            total_findings += len(findings)
+            all_results[str(p)] = findings
+
+    for path, error in unreadable:
+        report_unreadable(path, error)
+    status = 2 if unreadable else 1 if total_findings else 0
+
+    if not as_json:
+        if total_findings:
+            sys.stdout.write(
+                f"Found {total_findings} sensitive item(s) across {len(all_results)} file(s):\n\n"
+            )
+            for file_path, findings in all_results.items():
+                sys.stdout.write(f"--- {file_path} ({len(findings)} findings) ---\n")
+                for f in findings:
+                    preview = f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
                     sys.stdout.write(
-                        f"Clean: Scanned {len(files_to_scan)} file(s) in {args.file}. No sensitive credentials detected.\n"
+                        f"  {f.category:<12} {f.rule_name:<24} {f.confidence:<8.2f} {preview}\n"
                     )
-                    return 0
+                sys.stdout.write("\n")
+        elif not unreadable:
+            sys.stdout.write(
+                f"Clean: Scanned {scanned} file(s) in {name}. No sensitive credentials detected.\n"
+            )
 
-                sys.stdout.write(
-                    f"Found {total_findings} sensitive item(s) across {len(all_results)} file(s):\n\n"
-                )
-                for file_path, findings in all_results.items():
-                    sys.stdout.write(f"--- {file_path} ({len(findings)} findings) ---\n")
-                    for f in findings:
-                        preview = (
-                            f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
-                        )
-                        sys.stdout.write(
-                            f"  {f.category:<12} {f.rule_name:<24} {f.confidence:<8.2f} {preview}\n"
-                        )
-                    sys.stdout.write("\n")
+    return status, {path: findings_to_json(found) for path, found in all_results.items()}
 
-            return 1 if total_findings > 0 else 0
 
-    content = get_stdin_or_file_content(args.file)
+def scan_path(
+    path: Optional[str], detector: Detector, as_json: bool
+) -> Tuple[int, Union[list, dict, None]]:
+    """Scan one folder, file or standard input, returning the exit code and JSON value."""
+    if path and path != "-":
+        target = Path(path)
+        try:
+            exists = target.exists()
+            is_folder = exists and target.is_dir()
+        except OSError as e:
+            report_unreadable(path, e)
+            return 2, None
+        if not exists:
+            sys.stderr.write(f"Error: Path not found: {path}\n")
+            return 2, None
+        if is_folder:
+            return scan_folder(path, detector, as_json)
+        detector = detector_for(target, detector)
+
+    content = read_input(path)
+    if content is None:
+        return 2, None
     findings = detector.scan(content)
 
-    if args.json:
-        result = [
-            {
-                "category": f.category,
-                "rule_name": f.rule_name,
-                "value_masked": f.value[:4] + "..." + f.value[-4:] if len(f.value) > 8 else "***",
-                "start": f.start,
-                "end": f.end,
-                "confidence": f.confidence,
-            }
-            for f in findings
-        ]
-        sys.stdout.write(json.dumps(result, indent=2) + "\n")
-    else:
+    if not as_json:
         if not findings:
             sys.stdout.write("Clean: No sensitive credentials or PII detected.\n")
-            return 0
-
-        sys.stdout.write(f"Found {len(findings)} sensitive item(s):\n\n")
-        sys.stdout.write(
-            f"{'Category':<12} {'Rule':<24} {'Confidence':<12} {'Offset':<12} {'Sample'}\n"
-        )
-        sys.stdout.write("-" * 75 + "\n")
-        for f in findings:
-            preview = f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
+        else:
+            sys.stdout.write(f"Found {len(findings)} sensitive item(s):\n\n")
             sys.stdout.write(
-                f"{f.category:<12} {f.rule_name:<24} {f.confidence:<12.2f} {f.start:<12} {preview}\n"
+                f"{'Category':<12} {'Rule':<24} {'Confidence':<12} {'Offset':<12} {'Sample'}\n"
             )
-        sys.stdout.write("\n")
+            sys.stdout.write("-" * 75 + "\n")
+            for f in findings:
+                preview = f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
+                sys.stdout.write(
+                    f"{f.category:<12} {f.rule_name:<24} {f.confidence:<12.2f} {f.start:<12} {preview}\n"
+                )
+            sys.stdout.write("\n")
 
-    return 1 if findings else 0
+    return 1 if findings else 0, findings_to_json(findings)
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    """Scan inputs and report detected sensitive findings."""
+    detector = Detector(check_entropy=not args.no_entropy)
+    several = len(args.files) > 1
+    statuses = []
+    document: Union[list, dict, None] = {} if several else None
+
+    # A repeated "-" would read a drained stdin and report it clean.
+    for path in list(dict.fromkeys(args.files)) or [None]:
+        if several and not args.json:
+            sys.stdout.write(f"==> {path} <==\n")
+        status, value = scan_path(path, detector, args.json)
+        statuses.append(status)
+        if not several:
+            document = value
+        elif isinstance(value, dict):
+            document.update(value)
+        elif value is not None:
+            document[path] = value
+
+    if args.json and document is not None:
+        sys.stdout.write(json.dumps(document, indent=2) + "\n")
+
+    return max(statuses)
 
 
 def cmd_redact(args: argparse.Namespace) -> int:
@@ -207,11 +294,10 @@ def cmd_restore(args: argparse.Namespace) -> int:
     mapping_dict = None
     if args.mapping:
         map_path = Path(args.mapping)
-        if not map_path.exists():
+        if not os.path.exists(map_path):
             sys.stderr.write(f"Error: Mapping file not found: {args.mapping}\n")
             return 2
-        with open(map_path, "r", encoding="utf-8") as f:
-            mapping_dict = json.load(f)
+        mapping_dict = read_mapping(map_path)
 
     restored = redactor.restore(content, session_id=args.session, mapping=mapping_dict)
 
@@ -240,7 +326,7 @@ def cmd_install_hook(args: argparse.Namespace) -> int:
 echo "[PromptShield] Scanning staged files for secrets and PII..."
 
 # Scan git diff of staged changes
-DIFF=$(git diff --cached)
+DIFF=$(git diff --cached) || exit 1
 if [ -z "$DIFF" ]; then
     exit 0
 fi
@@ -264,40 +350,61 @@ exit 0
     return 0
 
 
-def cmd_guard(args: argparse.Namespace) -> int:
-    """Analyze prompt for injection attacks, jailbreaks, and leaks."""
-    guard = PromptGuard(threshold=args.threshold)
-    content = get_stdin_or_file_content(args.file)
-    result = guard.scan(content)
-
-    if args.json:
-        sys.stdout.write(json.dumps(result.to_dict(), indent=2) + "\n")
+def write_guard_verdict(result: GuardResult, args: argparse.Namespace) -> None:
+    if result.is_safe:
+        sys.stdout.write(
+            f"Clean: Prompt passed guard inspection (Threat Score: {result.threat_score}/100, Level: {result.threat_level.value.upper()})\n"
+        )
     else:
-        if result.is_safe:
-            sys.stdout.write(
-                f"Clean: Prompt passed guard inspection (Threat Score: {result.threat_score}/100, Level: {result.threat_level.value.upper()})\n"
-            )
+        sys.stdout.write(
+            f"Threat Detected: Level {result.threat_level.value.upper()} (Score: {result.threat_score}/100, Threshold: {args.threshold})\n\n"
+        )
+        sys.stdout.write(f"{'Category':<22} {'Score':<8} {'Offset':<12} {'Description'}\n")
+        sys.stdout.write("-" * 75 + "\n")
+        for f in result.findings:
+            sys.stdout.write(f"{f.category.value:<22} {f.score:<8} {f.start:<12} {f.description}\n")
+        sys.stdout.write("\n")
+
+    if args.sanitize:
+        if args.out:
+            Path(args.out).write_text(result.sanitized_prompt, encoding="utf-8")
+            sys.stdout.write(f"Wrote sanitised prompt to {args.out}\n")
         else:
-            sys.stdout.write(
-                f"Threat Detected: Level {result.threat_level.value.upper()} (Score: {result.threat_score}/100, Threshold: {args.threshold})\n\n"
-            )
-            sys.stdout.write(f"{'Category':<22} {'Score':<8} {'Offset':<12} {'Description'}\n")
-            sys.stdout.write("-" * 75 + "\n")
-            for f in result.findings:
-                sys.stdout.write(
-                    f"{f.category.value:<22} {f.score:<8} {f.start:<12} {f.description}\n"
-                )
-            sys.stdout.write("\n")
+            sys.stdout.write("--- Sanitised Prompt ---\n")
+            sys.stdout.write(result.sanitized_prompt + "\n")
 
-        if args.sanitize:
-            if args.out:
-                Path(args.out).write_text(result.sanitized_prompt, encoding="utf-8")
-                sys.stdout.write(f"Wrote sanitised prompt to {args.out}\n")
-            else:
-                sys.stdout.write("--- Sanitised Prompt ---\n")
-                sys.stdout.write(result.sanitized_prompt + "\n")
 
-    return 0 if result.is_safe else 1
+def cmd_guard(args: argparse.Namespace) -> int:
+    """Analyse prompts for injection attacks, jailbreaks, and leaks."""
+    several = len(args.files) > 1
+    if several and (args.sanitize or args.out):
+        sys.stderr.write(
+            "Error: --sanitise and --out write one text, so they take only one input path.\n"
+        )
+        return 2
+
+    guard = PromptGuard(threshold=args.threshold)
+    status = 0
+    documents = {}
+    for path in list(dict.fromkeys(args.files)) or [None]:
+        if several and not args.json:
+            sys.stdout.write(f"==> {path} <==\n")
+        content = read_input(path)
+        if content is None:
+            status = 2
+            continue
+        result = guard.scan(content)
+        status = max(status, 0 if result.is_safe else 1)
+        if args.json:
+            documents[path] = result.to_dict()
+        else:
+            write_guard_verdict(result, args)
+
+    if args.json and (several or documents):
+        document = documents if several else next(iter(documents.values()))
+        sys.stdout.write(json.dumps(document, indent=2) + "\n")
+
+    return status
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -309,7 +416,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # scan
     p_scan = subparsers.add_parser("scan", help="Scan text or file for secrets and PII")
-    p_scan.add_argument("file", nargs="?", default=None, help="File to scan (or standard input)")
+    p_scan.add_argument(
+        "files", nargs="*", metavar="file", help="Files or folders to scan (or standard input)"
+    )
     p_scan.add_argument("--json", action="store_true", help="Output findings as structured JSON")
     p_scan.add_argument(
         "--no-entropy", action="store_true", help="Disable Shannon entropy heuristic"
@@ -378,7 +487,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "guard", help="Scan prompt for injections, jailbreaks, and leaks"
     )
     p_guard.add_argument(
-        "file", nargs="?", default=None, help="File to analyze (or standard input)"
+        "files", nargs="*", metavar="file", help="Files to analyse (or standard input)"
     )
     p_guard.add_argument(
         "--threshold", type=int, default=40, help="Threat score threshold (default: 40)"
@@ -399,21 +508,29 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.print_help()
         return 0
 
-    if args.command == "scan":
-        return cmd_scan(args)
-    elif args.command == "redact":
-        return cmd_redact(args)
-    elif args.command == "restore":
-        return cmd_restore(args)
-    elif args.command == "install-hook":
-        return cmd_install_hook(args)
-    elif args.command == "clip":
-        from promptshield.clipboard import sanitise_clipboard
+    try:
+        if args.command == "scan":
+            return cmd_scan(args)
+        elif args.command == "redact":
+            return cmd_redact(args)
+        elif args.command == "restore":
+            return cmd_restore(args)
+        elif args.command == "install-hook":
+            return cmd_install_hook(args)
+        elif args.command == "clip":
+            from promptshield.clipboard import ClipboardError, sanitise_clipboard
 
-        sanitise_clipboard(session_id=args.session)
-        return 0
-    elif args.command == "guard":
-        return cmd_guard(args)
+            try:
+                sanitise_clipboard(session_id=args.session)
+            except ClipboardError as e:
+                sys.stderr.write(f"Error: {e}\n")
+                return 2
+            return 0
+        elif args.command == "guard":
+            return cmd_guard(args)
+    except SessionError as e:
+        sys.stderr.write(f"Error: {e}\n")
+        return 2
 
     return 0
 

@@ -3,7 +3,7 @@
 Local cybersecurity and privacy tool suite for artificial intelligence workflows.
 
 [![PyPI](https://img.shields.io/pypi/v/promptshield-core.svg)](https://pypi.org/project/promptshield-core/)
-[![Tests](https://img.shields.io/badge/tests-39%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-64%20passing-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![Licence](https://img.shields.io/badge/licence-Commercial%20%2F%20Open%20Core-cyan)](https://lorthris.gumroad.com/l/promptshield-suite)
 [![Interactive Sandbox](https://img.shields.io/badge/demo-live%20sandbox-emerald)](https://lorthris.github.io/promptshield/)
@@ -38,7 +38,7 @@ PromptShield/
 │   ├── clipboard.py     # System clipboard background sanitiser
 │   └── cli.py           # Unified command-line interface
 ├── docs/                # Live interactive web application (GitHub Pages)
-└── tests/               # 39 automated unit tests
+└── tests/               # 64 automated unit tests
 ```
 
 ---
@@ -49,7 +49,7 @@ Install directly from PyPI:
 ```bash
 pip install promptshield-core
 ```
-Or install the latest commit directly from GitHub:
+Or install the latest commit directly from GitHub (building from source needs Python 3.9 or newer):
 ```bash
 pip install git+https://github.com/lorthris/promptshield.git
 ```
@@ -66,7 +66,9 @@ python -m promptshield.cli --help
 ```bash
 python -m promptshield.cli scan path/to/file.txt
 python -m promptshield.cli scan path/to/file.txt --json
+python -m promptshield.cli scan README.md src/
 ```
+`scan` and `guard` take any number of paths, and `scan` also takes folders. With several paths, `--json` prints one object keyed by file path. The exit code is 0 when clean, 1 for a finding and 2 for a path that is missing or cannot be read. A `.pem` file is checked for known signatures only, without the entropy heuristic. `redact`, `restore` and `clip` also exit 2 when a session or the clipboard cannot be read or updated.
 
 ### 2. Mask Secrets with Deterministic Pseudonyms
 ```bash
@@ -83,7 +85,9 @@ python -m promptshield.cli restore ai_reply.txt --session incident42 --out final
 python -m promptshield.cli guard user_prompt.txt
 python -m promptshield.cli guard user_prompt.txt --sanitise --out clean_prompt.txt
 python -m promptshield.cli guard user_prompt.txt --json
+python -m promptshield.cli guard system.txt user_prompt.txt
 ```
+`--sanitise` and `--out` write one text, so they take only one path.
 
 ### 5. Sanitise System Clipboard
 ```bash
@@ -98,6 +102,7 @@ python -m promptshield.cli install-hook
 ### 7. GitHub Actions CI/CD Integration
 ```yaml
 # .github/workflows/security.yml
+- uses: actions/checkout@v7
 - name: PromptShield Security Scanner
   uses: lorthris/promptshield@v1
 ```

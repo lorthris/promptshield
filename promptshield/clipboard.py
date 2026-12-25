@@ -6,8 +6,34 @@ from typing import Optional
 from promptshield.redactor import Redactor
 
 
+class ClipboardError(Exception):
+    """The clipboard could not be read or updated, so it may still hold a secret."""
+
+
+def _windows_clipboard_api():
+    """Return user32 and kernel32 with types declared, so 64-bit handles are not cut short."""
+    import ctypes
+    from ctypes import wintypes
+
+    # Own library objects, so the declarations stay invisible to other ctypes users.
+    user32 = ctypes.WinDLL("user32")
+    kernel32 = ctypes.WinDLL("kernel32")
+    for function, restype, argtypes in (
+        (kernel32.GlobalAlloc, wintypes.HGLOBAL, [wintypes.UINT, ctypes.c_size_t]),
+        (kernel32.GlobalLock, wintypes.LPVOID, [wintypes.HGLOBAL]),
+        (kernel32.GlobalUnlock, wintypes.BOOL, [wintypes.HGLOBAL]),
+        (kernel32.GlobalFree, wintypes.HGLOBAL, [wintypes.HGLOBAL]),
+        (user32.OpenClipboard, wintypes.BOOL, [wintypes.HWND]),
+        (user32.GetClipboardData, wintypes.HANDLE, [wintypes.UINT]),
+        (user32.SetClipboardData, wintypes.HANDLE, [wintypes.UINT, wintypes.HANDLE]),
+    ):
+        function.restype = restype
+        function.argtypes = argtypes
+    return user32, kernel32
+
+
 def get_clipboard_text() -> Optional[str]:
-    """Retrieve current text from Windows clipboard via tkinter or ctypes."""
+    """Retrieve clipboard text, or None without any; raise ClipboardError if unreadable."""
     try:
         import tkinter as tk
 
@@ -25,19 +51,18 @@ def get_clipboard_text() -> Optional[str]:
     try:
         import ctypes
 
-        user32 = ctypes.windll.user32
-        kernel32 = ctypes.windll.kernel32
+        user32, kernel32 = _windows_clipboard_api()
 
         CF_UNICODETEXT = 13
         if not user32.OpenClipboard(None):
-            return None
+            raise ClipboardError("Cannot open the clipboard.")
         try:
             h_data = user32.GetClipboardData(CF_UNICODETEXT)
             if not h_data:
                 return None
             p_data = kernel32.GlobalLock(h_data)
             if not p_data:
-                return None
+                raise ClipboardError("Cannot read the clipboard.")
             try:
                 text = ctypes.c_wchar_p(p_data).value
                 return text
@@ -45,8 +70,8 @@ def get_clipboard_text() -> Optional[str]:
                 kernel32.GlobalUnlock(h_data)
         finally:
             user32.CloseClipboard()
-    except Exception:
-        return None
+    except Exception as e:
+        raise ClipboardError("Cannot read the clipboard.") from e
 
 
 def set_clipboard_text(text: str) -> bool:
@@ -67,8 +92,7 @@ def set_clipboard_text(text: str) -> bool:
     try:
         import ctypes
 
-        user32 = ctypes.windll.user32
-        kernel32 = ctypes.windll.kernel32
+        user32, kernel32 = _windows_clipboard_api()
 
         CF_UNICODETEXT = 13
         GMEM_MOVEABLE = 0x0002
@@ -94,7 +118,9 @@ def set_clipboard_text(text: str) -> bool:
 
         try:
             user32.EmptyClipboard()
-            user32.SetClipboardData(CF_UNICODETEXT, h_mem)
+            if not user32.SetClipboardData(CF_UNICODETEXT, h_mem):
+                kernel32.GlobalFree(h_mem)
+                return False
             return True
         finally:
             user32.CloseClipboard()
@@ -123,5 +149,4 @@ def sanitise_clipboard(session_id: Optional[str] = None) -> int:
         )
         return len(result.findings)
     else:
-        sys.stderr.write("Failed to update clipboard.\n")
-        return 0
+        raise ClipboardError("Failed to update clipboard. It still holds the unsanitised text.")

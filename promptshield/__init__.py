@@ -5,7 +5,7 @@ __author__ = "PromptShield"
 
 from promptshield.detector import Detector, Finding
 from promptshield.guard import GuardResult, PromptGuard, ThreatCategory, ThreatLevel
-from promptshield.redactor import RedactionResult, Redactor
+from promptshield.redactor import RedactionResult, Redactor, SessionError
 
 __all__ = [
     "Detector",
@@ -14,6 +14,7 @@ __all__ = [
     "PromptGuard",
     "RedactionResult",
     "Redactor",
+    "SessionError",
     "ThreatCategory",
     "ThreatLevel",
 ]

@@ -465,12 +465,12 @@
       "evidence": [
         {
           "path": ".pre-commit-hooks.yaml",
-          "locator": "entry: python -m promptshield.cli scan",
+          "locator": "entry: promptshield scan",
           "claim": "Defines the local scan hook."
         },
         {
           "path": "action.yml",
-          "locator": "python -m promptshield.cli scan",
+          "locator": "python -P -m promptshield.cli scan",
           "claim": "Invokes the CLI from the composite action."
         }
       ],
@@ -814,12 +814,12 @@
       "evidence": [
         {
           "path": ".pre-commit-hooks.yaml",
-          "locator": "entry: python -m promptshield.cli guard",
+          "locator": "entry: promptshield guard",
           "claim": "Routes hook execution through the CLI."
         },
         {
           "path": "action.yml",
-          "locator": "python -m promptshield.cli scan",
+          "locator": "python -P -m promptshield.cli scan",
           "claim": "Routes workflow scanning through the CLI."
         }
       ]
@@ -871,7 +871,7 @@
         },
         {
           "path": "promptshield/cli.py",
-          "locator": "from promptshield.guard import PromptGuard",
+          "locator": "from promptshield.guard import GuardResult, PromptGuard",
           "claim": "Imports promptshield/guard.py for this component."
         }
       ]
@@ -904,7 +904,7 @@
       "evidence": [
         {
           "path": "promptshield/cli.py",
-          "locator": "from promptshield.clipboard import sanitise_clipboard",
+          "locator": "from promptshield.clipboard import ClipboardError, sanitise_clipboard",
           "claim": "Imports promptshield/clipboard.py for this component."
         }
       ]

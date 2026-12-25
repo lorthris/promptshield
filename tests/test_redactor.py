@@ -5,10 +5,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from promptshield.redactor import Redactor
+from promptshield.redactor import Redactor, SessionError
 
 
 class TestRedactor(unittest.TestCase):
+    def test_unusable_session_raises(self):
+        (self.temp_dir / "bad.json").write_text("{", encoding="utf-8")
+        with self.assertRaises(SessionError):
+            self.redactor.restore("text", session_id="bad")
+        with self.assertRaises(SessionError):
+            self.redactor.redact("ghp_" + "0123456789abcdefghijklmnopqrstuvwxyz", session_id="bad")
+
     def setUp(self):
         self.temp_dir = Path(tempfile.mkdtemp())
         self.redactor = Redactor(session_dir=self.temp_dir)

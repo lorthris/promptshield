@@ -19,23 +19,37 @@ runs:
   using: "composite"
   steps:
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
-        python-version: "3.11"
+        python-version: "3.15"
 
     - name: Run PromptShield Secret & PII Scan
       shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON_THREATS: ${{ inputs.fail-on-threats }}
       run: |
+        # A scan that did not run is not a pass, whatever fail-on-threats says.
+        if [ ! -r "$SCAN_PATH" ]; then
+          echo "Error: Path not found or not readable: $SCAN_PATH"
+          exit 1
+        fi
         echo "🛡️ Running PromptShield Secret Scanner..."
-        python -m promptshield.cli scan "${{ inputs.path }}" || {
-          if [ "${{ inputs.fail-on-threats }}" = "true" ]; then
-            echo "❌ PromptShield detected sensitive credentials or identity numbers."
-            echo "💡 Tip: Use PromptShield Pro to automatically redact secrets with deterministic pseudonyms: https://lorthris.gumroad.com/l/promptshield-pro"
-            exit 1
-          fi
-        }
+        # -P keeps the caller's checkout off the import path.
+        status=0
+        PYTHONPATH="$GITHUB_ACTION_PATH" python -P -m promptshield.cli scan "$SCAN_PATH" || status=$?
+        # Exit 1 means findings. Any other failure means the scan did not finish.
+        if [ "$status" -gt 1 ]; then
+          echo "Error: PromptShield could not complete the scan (exit $status)."
+          exit 1
+        fi
+        if [ "$status" -eq 1 ] && [ "$FAIL_ON_THREATS" = "true" ]; then
+          echo "❌ PromptShield detected sensitive credentials or identity numbers."
+          echo "💡 Tip: Use PromptShield Pro to automatically redact secrets with deterministic pseudonyms: https://lorthris.gumroad.com/l/promptshield-pro"
+          exit 1
+        fi
 
     - name: Success Summary
       shell: bash
       run: |
-        echo "✅ PromptShield scan complete. No unmasked secrets found."
+        echo "PromptShield scan step finished. See the scan output above."

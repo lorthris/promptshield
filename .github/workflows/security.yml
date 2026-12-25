@@ -24,12 +24,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: |
@@ -48,3 +48,49 @@ jobs:
       - name: Self-Scan for Secrets
         run: |
           python -m promptshield.cli scan promptshield/
+
+  action-from-foreign-checkout:
+    # A pull request from a fork never runs on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, lankysv01, promptshield-ci]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the action into a subfolder
+        uses: actions/checkout@v7
+        with:
+          path: action-under-test
+
+      - name: Prepare the folders to scan
+        run: |
+          mkdir -p "$RUNNER_TEMP/clean" "$RUNNER_TEMP/dirty" promptshield
+          echo "nothing to report" > "$RUNNER_TEMP/clean/notes.txt"
+          # Built at run time so that no key-shaped string stands in the repository.
+          printf 'AKIA%s\n' "$(printf 'Q%.0s' {1..16})" > "$RUNNER_TEMP/dirty/notes.txt"
+          # The action must not import a caller's package of the same name.
+          echo 'raise SystemExit(3)' > promptshield/__init__.py
+
+      - name: Scan the clean folder
+        uses: ./action-under-test
+        with:
+          path: ${{ runner.temp }}/clean
+
+      - name: Scan the folder with a fake secret
+        id: dirty
+        continue-on-error: true
+        uses: ./action-under-test
+        with:
+          path: ${{ runner.temp }}/dirty
+
+      - name: Scan a path that does not exist
+        id: missing
+        continue-on-error: true
+        uses: ./action-under-test
+        with:
+          path: ${{ runner.temp }}/absent
+          fail-on-threats: "false"
+
+      - name: Check that the last two scans failed
+        env:
+          DIRTY: ${{ steps.dirty.outcome }}
+          MISSING: ${{ steps.missing.outcome }}
+        run: test "$DIRTY" = "failure" && test "$MISSING" = "failure"

@@ -1265,7 +1265,7 @@
     "generated_by": "scripts/project_map.py",
     "generation_command": "python scripts/project_map.py build",
     "inventory_path_sha256": "a5f38b5941a78c831e553b7252232bf4195d3de436ff1f05e0c20de223d8c8c4",
-    "source_sha256": "f3407ecb14d4ef3e177108eff094a550db8209d658303c433d1a468bdbeea1cf"
+    "source_sha256": "4747d16006ca345c641a545e49a8d04d5bcc719640bbb9593f99ee951d88dbf6"
   },
   "nodes": [
     {
@@ -1771,12 +1771,12 @@
       "evidence": [
         {
           "claim": "Defines the local scan hook.",
-          "locator": "entry: python -m promptshield.cli scan",
+          "locator": "entry: promptshield scan",
           "path": ".pre-commit-hooks.yaml"
         },
         {
           "claim": "Invokes the CLI from the composite action.",
-          "locator": "python -m promptshield.cli scan",
+          "locator": "python -P -m promptshield.cli scan",
           "path": "action.yml"
         }
       ],
@@ -2561,7 +2561,7 @@
         },
         {
           "claim": "Imports promptshield/guard.py for this component.",
-          "locator": "from promptshield.guard import PromptGuard",
+          "locator": "from promptshield.guard import GuardResult, PromptGuard",
           "path": "promptshield/cli.py"
         }
       ],
@@ -2594,7 +2594,7 @@
       "evidence": [
         {
           "claim": "Imports promptshield/clipboard.py for this component.",
-          "locator": "from promptshield.clipboard import sanitise_clipboard",
+          "locator": "from promptshield.clipboard import ClipboardError, sanitise_clipboard",
           "path": "promptshield/cli.py"
         }
       ],
@@ -2622,12 +2622,12 @@
       "evidence": [
         {
           "claim": "Routes hook execution through the CLI.",
-          "locator": "entry: python -m promptshield.cli guard",
+          "locator": "entry: promptshield guard",
           "path": ".pre-commit-hooks.yaml"
         },
         {
           "claim": "Routes workflow scanning through the CLI.",
-          "locator": "python -m promptshield.cli scan",
+          "locator": "python -P -m promptshield.cli scan",
           "path": "action.yml"
         }
       ],
