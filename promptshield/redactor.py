@@ -2,11 +2,14 @@
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from promptshield.detector import Detector, Finding
+
+NUMBERED_PSEUDONYM = re.compile(r"\[(.+)_(\d+)\]")
 
 
 class SessionError(Exception):
@@ -55,13 +58,24 @@ class Redactor:
             digest = hashlib.sha256(value.encode("utf-8")).hexdigest()[:8]
             return f"[SECRET_HASH_{digest}]"
         else:  # default: pseudonym
-            clean_name = rule_name.upper().replace("_API_KEY", "_KEY")
-            return f"[{clean_name}_{index}]"
+            return f"[{self._label(rule_name)}_{index}]"
+
+    @staticmethod
+    def _label(rule_name: str) -> str:
+        return rule_name.upper().replace("_API_KEY", "_KEY")
 
     def redact(self, text: str, session_id: Optional[str] = None) -> RedactionResult:
         """Scan and mask sensitive tokens deterministically."""
+        if session_id and self.style == "redacted":
+            raise SessionError(
+                "The redacted style gives every secret of a kind the same label, so it cannot "
+                "be restored. Leave out the session or use another style."
+            )
         findings = self.detector.scan(text)
         if not findings:
+            # Saving also proves the session is usable and lets a later restore find it.
+            if session_id:
+                self._save_session(session_id, {})
             return RedactionResult(
                 sanitised_text=text,
                 findings=[],
@@ -70,14 +84,22 @@ class Redactor:
             )
 
         # Build deterministic mapping so identical secrets share the same pseudonym
-        value_to_pseudonym: Dict[str, str] = {}
-        category_counters: Dict[str, int] = {}
+        # A later run must not reuse a token that the session gave to another value.
+        existing = self._load_session(session_id) if session_id else {}
+        value_to_pseudonym = {value: token for token, value in existing.items()}
+        next_index: Dict[str, int] = {}
+        for token in existing:
+            match = NUMBERED_PSEUDONYM.fullmatch(token)
+            if match:
+                label, index = match.group(1), int(match.group(2))
+                next_index[label] = max(next_index.get(label, 1), index + 1)
 
         for finding in findings:
             val = finding.value
             if val not in value_to_pseudonym:
-                counter = category_counters.get(finding.rule_name, 1)
-                category_counters[finding.rule_name] = counter + 1
+                label = self._label(finding.rule_name)
+                counter = next_index.get(label, 1)
+                next_index[label] = counter + 1
                 pseudonym = self._generate_pseudonym(finding.rule_name, counter, val)
                 value_to_pseudonym[val] = pseudonym
 
@@ -90,7 +112,12 @@ class Redactor:
             chars[start:end] = list(pseudonym)
 
         sanitised_text = "".join(chars)
-        reverse_mapping = {p: v for v, p in value_to_pseudonym.items()}
+        # Redacted labels are shared, so no mapping from them would restore correctly.
+        reverse_mapping = (
+            {}
+            if self.style == "redacted"
+            else {value_to_pseudonym[f.value]: f.value for f in findings}
+        )
 
         if session_id:
             self._save_session(session_id, reverse_mapping)
@@ -108,10 +135,13 @@ class Redactor:
         session_id: Optional[str] = None,
         mapping: Optional[Dict[str, str]] = None,
     ) -> str:
-        """Swap pseudonyms back to real values using session or mapping dictionary."""
+        """Swap pseudonyms back to real values using session or mapping dictionary.
+
+        Raises SessionError for a session that does not exist or cannot be used.
+        """
         effective_map: Dict[str, str] = {}
         if session_id:
-            effective_map.update(self._load_session(session_id))
+            effective_map.update(read_mapping(self.session_dir / f"{session_id}.json"))
         if mapping:
             effective_map.update(mapping)
 

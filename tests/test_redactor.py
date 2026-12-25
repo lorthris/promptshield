@@ -16,6 +16,32 @@ class TestRedactor(unittest.TestCase):
         with self.assertRaises(SessionError):
             self.redactor.redact("ghp_" + "0123456789abcdefghijklmnopqrstuvwxyz", session_id="bad")
 
+    def test_session_without_findings_is_saved_and_checked(self):
+        self.redactor.redact("public notes", session_id="quiet")
+        self.assertTrue((self.temp_dir / "quiet.json").exists())
+        (self.temp_dir / "bad.json").write_text("{", encoding="utf-8")
+        with self.assertRaises(SessionError):
+            self.redactor.redact("public notes", session_id="bad")
+
+    def test_a_reused_session_keeps_every_token_apart(self):
+        first, second = "ghp_" + "a1" * 18, "ghp_" + "b2" * 18
+        one = self.redactor.redact(first, session_id="s")
+        two = self.redactor.redact(second, session_id="s")
+        again = self.redactor.redact(f"{second} {first}", session_id="s")
+        self.assertEqual(self.redactor.restore(one.sanitised_text, session_id="s"), first)
+        self.assertEqual(self.redactor.restore(two.sanitised_text, session_id="s"), second)
+        self.assertEqual(again.sanitised_text, f"{two.sanitised_text} {one.sanitised_text}")
+        self.assertEqual(len(again.mapping), 2)
+
+    def test_redacted_style_offers_no_restore(self):
+        redactor = Redactor(style="redacted", session_dir=self.temp_dir)
+        text = "ghp_" + "a1" * 18 + " ghp_" + "b2" * 18
+        self.assertEqual(redactor.redact(text).mapping, {})
+        for content in (text, "public notes"):
+            with self.assertRaisesRegex(SessionError, "cannot be restored"):
+                redactor.redact(content, session_id="s")
+        self.assertFalse((self.temp_dir / "s.json").exists())
+
     def setUp(self):
         self.temp_dir = Path(tempfile.mkdtemp())
         self.redactor = Redactor(session_dir=self.temp_dir)

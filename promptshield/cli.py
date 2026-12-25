@@ -1,9 +1,14 @@
 """Command-line interface for PromptShield."""
 
 import argparse
+import codecs
+import io
 import json
 import os
+import re
+import subprocess
 import sys
+import traceback
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
@@ -72,6 +77,14 @@ def report_unreadable(path: str, error: OSError) -> None:
     sys.stderr.write(f"Error: Cannot read {path}: {error.strerror or error}\n")
 
 
+def read_file(path: Path) -> str:
+    """Read a file as UTF-8, or as UTF-16 when it starts with that byte order mark."""
+    data = path.read_bytes()
+    utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+    encoding = "utf-16" if utf16 else "utf-8"
+    return io.TextIOWrapper(io.BytesIO(data), encoding=encoding, errors="replace").read()
+
+
 def read_input(path_arg: Optional[str]) -> Optional[str]:
     """Read a file or standard input, or name a path that cannot be read and return None."""
     if path_arg and path_arg != "-":
@@ -80,7 +93,7 @@ def read_input(path_arg: Optional[str]) -> Optional[str]:
             if not target.exists():
                 sys.stderr.write(f"Error: File not found: {path_arg}\n")
                 return None
-            return target.read_text(encoding="utf-8", errors="replace")
+            return read_file(target)
         except OSError as e:
             report_unreadable(path_arg, e)
             return None
@@ -99,9 +112,22 @@ def get_stdin_or_file_content(path_arg: Optional[str]) -> str:
     return content
 
 
-def detector_for(path: Path, detector: Detector) -> Detector:
-    # A certificate in a .pem file is high-entropy text, so only signatures judge it.
-    return Detector(check_entropy=False) if path.suffix.lower() == ".pem" else detector
+def mask(value: str) -> str:
+    """Show at most half of a value, and nothing of a short one."""
+    if len(value) <= 8:
+        return "***"
+    shown = min(4, len(value) // 4)
+    return value[:shown] + "..." + value[-shown:]
+
+
+def mask_secrets(text: str, category: str) -> str:
+    """Mask the secrets in a text that guard matched."""
+    if category == "data_exfiltration":
+        # Whatever an exfiltration URL sends counts as secret.
+        text = re.sub(r"(?<==)[^&\s\"'()<>]+", lambda m: mask(m.group()), text)
+    for f in reversed(Detector().scan(text)):
+        text = text[: f.start] + mask(f.value) + text[f.end :]
+    return text
 
 
 def findings_to_json(findings: List[Finding]) -> List[Dict[str, object]]:
@@ -109,7 +135,7 @@ def findings_to_json(findings: List[Finding]) -> List[Dict[str, object]]:
         {
             "category": f.category,
             "rule_name": f.rule_name,
-            "value_masked": f.value[:4] + "..." + f.value[-4:] if len(f.value) > 8 else "***",
+            "value_masked": mask(f.value),
             "start": f.start,
             "end": f.end,
             "confidence": f.confidence,
@@ -149,12 +175,17 @@ def scan_folder(
     scanned = 0
     for p in files_to_scan:
         try:
-            content = p.read_text(encoding="utf-8", errors="replace")
+            content = read_file(p)
+        except FileNotFoundError as e:
+            # A dangling link has no content to scan.
+            if not os.path.islink(p):
+                unreadable.append((str(p), e))
+            continue
         except OSError as e:
             unreadable.append((str(p), e))
             continue
         scanned += 1
-        findings = detector_for(p, detector).scan(content)
+        findings = detector.scan(content)
         if findings:
             total_findings += len(findings)
             all_results[str(p)] = findings
@@ -171,9 +202,8 @@ def scan_folder(
             for file_path, findings in all_results.items():
                 sys.stdout.write(f"--- {file_path} ({len(findings)} findings) ---\n")
                 for f in findings:
-                    preview = f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
                     sys.stdout.write(
-                        f"  {f.category:<12} {f.rule_name:<24} {f.confidence:<8.2f} {preview}\n"
+                        f"  {f.category:<12} {f.rule_name:<24} {f.confidence:<8.2f} {mask(f.value)}\n"
                     )
                 sys.stdout.write("\n")
         elif not unreadable:
@@ -201,7 +231,6 @@ def scan_path(
             return 2, None
         if is_folder:
             return scan_folder(path, detector, as_json)
-        detector = detector_for(target, detector)
 
     content = read_input(path)
     if content is None:
@@ -218,9 +247,8 @@ def scan_path(
             )
             sys.stdout.write("-" * 75 + "\n")
             for f in findings:
-                preview = f.value[:6] + "..." + f.value[-4:] if len(f.value) > 12 else f.value
                 sys.stdout.write(
-                    f"{f.category:<12} {f.rule_name:<24} {f.confidence:<12.2f} {f.start:<12} {preview}\n"
+                    f"{f.category:<12} {f.rule_name:<24} {f.confidence:<12.2f} {f.start:<12} {mask(f.value)}\n"
                 )
             sys.stdout.write("\n")
 
@@ -255,13 +283,25 @@ def cmd_scan(args: argparse.Namespace) -> int:
 
 def cmd_redact(args: argparse.Namespace) -> int:
     """Mask sensitive tokens and write sanitised text."""
+    if args.in_place and (args.out or not args.file or args.file == "-"):
+        sys.stderr.write("Error: --in-place takes a file path and no --out.\n")
+        return 2
+
     detector = Detector(check_entropy=not args.no_entropy)
     redactor = Redactor(detector=detector, style=args.style)
     content = get_stdin_or_file_content(args.file)
 
+    if args.in_place:
+        # Writing back replacement characters would destroy the original bytes.
+        try:
+            Path(args.file).read_bytes().decode("utf-8")
+        except UnicodeDecodeError:
+            sys.stderr.write(f"Error: {args.file} is not UTF-8, so it is left unchanged.\n")
+            return 2
+
     result = redactor.redact(content, session_id=args.session)
 
-    if args.in_place and args.file and args.file != "-":
+    if args.in_place:
         Path(args.file).write_text(result.sanitised_text, encoding="utf-8")
         sys.stderr.write(f"Updated {args.file} in place ({len(result.findings)} items masked).\n")
     elif args.out:
@@ -310,44 +350,93 @@ def cmd_restore(args: argparse.Namespace) -> int:
     return 0
 
 
+# The second line of every hook that install-hook has written.
+HOOK_MARKER = b"# PromptShield automated pre-commit secret leak protection"
+# For a hook of the user's own: a failed git must block too, so no plain pipe.
+MANUAL_HOOK_LINE = (
+    "DIFF=$(git diff --cached --no-color --no-ext-diff --no-textconv) && "
+    "printf '%s\\n' \"$DIFF\" | promptshield scan || exit 1"
+)
+
+
+def git_hooks_dir() -> Path:
+    """Ask git where it runs hooks from, which follows worktrees and core.hooksPath."""
+    run = subprocess.run(  # noqa: S603
+        ["git", "rev-parse", "--git-path", "hooks"],  # noqa: S607
+        cwd=Path.cwd(),
+        capture_output=True,
+    )
+    if run.returncode:
+        reason = run.stderr.decode("utf-8", errors="replace").strip()
+        raise OSError(f"git could not name the hooks folder: {reason}")
+    return Path.cwd() / os.fsdecode(run.stdout).rstrip("\r\n")
+
+
 def cmd_install_hook(args: argparse.Namespace) -> int:
     """Install a pre-commit git hook to block un-sanitised secrets."""
     git_dir = Path.cwd() / ".git"
     if not git_dir.exists():
         sys.stderr.write("Error: Current directory is not a git repository.\n")
-        return 1
+        return 2
 
-    hooks_dir = git_dir / "hooks"
+    hooks_dir = git_hooks_dir()
     hooks_dir.mkdir(parents=True, exist_ok=True)
     pre_commit = hooks_dir / "pre-commit"
+    if os.path.lexists(pre_commit) and (
+        pre_commit.is_symlink() or pre_commit.read_bytes().splitlines()[1:2] != [HOOK_MARKER]
+    ):
+        sys.stderr.write(
+            f"Error: {pre_commit} exists and is not a PromptShield hook, so it is left unchanged.\n"
+            "To add the scan by hand, put this line in that sh hook before any exit:\n"
+            f"{MANUAL_HOOK_LINE}\n"
+        )
+        return 2
 
     script = """#!/bin/sh
 # PromptShield automated pre-commit secret leak protection
-echo "[PromptShield] Scanning staged files for secrets and PII..."
+echo "[PromptShield] Scanning staged changes for secrets and PII..."
 
-# Scan git diff of staged changes
-DIFF=$(git diff --cached) || exit 1
+block() {
+    echo ""
+    echo "[PromptShield] COMMIT BLOCKED: $1"
+    echo "To commit without this check: git commit --no-verify"
+    exit 1
+}
+
+# Colour codes or an external diff tool would hide a secret from the signatures.
+DIFF=$(git diff --cached --no-color --no-ext-diff --no-textconv) ||
+    block "git could not list the staged changes, so nothing was scanned."
 if [ -z "$DIFF" ]; then
     exit 0
 fi
 
-# Pipe diff into PromptShield scan
-echo "$DIFF" | python -m promptshield.cli scan
+# A command that cannot start exits 1, which must not read as a finding.
+promptshield --help >/dev/null 2>&1 ||
+    block "the promptshield command is missing or does not start, so nothing was scanned."
+
+# echo would interpret backslashes and can cut the rest of the diff off.
+printf '%s\\n' "$DIFF" | promptshield scan
 STATUS=$?
 
-if [ $STATUS -ne 0 ]; then
-    echo ""
-    echo "[PromptShield] COMMIT BLOCKED: Sensitive credentials or PII detected in staged changes!"
-    echo "To sanitise before committing, run: python -m promptshield.cli redact <file>"
-    echo "Or override with: git commit --no-verify"
-    exit 1
-fi
-
-exit 0
+case $STATUS in
+    0) exit 0 ;;
+    1)
+        echo "To sanitise before committing, run: promptshield redact <file>"
+        block "sensitive credentials or PII detected in the staged changes."
+        ;;
+    *) block "promptshield could not complete the scan (exit $STATUS)." ;;
+esac
 """
-    pre_commit.write_text(script, encoding="utf-8")
+    # Git skips a hook that is not executable, and sh rejects CRLF line ends.
+    with open(pre_commit, "w", encoding="utf-8", newline="\n") as f:
+        f.write(script)
+    pre_commit.chmod(pre_commit.stat().st_mode | 0o111)
     sys.stdout.write(f"Successfully installed PromptShield pre-commit hook to {pre_commit}\n")
     return 0
+
+
+def write_sanitised(result: GuardResult, out: str) -> None:
+    Path(out).write_text(result.sanitized_prompt, encoding="utf-8")
 
 
 def write_guard_verdict(result: GuardResult, args: argparse.Namespace) -> None:
@@ -367,7 +456,7 @@ def write_guard_verdict(result: GuardResult, args: argparse.Namespace) -> None:
 
     if args.sanitize:
         if args.out:
-            Path(args.out).write_text(result.sanitized_prompt, encoding="utf-8")
+            write_sanitised(result, args.out)
             sys.stdout.write(f"Wrote sanitised prompt to {args.out}\n")
         else:
             sys.stdout.write("--- Sanitised Prompt ---\n")
@@ -381,6 +470,9 @@ def cmd_guard(args: argparse.Namespace) -> int:
         sys.stderr.write(
             "Error: --sanitise and --out write one text, so they take only one input path.\n"
         )
+        return 2
+    if args.out and not args.sanitize:
+        sys.stderr.write("Error: --out writes the sanitised text, so it needs --sanitise.\n")
         return 2
 
     guard = PromptGuard(threshold=args.threshold)
@@ -397,6 +489,10 @@ def cmd_guard(args: argparse.Namespace) -> int:
         status = max(status, 0 if result.is_safe else 1)
         if args.json:
             documents[path] = result.to_dict()
+            for finding in documents[path]["findings"]:
+                finding["matched_text"] = mask_secrets(finding["matched_text"], finding["category"])
+            if args.out:
+                write_sanitised(result, args.out)
         else:
             write_guard_verdict(result, args)
 
@@ -405,6 +501,36 @@ def cmd_guard(args: argparse.Namespace) -> int:
         sys.stdout.write(json.dumps(document, indent=2) + "\n")
 
     return status
+
+
+def run_command(args: argparse.Namespace) -> int:
+    if args.command == "scan":
+        return cmd_scan(args)
+    if args.command == "redact":
+        return cmd_redact(args)
+    if args.command == "restore":
+        return cmd_restore(args)
+    if args.command == "install-hook":
+        return cmd_install_hook(args)
+    if args.command == "guard":
+        return cmd_guard(args)
+
+    from promptshield.clipboard import ClipboardError, sanitise_clipboard
+
+    try:
+        sanitise_clipboard(session_id=args.session)
+    except ClipboardError as e:
+        sys.stderr.write(f"Error: {e}\n")
+        return 2
+    return 0
+
+
+def discard_unwritable_stdout() -> None:
+    """Point a broken standard output at nothing, so that exit does not retry it."""
+    try:
+        sys.stdout.flush()
+    except OSError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -509,30 +635,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     try:
-        if args.command == "scan":
-            return cmd_scan(args)
-        elif args.command == "redact":
-            return cmd_redact(args)
-        elif args.command == "restore":
-            return cmd_restore(args)
-        elif args.command == "install-hook":
-            return cmd_install_hook(args)
-        elif args.command == "clip":
-            from promptshield.clipboard import ClipboardError, sanitise_clipboard
-
-            try:
-                sanitise_clipboard(session_id=args.session)
-            except ClipboardError as e:
-                sys.stderr.write(f"Error: {e}\n")
-                return 2
-            return 0
-        elif args.command == "guard":
-            return cmd_guard(args)
+        status = run_command(args)
+        # A write that fails only at exit would give an undocumented status.
+        sys.stdout.flush()
+        return status
     except SessionError as e:
         sys.stderr.write(f"Error: {e}\n")
-        return 2
-
-    return 0
+    except OSError as e:
+        discard_unwritable_stdout()
+        sys.stderr.write(f"Error: {e}\n")
+    except Exception:
+        # Python would exit 1, which means a finding.
+        traceback.print_exc()
+    return 2
 
 
 if __name__ == "__main__":

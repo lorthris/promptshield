@@ -69,6 +69,17 @@ class Detector:
     """Scans text for sensitive patterns, PII, and high-entropy tokens."""
 
     PATTERNS = [
+        # First, so that no other match inside a key leaves the rest of it uncovered.
+        (
+            "CREDENTIAL",
+            "private_key",
+            # The whole block when its END line comes before another BEGIN, else the header.
+            re.compile(
+                r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY[^-]*-----"
+                r"(?:(?:(?!-----BEGIN)[\s\S])*?-----END (?:[A-Z0-9]+ )*PRIVATE KEY[^-]*-----)?"
+            ),
+            0.99,
+        ),
         (
             "CREDENTIAL",
             "anthropic_api_key",
@@ -127,15 +138,6 @@ class Detector:
         ),
         (
             "CREDENTIAL",
-            "private_key",
-            re.compile(
-                r"-----BEGIN (?:RSA |DSA |EC |OPENSSH |PGP )?PRIVATE KEY[^-]*-----",
-                re.DOTALL,
-            ),
-            0.99,
-        ),
-        (
-            "CREDENTIAL",
             "database_connection_uri",
             re.compile(
                 r"\b(?:postgres|postgresql|mysql|mongodb|redis|amqp)://[^\s:]+:[^\s@]+@[^\s/:]+(?::\d+)?/[^\s]*\b"
@@ -167,6 +169,10 @@ class Detector:
     CANDIDATE_CC = re.compile(r"\b(?:\d[ -]?){13,19}\b")
     CANDIDATE_TFN = re.compile(r"\b\d{3}[\s-]?\d{3}[\s-]?\d{2,3}\b")
     HIGH_ENTROPY_TOKEN = re.compile(r"\b[A-Za-z0-9+/_-]{24,}\b")
+    # The body admits base64 only, so a key between the markers is still judged.
+    CERTIFICATE_BLOCK = re.compile(
+        r"-----BEGIN ((?:TRUSTED |X509 )?CERTIFICATE)-----[A-Za-z0-9+/=\s]*-----END \1-----"
+    )
 
     def __init__(self, check_entropy: bool = True, entropy_threshold: float = 4.2):
         self.check_entropy = check_entropy
@@ -240,6 +246,8 @@ class Detector:
 
         # 4. High-entropy token detection (catches custom tokens and passwords)
         if self.check_entropy:
+            # A certificate is public high-entropy text, so only signatures judge it.
+            covered_spans.extend(m.span() for m in self.CERTIFICATE_BLOCK.finditer(text))
             for match in self.HIGH_ENTROPY_TOKEN.finditer(text):
                 token = match.group(0)
                 start, end = match.span()

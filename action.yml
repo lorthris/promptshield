@@ -1,5 +1,5 @@
 name: "PromptShield Security Scanner"
-description: "Zero-telemetry local secret, PII, and prompt injection scanner for AI developer workflows."
+description: "Zero-telemetry local secret and PII scanner for AI developer workflows."
 author: "Lorthris"
 branding:
   icon: "shield"
@@ -7,11 +7,11 @@ branding:
 
 inputs:
   path:
-    description: "File or directory path to scan for secrets and injection vectors"
+    description: "File or directory path to scan for secrets and PII"
     required: false
     default: "."
   fail-on-threats:
-    description: "Fail workflow execution if unmasked secrets or prompt injections are found"
+    description: "Fail the step when the scan finds secrets or PII; a scan that cannot finish always fails"
     required: false
     default: "true"
 
@@ -30,12 +30,21 @@ runs:
         FAIL_ON_THREATS: ${{ inputs.fail-on-threats }}
       run: |
         # A scan that did not run is not a pass, whatever fail-on-threats says.
+        # A path that begins with "-" would be read as an option or as standard input.
+        case "$SCAN_PATH" in
+          -*) SCAN_PATH="./$SCAN_PATH" ;;
+        esac
         if [ ! -r "$SCAN_PATH" ]; then
           echo "Error: Path not found or not readable: $SCAN_PATH"
           exit 1
         fi
         echo "🛡️ Running PromptShield Secret Scanner..."
         # -P keeps the caller's checkout off the import path.
+        # A failed import exits 1, which would read as a finding.
+        if ! PYTHONPATH="$GITHUB_ACTION_PATH" python -P -c "import promptshield.cli"; then
+          echo "Error: PromptShield could not be loaded, so nothing was scanned."
+          exit 1
+        fi
         status=0
         PYTHONPATH="$GITHUB_ACTION_PATH" python -P -m promptshield.cli scan "$SCAN_PATH" || status=$?
         # Exit 1 means findings. Any other failure means the scan did not finish.
@@ -43,7 +52,7 @@ runs:
           echo "Error: PromptShield could not complete the scan (exit $status)."
           exit 1
         fi
-        if [ "$status" -eq 1 ] && [ "$FAIL_ON_THREATS" = "true" ]; then
+        if [ "$status" -eq 1 ] && [ "$FAIL_ON_THREATS" != "false" ]; then
           echo "❌ PromptShield detected sensitive credentials or identity numbers."
           echo "💡 Tip: Use PromptShield Pro to automatically redact secrets with deterministic pseudonyms: https://lorthris.gumroad.com/l/promptshield-pro"
           exit 1

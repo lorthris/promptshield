@@ -81,6 +81,7 @@ python -m promptshield.cli clip
 ```bash
 python -m promptshield.cli install-hook
 ```
+The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit.
 
 ### E. Offline Browser Sandbox:
 Open `web/index.html` in any modern web browser. No internet connection or server required.

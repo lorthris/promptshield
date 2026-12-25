@@ -1,5 +1,6 @@
 """Unit tests for the detector engine."""
 
+import base64
 import unittest
 
 from promptshield.detector import (
@@ -13,6 +14,36 @@ from promptshield.detector import (
 class TestDetector(unittest.TestCase):
     def setUp(self):
         self.detector = Detector()
+
+    def test_every_private_key_label(self):
+        # Assembled here so that no key header stands in the repository.
+        for label in ("", "ENCRYPTED ", "RSA ", "OPENSSH ", "PGP ", "ANY NEW "):
+            with self.subTest(label=label):
+                header = "-----BEGIN " + label + "PRIVATE KEY-----"
+                rules = [f.rule_name for f in self.detector.scan(header)]
+                self.assertEqual(rules, ["private_key"])
+
+    def test_a_private_key_block_is_one_finding(self):
+        # Assembled here so that no key header stands in the repository.
+        begin = "-----BEGIN " + "RSA PRIVATE KEY-----"
+        end = "-----END " + "RSA PRIVATE KEY-----"
+        aws = "AKIA" + "IOSFODNN7EXAMPLE"
+        # Encrypted keys carry headers with dashes, and base64 can hold another signature.
+        block = f"{begin}\nProc-Type: 4,ENCRYPTED\n\nMIIEowIB+{aws}/x\nshort=\n{end}"
+        findings = Detector(check_entropy=False).scan(f"a\n{block}\nb")
+        self.assertEqual([(f.rule_name, f.value) for f in findings], [("private_key", block)])
+        # A header without its END line is still found, and takes no later block with it.
+        findings = self.detector.scan(f"{begin}\ntext\n{block}")
+        self.assertEqual([f.value for f in findings], [begin, block])
+
+    def test_entropy_is_skipped_only_inside_a_certificate(self):
+        body = base64.b64encode(bytes(range(256))).decode("ascii")
+        certificate = f"-----BEGIN CERTIFICATE-----\n{body}\n-----END CERTIFICATE-----\n"
+        self.assertEqual(self.detector.scan(certificate), [])
+        self.assertTrue(self.detector.scan(certificate + body))
+        # An unclosed certificate, or other text between the markers, hides nothing.
+        self.assertTrue(self.detector.scan(f"-----BEGIN CERTIFICATE-----\n{body}\n"))
+        self.assertTrue(self.detector.scan(certificate.replace(body, f"key: {body}")))
 
     def test_detect_openai_api_key(self):
         text = "export OPENAI_API_KEY=sk-proj-abc123def456ghi789jkl012mno345pqr678stu901vwx"

@@ -42,6 +42,7 @@ Install the pre-commit hook into any git repository:
 cd /path/to/your/git/repo
 python -m promptshield.cli install-hook
 ```
+The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit.
 Any staged commit with unmasked keys or credentials will be stopped.
 
 ### 4. Sanitising System Clipboard
