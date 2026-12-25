@@ -22,7 +22,7 @@
     },
     {
       "allow_empty": false,
-      "count": 6,
+      "count": 7,
       "exclude": [],
       "id": "catalogue.tests",
       "include": [],
@@ -34,7 +34,8 @@
         "tests/test_clipboard.py",
         "tests/test_detector.py",
         "tests/test_guard.py",
-        "tests/test_redactor.py"
+        "tests/test_redactor.py",
+        "tests/test_release.py"
       ],
       "pattern": "tests/",
       "purpose": "Find the unit tests for each local component."
@@ -104,20 +105,20 @@
   "conditional_artifacts": [],
   "coverage": {
     "access_counts": {
-      "content": 63,
+      "content": 64,
       "metadata": 1
     },
-    "path_count": 64,
+    "path_count": 65,
     "provenance": "derived from inventory.manifest; no test execution claim",
     "role_counts": {
       "documentation": 15,
       "generated": 5,
       "source": 41,
-      "test": 5
+      "test": 6
     },
     "tracking_counts": {
       "intended": 1,
-      "tracked": 63
+      "tracked": 64
     }
   },
   "domain_relationships": [
@@ -1166,6 +1167,21 @@
         ],
         "tracking": "tracked"
       },
+      "tests/test_release.py": {
+        "access": "content",
+        "kind": "file",
+        "owner": "quality.tests",
+        "policy": {
+          "basis": "authored inventory rule",
+          "index_excluded": false,
+          "inventory_excluded": false,
+          "rule": "inventory.3"
+        },
+        "roles": [
+          "test"
+        ],
+        "tracking": "tracked"
+      },
       "web/app.js": {
         "access": "content",
         "kind": "file",
@@ -1273,6 +1289,7 @@
       "tests/test_detector.py": "quality.tests.engine_detector",
       "tests/test_guard.py": "quality.tests.engine_guard",
       "tests/test_redactor.py": "quality.tests.engine_redactor",
+      "tests/test_release.py": "quality.tests",
       "web/app.js": "web.public",
       "web/index.html": "web.public",
       "web/style.css": "web.public"
@@ -1281,7 +1298,7 @@
   "metadata": {
     "generated_by": "scripts/project_map.py",
     "generation_command": "python scripts/project_map.py build",
-    "inventory_path_sha256": "5257a3f731f4596a2a40a2fe7fe105a1d2e051e7a51aed5808241cfa38db3078",
+    "inventory_path_sha256": "6e36fe367742656c6609335b8e7b204edae501ef7b26219cdfe71b52c871313c",
     "source_sha256": "e1a169d925987a8b8512a3681e93bc4c9a5fcb293bdd6f27ca9038c4a60c182d"
   },
   "nodes": [
@@ -1965,15 +1982,16 @@
       "confidence": null,
       "coverage": {
         "access_counts": {
-          "content": 1
+          "content": 2
         },
-        "path_count": 1,
+        "path_count": 2,
         "provenance": "derived from inventory.manifest; no test execution claim",
         "role_counts": {
-          "source": 1
+          "source": 1,
+          "test": 1
         },
         "tracking_counts": {
-          "tracked": 1
+          "tracked": 2
         }
       },
       "domain": "domain.operations",
@@ -1988,7 +2006,7 @@
       "incoming_relationships": [
         "relation.4"
       ],
-      "inventory_count": 1,
+      "inventory_count": 2,
       "lifecycle": {
         "governance": "not_applicable",
         "implementation": "implemented",
@@ -2860,9 +2878,9 @@
     "by_type": {
       "component": 19
     },
-    "inventory_paths": 63,
+    "inventory_paths": 64,
     "legacy_paths": 0,
-    "mapped_nonlegacy_paths": 63,
+    "mapped_nonlegacy_paths": 64,
     "nodes": 19,
     "relationships": 30
   },

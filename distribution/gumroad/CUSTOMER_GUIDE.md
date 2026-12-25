@@ -10,7 +10,7 @@ Welcome to PromptShield Pro. This guide covers setup and daily operation.
 
 ## Step 1: Unpack and Verify
 
-1. Extract `PromptShield-Pro-v1.0.0.zip` to your chosen directory.
+1. Extract the `PromptShield-Pro` ZIP file to your chosen directory.
 2. Open a terminal or PowerShell prompt in that directory.
 3. Test execution:
    ```bash

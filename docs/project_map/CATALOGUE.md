@@ -47,9 +47,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 64 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 63
-- Non-legacy content ownership projection paths: 63
+- Complete manifest paths: 65 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 64
+- Non-legacy content ownership projection paths: 64
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -189,7 +189,7 @@ Include: none. Exclude: none.
 - [promptshield/guard.py](../../promptshield/guard.py)
 - [promptshield/redactor.py](../../promptshield/redactor.py)
 
-### Engine and interface tests (6)
+### Engine and interface tests (7)
 
 Find the unit tests for each local component. Primary pattern: `tests/`.
 Include: none. Exclude: none.
@@ -200,6 +200,7 @@ Include: none. Exclude: none.
 - [tests/test_detector.py](../../tests/test_detector.py)
 - [tests/test_guard.py](../../tests/test_guard.py)
 - [tests/test_redactor.py](../../tests/test_redactor.py)
+- [tests/test_release.py](../../tests/test_release.py)
 
 ### Browser source assets (3)
 
@@ -387,7 +388,7 @@ directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 - `interface.integrations` (2): (repository root) (2)
 - `project.boundary` (7): (repository root) (7)
 - `project.docs` (16): (repository root) (10), docs/ (6)
-- `quality.tests` (1): tests/ (1)
+- `quality.tests` (2): tests/ (2)
 - `quality.tests.engine_detector` (1): tests/ (1)
 - `quality.tests.engine_guard` (1): tests/ (1)
 - `quality.tests.engine_redactor` (1): tests/ (1)

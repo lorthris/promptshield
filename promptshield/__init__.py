@@ -1,6 +1,6 @@
 """PromptShield - Local secret and PII sanitiser for developer AI workflows."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "PromptShield"
 
 from promptshield.clipboard import ClipboardError

@@ -1,6 +1,7 @@
 """Automated build and packaging script for PromptShield commercial distribution."""
 
 import os
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -8,8 +9,10 @@ from pathlib import Path
 
 def build_distribution():
     base_dir = Path(__file__).resolve().parent.parent
+    source = (base_dir / "promptshield" / "__init__.py").read_text(encoding="utf-8")
+    version = re.search(r'^__version__ = "([^"]+)"', source, re.MULTILINE)[1]
     dist_output = base_dir / "dist_output"
-    staging_dir = dist_output / "PromptShield-Pro-v1.0.0"
+    staging_dir = dist_output / f"PromptShield-Pro-v{version}"
 
     # Reset staging
     if dist_output.exists():
@@ -94,26 +97,26 @@ Open `web/index.html` in any modern web browser. No internet connection or serve
     (staging_dir / "QUICKSTART.md").write_text(quickstart_content, encoding="utf-8")
 
     # Create setup.py for pip install
-    setup_content = """from setuptools import setup, find_packages
+    setup_content = f"""from setuptools import setup, find_packages
 
 setup(
     name="promptshield",
-    version="1.0.0",
+    version="{version}",
     description="Local zero-telemetry secret and PII sanitiser for developer AI workflows",
     author="PromptShield",
     packages=find_packages(),
-    entry_points={
+    entry_points={{
         "console_scripts": [
             "promptshield = promptshield.cli:main",
         ],
-    },
+    }},
     python_requires=">=3.8",
 )
 """
     (staging_dir / "setup.py").write_text(setup_content, encoding="utf-8")
 
     # Create ZIP archive
-    zip_path = dist_output / "PromptShield-Pro-v1.0.0.zip"
+    zip_path = dist_output / f"PromptShield-Pro-v{version}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
         for root, _, files in os.walk(staging_dir):
             for file in files:

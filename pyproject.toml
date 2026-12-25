@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "promptshield-core"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Local zero-telemetry secret sanitiser and LLM prompt injection firewall"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -49,6 +49,9 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.8.0",
 ]
+
+[tool.setuptools.dynamic]
+version = {attr = "promptshield.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["."]
