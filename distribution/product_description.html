@@ -11,10 +11,10 @@
 <ul>
   <li><strong>Deterministic Pseudonyms:</strong> Identical secrets receive the same pseudonym throughout the prompt (e.g. <code>[ANTHROPIC_KEY_1]</code>). The AI model retains full relational context and code reasoning without ever seeing your actual keys.</li>
   <li><strong>Two-Way Session Rehydration:</strong> Send masked logs or prompts to Claude or ChatGPT, then run <code>promptshield restore</code> on the AI response to automatically swap back your real local variables.</li>
-  <li><strong>50+ Secret Detectors + Shannon Entropy:</strong> Catches OpenAI, Anthropic, Gemini, AWS, Stripe, GitHub, Slack tokens, database connection strings, RSA private keys, JWTs, and high-entropy passwords.</li>
+  <li><strong>11 Secret Detectors + Shannon Entropy:</strong> Catches OpenAI, Anthropic, Gemini, AWS, Stripe, GitHub, Slack tokens, database connection strings, RSA private keys, JWTs, and high-entropy passwords.</li>
   <li><strong>Australian &amp; International Identity Rules:</strong> Native algorithmic verification for Australian Tax File Numbers (ATO Mod 11), Medicare numbers, Australian mobiles, credit cards (Luhn check), and private IP blocks.</li>
-  <li><strong>Automated Git Pre-Commit Hook:</strong> One-command install blocks sensitive commits before they are pushed to GitHub or GitLab.</li>
-  <li><strong>System Clipboard Sanitiser:</strong> Sanitise whatever is copied to your clipboard with a single command before pasting into web browsers.</li>
+  <li><strong>Automated Git Pre-Commit Hook:</strong> One-command install blocks sensitive commits before they are pushed to GitHub or GitLab. The hook does not scan binary and UTF-16 files in a diff.</li>
+  <li><strong>System Clipboard Sanitiser:</strong> Sanitise whatever is copied to your clipboard with a single command before pasting into web browsers (Windows and macOS; on Linux, use the documented <code>xclip</code> pipe).</li>
   <li><strong>Offline Web Sandbox:</strong> Standalone browser-based inspection interface included (zero network connection required).</li>
 </ul>
 

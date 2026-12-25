@@ -73,15 +73,20 @@ python -m promptshield.cli restore ai_response.txt --session incident_01 > resto
 ```
 
 ### C. Sanitise your system clipboard instantly:
+Windows and macOS:
 ```bash
 python -m promptshield.cli clip
+```
+Linux, where `clip` does not work (needs `xclip`; writes only after reading and redacting succeeded):
+```bash
+text=$(xclip -o -selection clipboard) && clean=$(printf '%s' "$text" | promptshield redact) && printf '%s' "$clean" | xclip -selection clipboard
 ```
 
 ### D. Install Git Pre-Commit Hook to protect your repository:
 ```bash
 python -m promptshield.cli install-hook
 ```
-The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit.
+The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit. The hook does not scan binary and UTF-16 files in a diff.
 
 ### E. Offline Browser Sandbox:
 Open `web/index.html` in any modern web browser. No internet connection or server required.

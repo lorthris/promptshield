@@ -5,7 +5,6 @@ import codecs
 import io
 import json
 import os
-import re
 import subprocess
 import sys
 import traceback
@@ -13,6 +12,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
 from promptshield.detector import Detector, Finding
+from promptshield.files import write_atomic
 from promptshield.guard import GuardResult, PromptGuard
 from promptshield.redactor import Redactor, SessionError, read_mapping
 
@@ -77,12 +77,15 @@ def report_unreadable(path: str, error: OSError) -> None:
     sys.stderr.write(f"Error: Cannot read {path}: {error.strerror or error}\n")
 
 
-def read_file(path: Path) -> str:
-    """Read a file as UTF-8, or as UTF-16 when it starts with that byte order mark."""
-    data = path.read_bytes()
+def decode(data: bytes) -> str:
+    """Read bytes as UTF-8, or as UTF-16 when they start with that byte order mark."""
     utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
     encoding = "utf-16" if utf16 else "utf-8"
     return io.TextIOWrapper(io.BytesIO(data), encoding=encoding, errors="replace").read()
+
+
+def read_file(path: Path) -> str:
+    return decode(path.read_bytes())
 
 
 def read_input(path_arg: Optional[str]) -> Optional[str]:
@@ -101,7 +104,8 @@ def read_input(path_arg: Optional[str]) -> Optional[str]:
         sys.stderr.write(
             "PromptShield: Reading from standard input (Ctrl+Z and Enter to complete)...\n"
         )
-    return sys.stdin.read()
+    # The text layer would decode with the locale and, on Windows, miss a secret in UTF-16.
+    return decode(sys.stdin.buffer.read())
 
 
 def get_stdin_or_file_content(path_arg: Optional[str]) -> str:
@@ -122,12 +126,14 @@ def mask(value: str) -> str:
 
 def mask_secrets(text: str, category: str) -> str:
     """Mask the secrets in a text that guard matched."""
+    hidden = ""
     if category == "data_exfiltration":
-        # Whatever an exfiltration URL sends counts as secret.
-        text = re.sub(r"(?<==)[^&\s\"'()<>]+", lambda m: mask(m.group()), text)
+        # Whatever an exfiltration URL sends counts as secret, in any quoting.
+        text, mark, _ = text.partition("?")
+        hidden = mark + "***"
     for f in reversed(Detector().scan(text)):
         text = text[: f.start] + mask(f.value) + text[f.end :]
-    return text
+    return text + hidden
 
 
 def findings_to_json(findings: List[Finding]) -> List[Dict[str, object]]:
@@ -302,10 +308,10 @@ def cmd_redact(args: argparse.Namespace) -> int:
     result = redactor.redact(content, session_id=args.session)
 
     if args.in_place:
-        Path(args.file).write_text(result.sanitised_text, encoding="utf-8")
+        write_atomic(args.file, result.sanitised_text)
         sys.stderr.write(f"Updated {args.file} in place ({len(result.findings)} items masked).\n")
     elif args.out:
-        Path(args.out).write_text(result.sanitised_text, encoding="utf-8")
+        write_atomic(args.out, result.sanitised_text)
         sys.stderr.write(
             f"Wrote sanitised output to {args.out} ({len(result.findings)} items masked).\n"
         )
@@ -342,7 +348,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
     restored = redactor.restore(content, session_id=args.session, mapping=mapping_dict)
 
     if args.out:
-        Path(args.out).write_text(restored, encoding="utf-8")
+        write_atomic(args.out, restored)
         sys.stderr.write(f"Wrote restored text to {args.out}\n")
     else:
         sys.stdout.write(restored)
@@ -350,49 +356,13 @@ def cmd_restore(args: argparse.Namespace) -> int:
     return 0
 
 
-# The second line of every hook that install-hook has written.
-HOOK_MARKER = b"# PromptShield automated pre-commit secret leak protection"
 # For a hook of the user's own: a failed git must block too, so no plain pipe.
 MANUAL_HOOK_LINE = (
     "DIFF=$(git diff --cached --no-color --no-ext-diff --no-textconv) && "
     "printf '%s\\n' \"$DIFF\" | promptshield scan || exit 1"
 )
 
-
-def git_hooks_dir() -> Path:
-    """Ask git where it runs hooks from, which follows worktrees and core.hooksPath."""
-    run = subprocess.run(  # noqa: S603
-        ["git", "rev-parse", "--git-path", "hooks"],  # noqa: S607
-        cwd=Path.cwd(),
-        capture_output=True,
-    )
-    if run.returncode:
-        reason = run.stderr.decode("utf-8", errors="replace").strip()
-        raise OSError(f"git could not name the hooks folder: {reason}")
-    return Path.cwd() / os.fsdecode(run.stdout).rstrip("\r\n")
-
-
-def cmd_install_hook(args: argparse.Namespace) -> int:
-    """Install a pre-commit git hook to block un-sanitised secrets."""
-    git_dir = Path.cwd() / ".git"
-    if not git_dir.exists():
-        sys.stderr.write("Error: Current directory is not a git repository.\n")
-        return 2
-
-    hooks_dir = git_hooks_dir()
-    hooks_dir.mkdir(parents=True, exist_ok=True)
-    pre_commit = hooks_dir / "pre-commit"
-    if os.path.lexists(pre_commit) and (
-        pre_commit.is_symlink() or pre_commit.read_bytes().splitlines()[1:2] != [HOOK_MARKER]
-    ):
-        sys.stderr.write(
-            f"Error: {pre_commit} exists and is not a PromptShield hook, so it is left unchanged.\n"
-            "To add the scan by hand, put this line in that sh hook before any exit:\n"
-            f"{MANUAL_HOOK_LINE}\n"
-        )
-        return 2
-
-    script = """#!/bin/sh
+HOOK_SCRIPT = """#!/bin/sh
 # PromptShield automated pre-commit secret leak protection
 echo "[PromptShield] Scanning staged changes for secrets and PII..."
 
@@ -427,16 +397,92 @@ case $STATUS in
     *) block "promptshield could not complete the scan (exit $STATUS)." ;;
 esac
 """
+
+# The hook of release 1.0.0, which install-hook may replace.
+RELEASED_HOOK = """#!/bin/sh
+# PromptShield automated pre-commit secret leak protection
+echo "[PromptShield] Scanning staged files for secrets and PII..."
+
+# Scan git diff of staged changes
+DIFF=$(git diff --cached)
+if [ -z "$DIFF" ]; then
+    exit 0
+fi
+
+# Pipe diff into PromptShield scan
+echo "$DIFF" | python -m promptshield.cli scan
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+    echo ""
+    echo "[PromptShield] COMMIT BLOCKED: Sensitive credentials or PII detected in staged changes!"
+    echo "To sanitise before committing, run: python -m promptshield.cli redact <file>"
+    echo "Or override with: git commit --no-verify"
+    exit 1
+fi
+
+exit 0
+"""
+
+
+def find_git() -> str:
+    """Find git in the absolute PATH folders only.
+
+    Windows also searches the current folder for a bare name, and that is the checkout.
+    """
+    name = "git.exe" if os.name == "nt" else "git"
+    for folder in os.environ.get("PATH", os.defpath).split(os.pathsep):
+        folder = folder.strip('"')
+        candidate = os.path.join(folder, name)
+        if os.path.isabs(folder) and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    raise OSError("git was not found in any absolute folder on PATH")
+
+
+def git_hooks_dir() -> Path:
+    """Ask git where it runs hooks from, which follows worktrees and core.hooksPath."""
+    run = subprocess.run(  # noqa: S603
+        [find_git(), "rev-parse", "--git-path", "hooks"],
+        cwd=Path.cwd(),
+        capture_output=True,
+    )
+    if run.returncode:
+        reason = run.stderr.decode("utf-8", errors="replace").strip()
+        raise OSError(f"git could not name the hooks folder: {reason}")
+    return Path.cwd() / os.fsdecode(run.stdout).rstrip("\r\n")
+
+
+def cmd_install_hook(args: argparse.Namespace) -> int:
+    """Install a pre-commit git hook to block un-sanitised secrets."""
+    git_dir = Path.cwd() / ".git"
+    if not git_dir.exists():
+        sys.stderr.write("Error: Current directory is not a git repository.\n")
+        return 2
+
+    hooks_dir = git_hooks_dir()
+    hooks_dir.mkdir(parents=True, exist_ok=True)
+    pre_commit = hooks_dir / "pre-commit"
+    ours = (HOOK_SCRIPT.encode(), RELEASED_HOOK.encode())
+    # Git does not track hooks, so a line that a person added would be lost for good.
+    if os.path.lexists(pre_commit) and (
+        pre_commit.is_symlink() or pre_commit.read_bytes().replace(b"\r\n", b"\n") not in ours
+    ):
+        sys.stderr.write(
+            f"Error: {pre_commit} exists and is not a hook as PromptShield wrote it, "
+            "so it is left unchanged.\n"
+            "To add the scan by hand, put this line in that sh hook before any exit:\n"
+            f"{MANUAL_HOOK_LINE}\n"
+        )
+        return 2
+
     # Git skips a hook that is not executable, and sh rejects CRLF line ends.
-    with open(pre_commit, "w", encoding="utf-8", newline="\n") as f:
-        f.write(script)
-    pre_commit.chmod(pre_commit.stat().st_mode | 0o111)
+    write_atomic(pre_commit, HOOK_SCRIPT, newline="\n", add_mode=0o111)
     sys.stdout.write(f"Successfully installed PromptShield pre-commit hook to {pre_commit}\n")
     return 0
 
 
 def write_sanitised(result: GuardResult, out: str) -> None:
-    Path(out).write_text(result.sanitized_prompt, encoding="utf-8")
+    write_atomic(out, result.sanitized_prompt)
 
 
 def write_guard_verdict(result: GuardResult, args: argparse.Namespace) -> None:
@@ -533,7 +579,17 @@ def discard_unwritable_stdout() -> None:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
+def write_utf8_off_the_console() -> None:
+    """Write UTF-8 to a pipe or file, whatever code page the platform would pick."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure and not stream.isatty():
+            # Without errors, a new encoding would reset the handler to strict.
+            reconfigure(encoding="utf-8", errors=stream.errors)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    write_utf8_off_the_console()
     parser = argparse.ArgumentParser(
         prog="promptshield",
         description="Local zero-telemetry secret and PII sanitiser for developer AI workflows.",

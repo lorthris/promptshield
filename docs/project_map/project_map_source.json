@@ -273,7 +273,8 @@
         "governance": "not_applicable"
       },
       "paths": [
-        "promptshield/redactor.py"
+        "promptshield/redactor.py",
+        "promptshield/files.py"
       ],
       "evidence": [
         {
@@ -330,7 +331,7 @@
       "evidence": [
         {
           "path": "AGENTS.md",
-          "locator": "Local clipboard sanitiser with fallback mechanisms.",
+          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
           "claim": "Repository evidence for local clipboard sanitisation."
         }
       ],
@@ -740,7 +741,7 @@
       "evidence": [
         {
           "path": "AGENTS.md",
-          "locator": "Local clipboard sanitiser with fallback mechanisms.",
+          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
           "claim": "Repository evidence for local clipboard sanitisation."
         }
       ]
@@ -1352,6 +1353,13 @@
       "owner": "engine.redactor",
       "kind": "exact",
       "pattern": "promptshield/redactor.py",
+      "priority": 10
+    },
+    {
+      "id": "inventory.files",
+      "owner": "engine.redactor",
+      "kind": "exact",
+      "pattern": "promptshield/files.py",
       "priority": 10
     },
     {

@@ -43,11 +43,16 @@ cd /path/to/your/git/repo
 python -m promptshield.cli install-hook
 ```
 The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit.
-Any staged commit with unmasked keys or credentials will be stopped.
+A commit whose staged text changes hold a detected key or credential is stopped. The hook does not scan binary and UTF-16 files in a diff.
 
 ### 4. Sanitising System Clipboard
-Copy any text, then run:
+On Windows and macOS, copy any text, then run:
 ```bash
 python -m promptshield.cli clip
 ```
 Your clipboard now holds the sanitised version.
+
+On Linux, `clip` does not work. With `xclip` and the package installed, use this pipe, which writes only after reading and redacting succeeded:
+```bash
+text=$(xclip -o -selection clipboard) && clean=$(printf '%s' "$text" | promptshield redact) && printf '%s' "$clean" | xclip -selection clipboard
+```

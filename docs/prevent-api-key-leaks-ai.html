@@ -37,7 +37,7 @@
       <p style="color: #cbd5e1; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.6;">
         Modern engineering workflows increasingly rely on LLM coding assistants like Claude, ChatGPT, and GitHub Copilot. The most common attack vector is unintentional: a developer pastes an error traceback or an ORM database connection string directly into a chat window. Once submitted, those credentials enter third-party logging and evaluation pipelines.
       </p>
-      
+
       <h3 style="font-size: 1.15rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Why Basic Find-and-Replace Fails</h3>
       <p style="color: #cbd5e1; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.6;">
         Naively replacing secrets with <code>[REDACTED]</code> destroys the structural context the LLM needs to resolve errors. If two different database URIs or API keys are both replaced with the same blank token, the model cannot deduce which variable failed.
@@ -52,7 +52,7 @@
     <div style="text-align: center; margin: 3rem 0;">
       <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Protect Your Terminal &amp; Prompts Now</h2>
       <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-        Get PromptShield Pro with automated Git pre-commit hooks, clipboard daemon, and reverse session rehydration.
+        Get PromptShield Pro with automated Git pre-commit hooks, clipboard sanitiser, and reverse session rehydration.
       </p>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="index.html#playground" class="btn btn-secondary">Try Live Sandbox</a>

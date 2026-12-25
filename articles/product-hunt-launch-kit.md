@@ -32,7 +32,7 @@ We built PromptShield to solve both with zero external dependencies and 100% off
 🛡️ Outbound: PromptShield Pro
 - Replaces secrets with deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM code reasoning stays intact.
 - Two-way session rehydration: swap live variables back into AI replies with one command.
-- Automated Git pre-commit hooks and system clipboard sanitiser daemon.
+- Automated Git pre-commit hooks and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux).
 
 ⚡ Inbound: PromptShield Guard
 - Evaluates prompts in < 0.2ms (pure standard library Python).

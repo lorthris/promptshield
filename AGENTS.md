@@ -7,7 +7,7 @@ Instructions for autonomous AI agents in this repository.
 - `promptshield/detector.py`: Heuristics, signatures, Shannon entropy, and checksums for secret and PII detection.
 - `promptshield/redactor.py`: Deterministic pseudonym substitution and restore mapping.
 - `promptshield/guard.py`: Heuristic firewall against prompt injections and jailbreaks.
-- `promptshield/clipboard.py`: Local clipboard sanitiser with fallback mechanisms.
+- `promptshield/clipboard.py`: Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.
 - `promptshield/cli.py`: Unified command-line interface and entry points.
 - `docs/`: Static web demonstration and documentation served through GitHub Pages.
 - `tests/`: Automated unit tests.

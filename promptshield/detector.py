@@ -65,6 +65,15 @@ def australian_tfn_valid(tfn_str: str) -> bool:
     return total % 11 == 0
 
 
+def australian_medicare_valid(number: str) -> bool:
+    """Validate the check digit, the ninth, of an Australian Medicare card number."""
+    digits = [int(c) for c in number if c.isdigit()]
+    if len(digits) not in (10, 11) or not 2 <= digits[0] <= 6 or digits[9] == 0:
+        return False
+    total = sum(d * w for d, w in zip(digits, (1, 3, 7, 9, 1, 3, 7, 9)))
+    return total % 10 == digits[8]
+
+
 class Detector:
     """Scans text for sensitive patterns, PII, and high-entropy tokens."""
 
@@ -73,10 +82,11 @@ class Detector:
         (
             "CREDENTIAL",
             "private_key",
-            # The whole block when its END line comes before another BEGIN, else the header.
+            # The whole block when the next marker is its own END line, else the header.
+            # The bounded suffix keeps a long run of words from being rescanned.
             re.compile(
-                r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY[^-]*-----"
-                r"(?:(?:(?!-----BEGIN)[\s\S])*?-----END (?:[A-Z0-9]+ )*PRIVATE KEY[^-]*-----)?"
+                r"-----BEGIN ((?:[A-Z0-9]+ )*PRIVATE KEY[^-]{0,64})-----"
+                r"(?:(?:(?!-----(?:BEGIN|END) )[\s\S])*-----END \1-----)?"
             ),
             0.99,
         ),
@@ -168,15 +178,32 @@ class Detector:
 
     CANDIDATE_CC = re.compile(r"\b(?:\d[ -]?){13,19}\b")
     CANDIDATE_TFN = re.compile(r"\b\d{3}[\s-]?\d{3}[\s-]?\d{2,3}\b")
+    # One in twenty ten-digit numbers passes the check digit, so a bare one needs the word before it.
+    CANDIDATE_MEDICARE = re.compile(
+        r"(?:\b(\d{4}[ -]\d{5}[ -]\d(?:[ /-]?\d)?)|medicare\D{0,30}(\d{10,11}))\b",
+        re.IGNORECASE,
+    )
     HIGH_ENTROPY_TOKEN = re.compile(r"\b[A-Za-z0-9+/_-]{24,}\b")
-    # The body admits base64 only, so a key between the markers is still judged.
-    CERTIFICATE_BLOCK = re.compile(
-        r"-----BEGIN ((?:TRUSTED |X509 )?CERTIFICATE)-----[A-Za-z0-9+/=\s]*-----END \1-----"
+    # Blocks of public material, whose base64 would read as a secret.
+    PUBLIC_BLOCK = re.compile(
+        r"-----BEGIN ((?:TRUSTED |X509 )?CERTIFICATE|(?:NEW )?CERTIFICATE REQUEST|X509 CRL"
+        r"|(?:RSA )?PUBLIC KEY|PKCS7|DH PARAMETERS)-----"
+        r"((?:(?!-----(?:BEGIN|END) )[A-Za-z0-9+/=\s-])*)-----END \1-----"
     )
 
     def __init__(self, check_entropy: bool = True, entropy_threshold: float = 4.2):
         self.check_entropy = check_entropy
         self.entropy_threshold = entropy_threshold
+
+    @staticmethod
+    def _blank_public_block(match: "re.Match[str]") -> str:
+        """Blank a block whose body is DER in base64, each line with or without a diff mark."""
+        lines = (line.strip() for line in match.group(2).splitlines())
+        body = "".join(line[1:].strip() if line[:1] in ("+", "-") else line for line in lines)
+        # DER starts with a sequence, which base64 writes as "M"; a bare secret is judged.
+        if re.fullmatch(r"M[A-Za-z0-9+/=]*", body):
+            return " " * len(match.group(0))
+        return match.group(0)
 
     def scan(self, text: str) -> List[Finding]:
         """Scan input text and return all detected sensitive findings."""
@@ -225,7 +252,23 @@ class Detector:
                     )
                     covered_spans.append((start, end))
 
-        # 3. Australian Tax File Number check
+        # 3. Australian Medicare card number check
+        for match in self.CANDIDATE_MEDICARE.finditer(text):
+            start, end = match.span(match.lastindex)
+            if australian_medicare_valid(text[start:end]) and not span_overlaps(start, end):
+                findings.append(
+                    Finding(
+                        category="PII",
+                        rule_name="australian_medicare",
+                        value=text[start:end],
+                        start=start,
+                        end=end,
+                        confidence=0.90,
+                    )
+                )
+                covered_spans.append((start, end))
+
+        # 4. Australian Tax File Number check
         for match in self.CANDIDATE_TFN.finditer(text):
             raw = match.group(0)
             digits_only = re.sub(r"\D", "", raw)
@@ -244,11 +287,11 @@ class Detector:
                     )
                     covered_spans.append((start, end))
 
-        # 4. High-entropy token detection (catches custom tokens and passwords)
+        # 5. High-entropy token detection (catches custom tokens and passwords)
         if self.check_entropy:
-            # A certificate is public high-entropy text, so only signatures judge it.
-            covered_spans.extend(m.span() for m in self.CERTIFICATE_BLOCK.finditer(text))
-            for match in self.HIGH_ENTROPY_TOKEN.finditer(text):
+            # Spaces keep the offsets and part a token from the marker it touches.
+            searched = self.PUBLIC_BLOCK.sub(self._blank_public_block, text)
+            for match in self.HIGH_ENTROPY_TOKEN.finditer(searched):
                 token = match.group(0)
                 start, end = match.span()
                 if span_overlaps(start, end):

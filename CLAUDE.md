@@ -7,7 +7,7 @@ Guidelines for AI coding assistants working in this repository.
 - `promptshield/detector.py`: Scans text for credentials, tokens, PII, and high-entropy secrets.
 - `promptshield/redactor.py`: Applies deterministic masking and rehydration mappings.
 - `promptshield/guard.py`: Detects and blocks prompt injections, jailbreaks, and system prompt leaks.
-- `promptshield/clipboard.py`: Background system clipboard sanitiser.
+- `promptshield/clipboard.py`: Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.
 - `promptshield/cli.py`: Unified command-line interface.
 - `docs/`: Live interactive web application (GitHub Pages).
 - `tests/`: Automated unit test suite.

@@ -68,8 +68,8 @@ The tool swaps back your local variables automatically.
 
 The easiest way to prevent accidents is stopping them before data leaves your workstation:
 
-1. **Automated Git Pre-Commit Hooks:** Intercept secrets before they reach GitHub or GitLab.
-2. **Clipboard Daemon:** Automatically scrub credentials from your system clipboard before you paste into your web browser.
+1. **Automated Git Pre-Commit Hooks:** Intercept secrets before they reach GitHub or GitLab. The hook does not scan binary and UTF-16 files in a diff.
+2. **Clipboard Sanitiser:** Scrub credentials from your system clipboard with one command before you paste into your web browser (Windows and macOS; on Linux, use the documented `xclip` pipe).
 
 You can test this interactive sanitisation live directly in your browser without installing anything:
 👉 **[Try the PromptShield Interactive Sandbox](https://lorthris.github.io/promptshield/)**

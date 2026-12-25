@@ -1,5 +1,6 @@
 """Unit tests for the redactor engine and rehydration."""
 
+import os
 import shutil
 import tempfile
 import unittest
@@ -32,6 +33,31 @@ class TestRedactor(unittest.TestCase):
         self.assertEqual(self.redactor.restore(two.sanitised_text, session_id="s"), second)
         self.assertEqual(again.sanitised_text, f"{two.sanitised_text} {one.sanitised_text}")
         self.assertEqual(len(again.mapping), 2)
+
+    def test_a_known_value_takes_the_requested_style(self):
+        first, second = "ghp_" + "a1" * 18, "ghp_" + "b2" * 18
+        hashing = Redactor(style="hash", session_dir=self.temp_dir)
+        numbered = self.redactor.redact(first, session_id="s")
+        hashed = hashing.redact(first, session_id="s")
+        self.assertRegex(hashed.sanitised_text, r"^\[SECRET_HASH_[0-9a-f]{8}\]$")
+        other = hashing.redact(second, session_id="s")
+        again = self.redactor.redact(second, session_id="s")
+        self.assertRegex(again.sanitised_text, r"^\[GITHUB_TOKEN_\d+\]$")
+        for result, value in ((numbered, first), (hashed, first), (other, second), (again, second)):
+            self.assertEqual(self.redactor.restore(result.sanitised_text, session_id="s"), value)
+
+    def test_a_token_in_the_input_is_not_given_to_a_new_value(self):
+        text = "[EMAIL_ADDRESS_1] and bob@example.com"
+        result = self.redactor.redact(text, session_id="s")
+        self.assertEqual(result.sanitised_text, "[EMAIL_ADDRESS_1] and [EMAIL_ADDRESS_2]")
+        self.assertEqual(self.redactor.restore(result.sanitised_text, session_id="s"), text)
+
+    def test_a_run_without_findings_leaves_the_session_file(self):
+        self.redactor.redact("ghp_" + "a1" * 18, session_id="s")
+        session = self.temp_dir / "s.json"
+        os.utime(session, (1000000000, 1000000000))
+        self.redactor.redact("public notes", session_id="s")
+        self.assertEqual(session.stat().st_mtime, 1000000000)
 
     def test_redacted_style_offers_no_restore(self):
         redactor = Redactor(style="redacted", session_dir=self.temp_dir)

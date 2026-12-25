@@ -2,7 +2,7 @@
   "catalogues": [
     {
       "allow_empty": false,
-      "count": 6,
+      "count": 7,
       "exclude": [],
       "id": "catalogue.engines",
       "include": [],
@@ -13,6 +13,7 @@
         "promptshield/cli.py",
         "promptshield/clipboard.py",
         "promptshield/detector.py",
+        "promptshield/files.py",
         "promptshield/guard.py",
         "promptshield/redactor.py"
       ],
@@ -103,20 +104,20 @@
   "conditional_artifacts": [],
   "coverage": {
     "access_counts": {
-      "content": 62,
+      "content": 63,
       "metadata": 1
     },
-    "path_count": 63,
+    "path_count": 64,
     "provenance": "derived from inventory.manifest; no test execution claim",
     "role_counts": {
       "documentation": 15,
       "generated": 5,
-      "source": 40,
+      "source": 41,
       "test": 5
     },
     "tracking_counts": {
       "intended": 1,
-      "tracked": 62
+      "tracked": 63
     }
   },
   "domain_relationships": [
@@ -925,6 +926,21 @@
         ],
         "tracking": "tracked"
       },
+      "promptshield/files.py": {
+        "access": "content",
+        "kind": "file",
+        "owner": "engine.redactor",
+        "policy": {
+          "basis": "authored inventory rule",
+          "index_excluded": false,
+          "inventory_excluded": false,
+          "rule": "inventory.files"
+        },
+        "roles": [
+          "source"
+        ],
+        "tracking": "tracked"
+      },
       "promptshield/guard.py": {
         "access": "content",
         "kind": "file",
@@ -1241,6 +1257,7 @@
       "promptshield/cli.py": "interface.cli",
       "promptshield/clipboard.py": "interface.clipboard",
       "promptshield/detector.py": "engine.detector",
+      "promptshield/files.py": "engine.redactor",
       "promptshield/guard.py": "engine.guard",
       "promptshield/redactor.py": "engine.redactor",
       "promptshield_avatar.jpg": "project.docs",
@@ -1264,8 +1281,8 @@
   "metadata": {
     "generated_by": "scripts/project_map.py",
     "generation_command": "python scripts/project_map.py build",
-    "inventory_path_sha256": "a5f38b5941a78c831e553b7252232bf4195d3de436ff1f05e0c20de223d8c8c4",
-    "source_sha256": "4747d16006ca345c641a545e49a8d04d5bcc719640bbb9593f99ee951d88dbf6"
+    "inventory_path_sha256": "5257a3f731f4596a2a40a2fe7fe105a1d2e051e7a51aed5808241cfa38db3078",
+    "source_sha256": "e1a169d925987a8b8512a3681e93bc4c9a5fcb293bdd6f27ca9038c4a60c182d"
   },
   "nodes": [
     {
@@ -1480,15 +1497,15 @@
       "confidence": null,
       "coverage": {
         "access_counts": {
-          "content": 1
+          "content": 2
         },
-        "path_count": 1,
+        "path_count": 2,
         "provenance": "derived from inventory.manifest; no test execution claim",
         "role_counts": {
-          "source": 1
+          "source": 2
         },
         "tracking_counts": {
-          "tracked": 1
+          "tracked": 2
         }
       },
       "domain": "domain.application",
@@ -1508,7 +1525,7 @@
         "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
         "relation.tests.quality.tests.interface_cli.engine.redactor"
       ],
-      "inventory_count": 1,
+      "inventory_count": 2,
       "lifecycle": {
         "governance": "not_applicable",
         "implementation": "implemented",
@@ -1519,7 +1536,8 @@
         "relation.depends_on.engine.redactor.engine.detector"
       ],
       "paths": [
-        "promptshield/redactor.py"
+        "promptshield/redactor.py",
+        "promptshield/files.py"
       ],
       "phases": [],
       "plans": [],
@@ -1718,7 +1736,7 @@
       "evidence": [
         {
           "claim": "Repository evidence for local clipboard sanitisation.",
-          "locator": "Local clipboard sanitiser with fallback mechanisms.",
+          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
           "path": "AGENTS.md"
         }
       ],
@@ -2493,7 +2511,7 @@
       "evidence": [
         {
           "claim": "Repository evidence for local clipboard sanitisation.",
-          "locator": "Local clipboard sanitiser with fallback mechanisms.",
+          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
           "path": "AGENTS.md"
         }
       ],
@@ -2842,9 +2860,9 @@
     "by_type": {
       "component": 19
     },
-    "inventory_paths": 62,
+    "inventory_paths": 63,
     "legacy_paths": 0,
-    "mapped_nonlegacy_paths": 62,
+    "mapped_nonlegacy_paths": 63,
     "nodes": 19,
     "relationships": 30
   },

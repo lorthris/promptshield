@@ -24,7 +24,7 @@ Two problems kept biting teams we spoke with:
 2. Prompt injection and jailbreaks bypassing basic rules in customer-facing LLM agents.
 
 PromptShield solves both with zero external packages (pure standard library Python) and zero telemetry:
-- Outbound (PromptShield Pro): Masks credentials using deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM reasoning remains intact. Supports two-way rehydration to swap real variables back into AI replies, an automated Git pre-commit hook, and a clipboard daemon. Includes ATO TFN Mod 11, Medicare, and Luhn checks.
+- Outbound (PromptShield Pro): Masks credentials using deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM reasoning remains intact. Supports two-way rehydration to swap real variables back into AI replies, an automated Git pre-commit hook, and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux). Includes ATO TFN Mod 11, Medicare, and Luhn checks.
 - Inbound (PromptShield Guard): An ultra-fast (<0.2ms) pattern and heuristic firewall that blocks direct overrides, DAN/jailbreak personas, system prompt extraction leaks, and invisible unicode payloads before queries hit model APIs.
 
 You can test both live in your browser (all client-side WebAssembly/JS, nothing sent over the wire):
@@ -70,7 +70,7 @@ Would love feedback on our regex suites and edge case coverage!
 If you run LLM pipelines or terminal AI tools, credential leaks and prompt injection are persistent headaches.
 
 I open-sourced PromptShield:
-- Detects 50+ API key signatures (OpenAI, Anthropic, AWS, Stripe, etc.) + Shannon entropy.
+- Detects 11 secret signatures (OpenAI, Anthropic, AWS, Stripe, etc.) + Shannon entropy.
 - Intercepts ChatML/LLaMA delimiter injection, markdown image data exfiltration, and DAN jailbreak patterns.
 - Runs 100% locally with zero external network calls.
 
@@ -85,17 +85,17 @@ Source: https://github.com/lorthris/promptshield
 
 **Post 1:**
 > Stop leaking database passwords and API keys into ChatGPT and Claude prompts.
-> 
+>
 > Introducing PromptShield: a local, zero-telemetry security suite that sanitises credentials with deterministic pseudonyms AND blocks prompt injections in < 0.2ms.
-> 
+>
 > 🛡️ 100% offline. Zero tracking.
-> 
+>
 > Try live: https://lorthris.github.io/promptshield/ 🧵👇
 
 **Post 2:**
 > 1/ Outbound Protection (PromptShield Pro):
 > It replaces keys with consistent tokens like `[ANTHROPIC_KEY_1]` so the model keeps its code reasoning context.
-> 
+>
 > Then run `promptshield restore` on the reply to automatically swap back your real local variables.
 
 **Post 3:**
@@ -108,7 +108,7 @@ Source: https://github.com/lorthris/promptshield
 
 **Post 4:**
 > Full source code, CLI installer, and automated Git pre-commit hooks are available now:
-> 
+>
 > 🐍 PyPI: pip install promptshield-core
 > 📦 GitHub: https://github.com/lorthris/promptshield
 > 🛒 Gumroad Store: https://lorthris.gumroad.com

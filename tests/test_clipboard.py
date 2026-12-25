@@ -2,8 +2,11 @@
 
 import contextlib
 import io
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -267,9 +270,41 @@ class TestClipboard(unittest.TestCase):
         with fake_backends("linux", tk):
             code, err = self.clip()
             self.assertEqual(code, 2, err)
-            self.assertIn("xclip -o -selection clipboard | promptshield redact", err)
+            self.assertIn("xclip -o -selection clipboard", err)
+            self.assertIn("promptshield redact", err)
             self.assertFalse(clipboard.set_clipboard_text("text"))
         tk.Tk.assert_not_called()
+
+    @unittest.skipUnless(os.name == "posix", "needs a POSIX shell")
+    def test_linux_pipe_writes_only_after_reading_and_redacting(self):
+        pipe = clipboard.UNSUPPORTED_MESSAGE.split("Use: ")[1]
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        clip = folder / "clip"
+
+        def tool(name, body):
+            (folder / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+            (folder / name).chmod(0o755)
+
+        for read, redact, expected in (
+            (1, "cat", "old secret"),
+            (0, "exit 2", "old secret"),
+            (0, "tr a-z A-Z", "OLD SECRET"),
+        ):
+            with self.subTest(read=read, redact=redact):
+                clip.write_text("old secret", encoding="utf-8")
+                # A read that fails prints nothing, as xclip does.
+                output = f"cat '{clip}'" if not read else f"exit {read}"
+                tool(
+                    "xclip",
+                    # The writer reads all its input before it replaces the clipboard, as xclip does.
+                    f'for a; do [ "$a" = -o ] && {{ {output}; exit; }}; done\n'
+                    f"data=$(cat); printf %s \"$data\" > '{clip}'",
+                )
+                tool("promptshield", redact)
+                env = {"PATH": f"{folder}{os.pathsep}/usr/bin{os.pathsep}/bin"}
+                subprocess.run(["/bin/sh", "-c", pipe], env=env, capture_output=True)  # noqa: S603
+                self.assertEqual(clip.read_text("utf-8"), expected)
 
     def test_clipboard_error_is_exported(self):
         import promptshield

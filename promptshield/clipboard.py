@@ -17,10 +17,15 @@ HWND_MESSAGE = -3
 # Another program may hold the clipboard for a moment; together about one second.
 OPEN_ATTEMPTS = 20
 OPEN_DELAY_SECONDS = 0.05
+# Writes only when the read and the redaction both succeeded.
+LINUX_PIPE = (
+    "text=$(xclip -o -selection clipboard) && "
+    "clean=$(printf '%s' \"$text\" | promptshield redact) && "
+    "printf '%s' \"$clean\" | xclip -selection clipboard"
+)
 UNSUPPORTED_MESSAGE = (
     "clip does not work on this system: on X11 and similar the clipboard is dropped when the "
-    "program ends. Use: xclip -o -selection clipboard | promptshield redact | "
-    "xclip -selection clipboard"
+    f"program ends. Use: {LINUX_PIPE}"
 )
 
 

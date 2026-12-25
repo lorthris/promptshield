@@ -47,9 +47,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 63 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 62
-- Non-legacy content ownership projection paths: 62
+- Complete manifest paths: 64 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 63
+- Non-legacy content ownership projection paths: 63
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -176,7 +176,7 @@ The docs and web copies contain the same browser implementation, page and styles
 Each catalogue is resolved mechanically from the tracked inventory at build
 time. Listed paths match the complete selector; omitted paths can be excluded.
 
-### Local processing engines (6)
+### Local processing engines (7)
 
 Find detection, masking, guard and clipboard modules. Primary pattern: `promptshield/`.
 Include: none. Exclude: none.
@@ -185,6 +185,7 @@ Include: none. Exclude: none.
 - [promptshield/cli.py](../../promptshield/cli.py)
 - [promptshield/clipboard.py](../../promptshield/clipboard.py)
 - [promptshield/detector.py](../../promptshield/detector.py)
+- [promptshield/files.py](../../promptshield/files.py)
 - [promptshield/guard.py](../../promptshield/guard.py)
 - [promptshield/redactor.py](../../promptshield/redactor.py)
 
@@ -378,7 +379,7 @@ directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 - `delivery.release` (5): distribution/ (3), distribution/gumroad/ (2)
 - `engine.detector` (1): promptshield/ (1)
 - `engine.guard` (1): promptshield/ (1)
-- `engine.redactor` (1): promptshield/ (1)
+- `engine.redactor` (2): promptshield/ (2)
 - `governance.ci` (5): .github/ISSUE_TEMPLATE/ (3), .github/workflows/ (2)
 - `governance.map` (7): docs/project_map/ (6), scripts/ (1)
 - `interface.cli` (2): promptshield/ (2)

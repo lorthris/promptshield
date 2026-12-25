@@ -745,7 +745,7 @@
                 </li>
                 <li class="feature-item">
                   <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Pre-commit hooks, CI/CD Actions &amp; clipboard daemon</span>
+                  <span>Pre-commit hooks, CI/CD Actions &amp; clipboard sanitiser</span>
                 </li>
                 <li class="feature-item">
                   <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
@@ -813,11 +813,11 @@
                 </li>
                 <li class="feature-item">
                   <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Reversible encrypted local vault for prompt restoring</span>
+                  <span>Local session file on your computer for prompt restoring</span>
                 </li>
                 <li class="feature-item">
                   <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Automated background clipboard monitor &amp; Git hook</span>
+                  <span>One-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux) &amp; Git hook</span>
                 </li>
               </ul>
               <div class="card-footer">
@@ -886,7 +886,7 @@
           </div>
           <div class="faq-card">
             <h4 class="faq-q">Can I integrate this into GitHub Actions or pre-commit?</h4>
-            <p class="faq-a">Yes! PromptShield includes native pre-commit configuration hooks and a pre-built GitHub Actions security scanner (<code>uses: lorthris/promptshield@v1</code>) that catches leaks before commits reach remote repositories.</p>
+            <p class="faq-a">Yes! PromptShield includes native pre-commit configuration hooks and a pre-built GitHub Actions security scanner (<code>uses: lorthris/promptshield@v1</code>) that catches leaks before commits reach remote repositories. The hook does not scan binary and UTF-16 files in a diff.</p>
           </div>
           <div class="faq-card">
             <h4 class="faq-q">What if I encounter an issue or have a feature request?</h4>

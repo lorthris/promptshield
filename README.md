@@ -3,7 +3,7 @@
 Local cybersecurity and privacy tool suite for artificial intelligence workflows.
 
 [![PyPI](https://img.shields.io/pypi/v/promptshield-core.svg)](https://pypi.org/project/promptshield-core/)
-[![Tests](https://img.shields.io/badge/tests-108%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-129%20passing-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![Licence](https://img.shields.io/badge/licence-Commercial%20%2F%20Open%20Core-cyan)](https://lorthris.gumroad.com/l/promptshield-suite)
 [![Interactive Sandbox](https://img.shields.io/badge/demo-live%20sandbox-emerald)](https://lorthris.github.io/promptshield/)
@@ -32,13 +32,13 @@ Test both engines directly in your browser:
 ```
 PromptShield/
 ├── promptshield/
-│   ├── detector.py      # 50+ secret signatures, Luhn CC, ATO TFN, Shannon entropy
+│   ├── detector.py      # 11 secret signatures, Luhn CC, ATO TFN, Medicare, Shannon entropy
 │   ├── redactor.py      # Deterministic pseudonym substitution and restore mapping
 │   ├── guard.py         # Prompt injection, jailbreak, and leak defense engine
-│   ├── clipboard.py     # System clipboard background sanitiser
+│   ├── clipboard.py     # Clipboard sanitiser for Windows and macOS
 │   └── cli.py           # Unified command-line interface
 ├── docs/                # Live interactive web application (GitHub Pages)
-└── tests/               # 108 automated unit tests
+└── tests/               # 129 automated unit tests
 ```
 
 ---
@@ -68,7 +68,7 @@ python -m promptshield.cli scan path/to/file.txt
 python -m promptshield.cli scan path/to/file.txt --json
 python -m promptshield.cli scan README.md src/
 ```
-`scan` and `guard` take any number of paths, and `scan` also takes folders. With several paths, `--json` prints one object keyed by file path. The exit code is 0 when clean, 1 for a finding and 2 when the command could not do its job, such as a path that is missing or cannot be read. A certificate block is checked for known signatures only, without the entropy heuristic. A folder scan reads `.env.example` too, because a real key pasted there gets committed, and it skips a dangling link. `redact`, `restore` and `clip` also exit 2 when a session or the clipboard cannot be read or updated. `restore` exits 2 for a session that does not exist in the current folder. `--style redacted` cannot be restored, so it takes no `--session`.
+`scan` and `guard` take any number of paths, and `scan` also takes folders. With several paths, `--json` prints one object keyed by file path. The exit code is 0 when clean, 1 for a finding and 2 when the command could not do its job, such as a path that is missing or cannot be read. A complete block of public material (certificate, certificate request, CRL, public key, PKCS7 or DH parameters) with a DER body in base64 is checked for known signatures only, without the entropy heuristic. A folder scan reads `.env.example` too, because a real key pasted there gets committed, and it skips a dangling link. `redact`, `restore` and `clip` also exit 2 when a session or the clipboard cannot be read or updated. `restore` exits 2 for a session that does not exist in the current folder. `--style redacted` cannot be restored, so it takes no `--session`. Run one command at a time on a session; parallel use of one session is not supported.
 
 ### 2. Mask Secrets with Deterministic Pseudonyms
 ```bash
@@ -93,13 +93,16 @@ python -m promptshield.cli guard system.txt user_prompt.txt
 ```bash
 python -m promptshield.cli clip
 ```
-`clip` works on Windows and macOS. Elsewhere it exits 2, because X11 drops the clipboard when the program ends; use `xclip -o -selection clipboard | promptshield redact | xclip -selection clipboard`.
+`clip` works on Windows and macOS. Elsewhere it exits 2, because X11 drops the clipboard when the program ends. On Linux with `xclip`, use this pipe, which writes only after reading and redacting succeeded:
+```bash
+text=$(xclip -o -selection clipboard) && clean=$(printf '%s' "$text" | promptshield redact) && printf '%s' "$clean" | xclip -selection clipboard
+```
 
 ### 6. Install Automated Git Pre-Commit Hook
 ```bash
 python -m promptshield.cli install-hook
 ```
-The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit. The hook does not scan binary or UTF-16 files in a diff.
+The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit. The hook does not scan binary and UTF-16 files in a diff.
 
 ### 7. GitHub Actions CI/CD Integration
 ```yaml
@@ -119,7 +122,7 @@ Commercial developer packages are available on Gumroad with perpetual rights and
 
 | Package | Purpose | Price (USD) | Link |
 | :--- | :--- | :--- | :--- |
-| **PromptShield Pro** | Outbound secret & PII sanitiser, Git hook, clipboard daemon | \$19 | [Buy Pro Edition](https://lorthris.gumroad.com/l/promptshield-pro) |
+| **PromptShield Pro** | Outbound secret & PII sanitiser, Git hook, clipboard sanitiser | \$19 | [Buy Pro Edition](https://lorthris.gumroad.com/l/promptshield-pro) |
 | **PromptShield Guard** | Inbound prompt injection, jailbreak & leak firewall | \$19 | [Buy Guard Edition](https://lorthris.gumroad.com/l/promptshield-guard) |
 | **Complete AI Security Suite** | Both full packages (Save \$9) | \$29 | [Buy Complete Suite](https://lorthris.gumroad.com/l/promptshield-suite) |
 

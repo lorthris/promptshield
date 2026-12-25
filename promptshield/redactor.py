@@ -8,8 +8,12 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from promptshield.detector import Detector, Finding
+from promptshield.files import write_atomic
 
 NUMBERED_PSEUDONYM = re.compile(r"\[(.+)_(\d+)\]")
+# A digest of digits only has the numbered shape too.
+HASH_PSEUDONYM = re.compile(r"\[SECRET_HASH_[0-9a-f]{8}\]")
+NUMBERED_IN_TEXT = re.compile(r"\[[A-Z0-9_]+_\d+\]")
 
 
 class SessionError(Exception):
@@ -73,9 +77,12 @@ class Redactor:
             )
         findings = self.detector.scan(text)
         if not findings:
-            # Saving also proves the session is usable and lets a later restore find it.
+            # A new session is saved for a later restore; an existing one is only checked.
             if session_id:
-                self._save_session(session_id, {})
+                if (self.session_dir / f"{session_id}.json").exists():
+                    self._load_session(session_id)
+                else:
+                    self._save_session(session_id, {})
             return RedactionResult(
                 sanitised_text=text,
                 findings=[],
@@ -86,7 +93,16 @@ class Redactor:
         # Build deterministic mapping so identical secrets share the same pseudonym
         # A later run must not reuse a token that the session gave to another value.
         existing = self._load_session(session_id) if session_id else {}
-        value_to_pseudonym = {value: token for token, value in existing.items()}
+        numbered = self.style not in ("redacted", "hash")
+        # A token of another style stays in the session for restore but is not handed out.
+        value_to_pseudonym = {
+            value: token
+            for token, value in existing.items()
+            if numbered
+            and NUMBERED_PSEUDONYM.fullmatch(token)
+            and not HASH_PSEUDONYM.fullmatch(token)
+        }
+        taken = set(NUMBERED_IN_TEXT.findall(text))
         next_index: Dict[str, int] = {}
         for token in existing:
             match = NUMBERED_PSEUDONYM.fullmatch(token)
@@ -99,8 +115,12 @@ class Redactor:
             if val not in value_to_pseudonym:
                 label = self._label(finding.rule_name)
                 counter = next_index.get(label, 1)
-                next_index[label] = counter + 1
                 pseudonym = self._generate_pseudonym(finding.rule_name, counter, val)
+                # A number that is already in the input stands for something else there.
+                while numbered and pseudonym in taken:
+                    counter += 1
+                    pseudonym = self._generate_pseudonym(finding.rule_name, counter, val)
+                next_index[label] = counter + 1
                 value_to_pseudonym[val] = pseudonym
 
         # Replace findings in reverse order of start index to preserve string offsets
@@ -162,8 +182,7 @@ class Redactor:
         existing.update(mapping)
         try:
             self.session_dir.mkdir(parents=True, exist_ok=True)
-            with open(session_file, "w", encoding="utf-8") as f:
-                json.dump(existing, f, indent=2)
+            write_atomic(session_file, json.dumps(existing, indent=2))
         except OSError as e:
             raise SessionError(f"Cannot write session {session_file}: {e}") from e
 
