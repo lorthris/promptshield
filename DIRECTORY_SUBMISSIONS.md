@@ -5,7 +5,7 @@ Submit PromptShield to these high-authority developer and AI tooling platforms t
 ---
 
 ## 1. DevHunt (Dedicated Developer Tool Launchpad)
-* **URL:** [devhunt.org/tool/new](https://devhunt.org/tool/new)
+* **URL:** [devhunt.org/account/tools/new](https://devhunt.org/account/tools/new)
 * **Category:** Developer Tools / Security
 * **Tool Name:** `PromptShield`
 * **Tagline:** `Zero-telemetry secret sanitiser & prompt injection detector for AI developers`
