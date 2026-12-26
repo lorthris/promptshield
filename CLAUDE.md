@@ -23,6 +23,7 @@ Guidelines for AI coding assistants working in this repository.
 
 - Follow the `vault-secrets` skill for every login, key and token. Agents own the vault and act in it without asking James.
 - In this repository `python -B ~/.claude/tools/vw-run/vw_run.py` takes the account `promptshield` by itself.
+- The `gumroad` command has no login of its own. Run it as `python -B ~/.claude/tools/vw-run/vw_run.py --env GUMROAD_ACCESS_TOKEN=gumroad-publisher.access_token -- gumroad <arguments>`.
 - Never store or commit plain-text credentials.
 
 ## Conventions

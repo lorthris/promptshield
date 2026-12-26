@@ -3,9 +3,10 @@
 python distribution/gumroad/publish.py            builds the archive and shows the plan
 python distribution/gumroad/publish.py --apply    changes the shop
 
-Needs the `gumroad` CLI, signed in. A licence choice keeps its id and price. The new archive is added
-and checked by a download before the old one leaves the page. The purchase email holds the text of the
-Receipt tab, which this CLI cannot set.
+Needs the `gumroad` CLI and its token. Run it under vw-run, see AGENTS.md:
+--env GUMROAD_ACCESS_TOKEN=gumroad-publisher.access_token. A licence choice keeps its id and price.
+The new archive is added and checked by a download before the old one leaves the page. The purchase
+email holds the text of the Receipt tab, which this CLI cannot set.
 """
 
 import argparse
