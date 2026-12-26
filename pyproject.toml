@@ -39,7 +39,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://lorthris.github.io/promptshield/"
 Repository = "https://github.com/lorthris/promptshield"
-Commercial = "https://lorthris.gumroad.com/l/promptshield-suite"
+Commercial = "https://lorthris.github.io/promptshield/#pricing"
 
 [project.scripts]
 promptshield = "promptshield.cli:main"

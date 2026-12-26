@@ -5,9 +5,9 @@ Local cybersecurity and privacy tool suite for artificial intelligence workflows
 [![PyPI](https://img.shields.io/pypi/v/promptshield-core.svg)](https://pypi.org/project/promptshield-core/)
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
-[![Licence](https://img.shields.io/badge/licence-Commercial%20%2F%20Open%20Core-cyan)](https://lorthris.gumroad.com/l/promptshield-suite)
+[![Licence](https://img.shields.io/badge/licence-Commercial%20%2F%20Open%20Core-cyan)](https://lorthris.github.io/promptshield/#pricing)
 [![Interactive Sandbox](https://img.shields.io/badge/demo-live%20sandbox-emerald)](https://lorthris.github.io/promptshield/)
-[![Coupon](https://img.shields.io/badge/launch%20coupon-20%25%20off%20(LAUNCH20)-orange)](https://lorthris.gumroad.com/l/promptshield-suite)
+[![Coupon](https://img.shields.io/badge/launch%20coupon-20%25%20off%20(LAUNCH20)-orange)](https://lorthris.github.io/promptshield/#pricing)
 
 ## Purpose
 
@@ -118,13 +118,12 @@ The hook calls the `promptshield` command, so install the package first; without
 
 Commercial developer packages are available on Gumroad with perpetual rights and free updates.
 
-🎉 **Launch Special:** Use code **`LAUNCH20`** at checkout for **20% off** any tool or bundle.
+🎉 **Launch Special:** Use code **`LAUNCH20`** at checkout for **20% off** either tool.
 
 | Package | Purpose | Price (USD) | Link |
 | :--- | :--- | :--- | :--- |
 | **PromptShield Pro** | Outbound secret & PII sanitiser, Git hook, clipboard sanitiser | \$19 | [Buy Pro Edition](https://lorthris.gumroad.com/l/promptshield-pro) |
 | **PromptShield Guard** | Inbound prompt injection, jailbreak & leak firewall | \$19 | [Buy Guard Edition](https://lorthris.gumroad.com/l/promptshield-guard) |
-| **Complete AI Security Suite** | Both full packages (Save \$9) | \$29 | [Buy Complete Suite](https://lorthris.gumroad.com/l/promptshield-suite) |
 
 ---
 

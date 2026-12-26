@@ -17,7 +17,7 @@ class TestRelease(unittest.TestCase):
         for page in ("docs/index.html", "web/index.html"):
             with self.subTest(page=page):
                 text = (ROOT / page).read_text(encoding="utf-8")
-                self.assertIn(f'<span class="version-tag">v{__version__} Suite</span>', text)
+                self.assertIn(f'<span class="version-tag">v{__version__}</span>', text)
 
     def test_customer_archive_carries_the_package_version(self):
         with tempfile.TemporaryDirectory() as folder:

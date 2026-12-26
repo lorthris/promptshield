@@ -295,7 +295,7 @@
 
       @media (min-width: 768px) {
         .products-grid {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
         }
       }
 
@@ -315,16 +315,6 @@
         transform: translateY(-4px);
         border-color: rgba(56, 189, 248, 0.5);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.15);
-      }
-
-      .product-card.featured {
-        border-color: rgba(168, 85, 247, 0.45);
-        background: linear-gradient(180deg, #161b2e 0%, #111726 100%);
-      }
-
-      .product-card.featured:hover {
-        border-color: var(--accent-violet);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.2);
       }
 
       .card-link-overlay {
@@ -365,12 +355,6 @@
         letter-spacing: 0.05em;
         border-radius: 9999px;
         backdrop-filter: blur(8px);
-      }
-
-      .badge-bundle {
-        background: rgba(168, 85, 247, 0.85);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.3);
       }
 
       .badge-security {
@@ -709,7 +693,7 @@
       <aside class="promo-callout">
         <div class="promo-primary">
           <span class="promo-badge">🚀 Launch Special</span>
-          <span>Take <strong>20% off</strong> all tools and bundles with coupon code <span class="promo-code">LAUNCH20</span> at checkout.</span>
+          <span>Take <strong>20% off</strong> both tools with coupon code <span class="promo-code">LAUNCH20</span> at checkout.</span>
         </div>
         <div class="promo-footer">
           <span class="promo-footer-item">⚡ Instant digital download</span>
@@ -728,40 +712,6 @@
         </div>
 
         <ul class="products-grid">
-          <!-- Suite Card -->
-          <li class="product-card featured">
-            <a href="https://lorthris.gumroad.com/l/promptshield-suite" class="card-link-overlay">Buy PromptShield Suite</a>
-            <div class="card-image-wrap">
-              <span class="card-badge badge-bundle">Best Value Bundle</span>
-              <img src="https://public-files.gumroad.com/uckbsle3kdhtelozsm3w723ds23r" alt="PromptShield Suite Thumbnail" class="card-img">
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">PromptShield Suite</h3>
-              <p class="card-desc">The complete AI security arsenal. Combines Pro local secret sanitisation with Guard real-time prompt injection defence.</p>
-              <ul class="feature-list">
-                <li class="feature-item">
-                  <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Includes PromptShield Pro &amp; PromptShield Guard</span>
-                </li>
-                <li class="feature-item">
-                  <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Pre-commit hooks, CI/CD Actions &amp; clipboard sanitiser</span>
-                </li>
-                <li class="feature-item">
-                  <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                  <span>Saves 24% compared to purchasing individually</span>
-                </li>
-              </ul>
-              <div class="card-footer">
-                <div class="price-box">
-                  <span class="price-val">$29</span>
-                  <span class="price-sub">Perpetual licence</span>
-                </div>
-                <div class="buy-button">Buy this</div>
-              </div>
-            </div>
-          </li>
-
           <!-- Guard Card -->
           <li class="product-card">
             <a href="https://lorthris.gumroad.com/l/promptshield-guard" class="card-link-overlay">Buy PromptShield Guard</a>
