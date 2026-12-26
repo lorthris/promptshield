@@ -21,12 +21,20 @@ The permitted capital is $20 USD ($40 AUD).
 
 ## 2. Published Product and Payout Setup
 
-The product is published on Gumroad.
+Three products are published on Gumroad. The code `LAUNCH20` takes 20 percent off each.
 
-- **Product Page:** [https://lorthris.gumroad.com/l/promptshield-pro](https://lorthris.gumroad.com/l/promptshield-pro)
-- **Product Identifier:** `zaXXDkTlDF8tfc0hiS9WZg==`
-- **Price:** $19 USD
-- **Launch Discount Code:** `LAUNCH20` (20 percent discount)
+| Product | Page | Solo price |
+|---|---|---|
+| Pro | [promptshield-pro](https://lorthris.gumroad.com/l/promptshield-pro) | $19 USD |
+| Guard | [promptshield-guard](https://lorthris.gumroad.com/l/promptshield-guard) | $19 USD |
+| Suite | [promptshield-suite](https://lorthris.gumroad.com/l/promptshield-suite) | $29 USD |
+
+After a release, build the archive and put it in the shop. The texts are in `distribution/gumroad/`. Without `--apply` the second command only shows what the shop holds.
+
+```bash
+python distribution/dist_package.py
+python distribution/gumroad/publish.py --apply
+```
 
 ### Bank Setup on Gumroad
 

@@ -125,18 +125,19 @@ setup(
 """
     (staging_dir / "setup.py").write_text(setup_content, encoding="utf-8")
 
-    # Create ZIP archive
+    # A fixed order, date and mode give the same bytes for the same files, so that
+    # gumroad/publish.py can tell by the digest whether the shop already holds this archive.
     zip_path = dist_output / f"PromptShield-v{version}.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-        for root, _, files in os.walk(staging_dir):
-            for file in files:
-                file_path = Path(root) / file
-                arcname = file_path.relative_to(staging_dir.parent)
-                zipf.write(file_path, arcname)
+    with zipfile.ZipFile(zip_path, "w") as zipf:
+        for file_path in sorted(path for path in staging_dir.rglob("*") if path.is_file()):
+            entry = zipfile.ZipInfo(file_path.relative_to(dist_output).as_posix())
+            entry.create_system = 3
+            entry.external_attr = 0o644 << 16
+            zipf.writestr(entry, file_path.read_bytes(), zipfile.ZIP_DEFLATED)
 
     size_kb = zip_path.stat().st_size / 1024
     print(f"[PromptShield] Package created: {zip_path} ({size_kb:.1f} KB)")
-    print("[PromptShield] Ready for upload to Gumroad / Lemon Squeezy.")
+    print("[PromptShield] Next: python distribution/gumroad/publish.py")
     return zip_path
 
 

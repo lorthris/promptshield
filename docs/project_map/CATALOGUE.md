@@ -47,9 +47,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 68 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 67
-- Non-legacy content ownership projection paths: 67
+- Complete manifest paths: 66 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 65
+- Non-legacy content ownership projection paths: 65
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -231,7 +231,7 @@ Include: none. Exclude: none.
 - [docs/sitemap.xml](../../docs/sitemap.xml)
 - [docs/style.css](../../docs/style.css)
 
-### Distribution files (5)
+### Distribution files (3)
 
 Find commercial package and distribution material. Primary pattern: `distribution/`.
 Include: none. Exclude: none.
@@ -239,8 +239,6 @@ Include: none. Exclude: none.
 - [distribution/cover.jpg](../../distribution/cover.jpg)
 - [distribution/dist_package.py](../../distribution/dist_package.py)
 - [distribution/gumroad/CUSTOMER_GUIDE.md](../../distribution/gumroad/CUSTOMER_GUIDE.md)
-- [distribution/gumroad/PRODUCT_LISTING.md](../../distribution/gumroad/PRODUCT_LISTING.md)
-- [distribution/product_description.html](../../distribution/product_description.html)
 
 ## Directed relationship vocabulary
 
@@ -377,7 +375,7 @@ Complete manifest ownership per component, collapsed to the first two
 directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 
 - `delivery.content` (3): articles/ (3)
-- `delivery.release` (5): distribution/ (3), distribution/gumroad/ (2)
+- `delivery.release` (3): distribution/ (2), distribution/gumroad/ (1)
 - `engine.detector` (1): promptshield/ (1)
 - `engine.guard` (1): promptshield/ (1)
 - `engine.redactor` (2): promptshield/ (2)

@@ -85,7 +85,7 @@
 },
 {
 "allow_empty":false,
-"count":5,
+"count":3,
 "exclude":[],
 "id":"catalogue.distribution",
 "include":[],
@@ -94,9 +94,7 @@
 "paths":[
 "distribution/cover.jpg",
 "distribution/dist_package.py",
-"distribution/gumroad/CUSTOMER_GUIDE.md",
-"distribution/gumroad/PRODUCT_LISTING.md",
-"distribution/product_description.html"
+"distribution/gumroad/CUSTOMER_GUIDE.md"
 ],
 "pattern":"distribution/",
 "purpose":"Find commercial package and distribution material."
@@ -105,20 +103,20 @@
 "conditional_artifacts":[],
 "coverage":{
 "access_counts":{
-"content":67,
+"content":65,
 "metadata":1
 },
-"path_count":68,
+"path_count":66,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
-"documentation":16,
+"documentation":15,
 "generated":5,
-"source":43,
+"source":42,
 "test":6
 },
 "tracking_counts":{
 "intended":1,
-"tracked":67
+"tracked":65
 }
 },
 "domain_relationships":[
@@ -276,8 +274,6 @@
 "distribution/cover.jpg":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "distribution/dist_package.py":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "distribution/gumroad/CUSTOMER_GUIDE.md":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["documentation"],"tracking":"tracked"},
-"distribution/gumroad/PRODUCT_LISTING.md":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["documentation"],"tracking":"tracked"},
-"distribution/product_description.html":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "docs/.nojekyll":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.19"},"roles":["source"],"tracking":"tracked"},
 "docs/app.js":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.web.public.41"},"roles":["source"],"tracking":"tracked"},
 "docs/australian-tfn-compliance-ai.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.21"},"roles":["source"],"tracking":"tracked"},
@@ -346,8 +342,6 @@
 "distribution/cover.jpg":"delivery.release",
 "distribution/dist_package.py":"delivery.release",
 "distribution/gumroad/CUSTOMER_GUIDE.md":"delivery.release",
-"distribution/gumroad/PRODUCT_LISTING.md":"delivery.release",
-"distribution/product_description.html":"delivery.release",
 "docs/.nojekyll":"project.docs",
 "docs/app.js":"web.public",
 "docs/australian-tfn-compliance-ai.html":"project.docs",
@@ -392,7 +386,7 @@
 "metadata":{
 "generated_by":"scripts/project_map.py",
 "generation_command":"python scripts/project_map.py build",
-"inventory_path_sha256":"2857a582205f37689327a0b11c6baaa297b138f94c19b6898743f473f54ca888",
+"inventory_path_sha256":"903c6cd7789f29c9355c46ba982766b51f1bd2768f29f82e7db5ae163532bb2c",
 "output_format":1,
 "source_sha256":"c0a582f607e1724916e287ce4cfe8b4382160e5bbcd15d59f900197c034aaae4"
 },
@@ -453,16 +447,16 @@
 "confidence":null,
 "coverage":{
 "access_counts":{
-"content":5
+"content":3
 },
-"path_count":5,
+"path_count":3,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
-"documentation":2,
-"source":3
+"documentation":1,
+"source":2
 },
 "tracking_counts":{
-"tracked":5
+"tracked":3
 }
 },
 "domain":"domain.delivery",
@@ -477,7 +471,7 @@
 "incoming_relationships":[
 "relation.11"
 ],
-"inventory_count":5,
+"inventory_count":3,
 "lifecycle":{
 "governance":"not_applicable",
 "implementation":"implemented",
@@ -1976,9 +1970,9 @@
 "by_type":{
 "component":19
 },
-"inventory_paths":67,
+"inventory_paths":65,
 "legacy_paths":0,
-"mapped_nonlegacy_paths":67,
+"mapped_nonlegacy_paths":65,
 "nodes":19,
 "relationships":30
 },

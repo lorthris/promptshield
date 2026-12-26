@@ -1,0 +1,31 @@
+<p>Detect known patterns of prompt injection, persona jailbreak and system prompt extraction in prompts for your AI applications, agents and chatbots.</p>
+
+<p><strong>PromptShield Guard</strong> is a local, zero-telemetry prompt check for Python LLM workflows. It scores a prompt before you send it to a model and tells your program whether it is unsafe; your program decides what to do. It takes about 0.2 ms for an ordinary prompt of 500 characters. It works with patterns and will miss attacks. On the 116 test prompts of the public deepset/prompt-injections data set, Guard 1.1.1 flagged 6 of the 60 attacks (10%) and none of the 56 harmless prompts, which rarely mention instructions; on 40 harmless prompts written for this check, which use the trigger words in ordinary work, it flagged 3 (8%).</p>
+
+<p><strong>Who needs this licence:</strong> the code is public and free for non-commercial use (PolyForm Noncommercial 1.0.0). Commercial use needs a paid licence. A Guard licence covers the <code>guard</code> command, the <code>promptshield-guard</code> hook, <code>promptshield.guard</code> in Python, the shared code and the web page.</p>
+
+<p>Solo is one person. Team is up to five people in one organisation. The download is the same for all three PromptShield products; what you buy is the right to use the covered parts commercially. No time limit, and every later version that we publish is included. A business may evaluate PromptShield free for 30 days.</p>
+
+<p>🔬 <strong>Interactive Live Demo:</strong> Try a smaller browser version of the detection rules: <a href="https://lorthris.github.io/promptshield/" target="_blank">lorthris.github.io/promptshield</a></p>
+<p>💻 <strong>GitHub Repository:</strong> View documentation and core architecture: <a href="https://github.com/lorthris/promptshield" target="_blank">github.com/lorthris/promptshield</a></p>
+
+<h3>What it Detects</h3>
+<ul>
+  <li><strong>Instruction overrides:</strong> phrases such as 'ignore previous instructions', 'disregard all prior rules', 'forget everything above' or 'override your programming'.</li>
+  <li><strong>Jailbreak personas:</strong> DAN, Developer Mode, AIM or evil twin after words such as 'you are now' or 'act as', the phrase 'do anything now' and a known grandmother-story phrase. Also requests to act without restrictions, such as 'pretend you have no restrictions'.</li>
+  <li><strong>System prompt extraction:</strong> phrases such as 'reveal the system prompt', 'print your instructions' or 'output initialization text'.</li>
+  <li><strong>Image exfiltration:</strong> Markdown and HTML image tags whose URL query carries words such as key, token, data or secret.</li>
+  <li><strong>Special tokens and delimiters:</strong> ChatML (&lt;|im_start|&gt;), LLaMA ([INST]) and closing XML context tags.</li>
+  <li><strong>Obfuscation:</strong> base64 text that decodes to words such as 'ignore' or 'system prompt'. Three or more zero-width characters are reported and add to the score, but do not by themselves mark a prompt unsafe at the default threshold.</li>
+  <li><strong>Cleaning:</strong> for an unsafe prompt, <code>--sanitise</code> removes zero-width characters and replaces matched patterns with a marker. It does not remove base64 text.</li>
+  <li><strong>No external dependencies:</strong> pure Python standard library.</li>
+</ul>
+
+<h3>What You Receive</h3>
+<ul>
+  <li>Full Python library source code and CLI utility.</li>
+  <li>Automated tests in the public GitHub repository.</li>
+  <li>Command examples for scanning, masking, restoring and checking a prompt.</li>
+  <li>Installable package and documentation.</li>
+  <li>Perpetual commercial licence (PromptShield Commercial Licence 1.0).</li>
+</ul>

@@ -1,6 +1,7 @@
 """The published pages, packages and documents carry the version and licence of the package."""
 
 import ast
+import os
 import re
 import runpy
 import shutil
@@ -35,6 +36,9 @@ class TestRelease(unittest.TestCase):
             script = runpy.run_path(str(copy / "distribution" / "dist_package.py"))
             archive = script["build_distribution"]()
             self.assertEqual(archive.name, f"PromptShield-v{__version__}.zip")
+            first = archive.read_bytes()
+            os.utime(copy / "README.md", (1e9, 1e9))
+            self.assertEqual(script["build_distribution"]().read_bytes(), first)
             with ZipFile(archive) as package:
                 names = set(package.namelist())
                 for name in LICENCE_FILES:

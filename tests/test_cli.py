@@ -820,8 +820,7 @@ class TestCLI(unittest.TestCase):
         documents = self.read_documents(
             "README.md",
             "LAUNCH_KIT.md",
-            "distribution/gumroad/PRODUCT_LISTING.md",
-            "distribution/product_description.html",
+            "distribution/gumroad/pro.html",
             "docs/index.html",
             "web/index.html",
         )
@@ -841,10 +840,11 @@ class TestCLI(unittest.TestCase):
             for pattern in ("*.md", "*.html", "docs/*.html", "web/*.html", "articles/*.md")
             for p in REPOSITORY.glob(pattern)
         ]
-        names += ["distribution/dist_package.py", "distribution/product_description.html"]
         names += [
+            "distribution/dist_package.py",
             "distribution/gumroad/CUSTOMER_GUIDE.md",
-            "distribution/gumroad/PRODUCT_LISTING.md",
+            "distribution/gumroad/pro.html",
+            "distribution/gumroad/suite.html",
         ]
         for name, text in self.read_documents(*names).items():
             with self.subTest(document=name):
@@ -860,15 +860,12 @@ class TestCLI(unittest.TestCase):
         for name, text in self.read_documents(*guides).items():
             with self.subTest(document=name):
                 self.assertIn(pipe, text)
-        sellers = (
-            "distribution/gumroad/PRODUCT_LISTING.md",
-            "distribution/product_description.html",
-        )
-        for name, text in self.read_documents(*sellers).items():
+        seller = "distribution/gumroad/pro.html"
+        for name, text in self.read_documents(seller).items():
             with self.subTest(document=name):
                 self.assertIn("Windows and macOS", text)
                 self.assertIn("xclip", text)
-        for name, text in self.read_documents(*guides, *sellers, "profile.html").items():
+        for name, text in self.read_documents(*guides, seller, "profile.html").items():
             with self.subTest(document=name):
                 self.assertIn("binary and UTF-16 files in a diff", text)
 
