@@ -579,12 +579,12 @@ textarea:focus {
 }
 
 .btn-suite {
-  background-color: var(--accent-violet);
+  background-color: #7c3aed;
   color: #fff;
 }
 
 .btn-suite:hover {
-  background-color: #a78bfa;
+  background-color: #6d28d9;
   box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
 }
 

@@ -42,7 +42,7 @@ primary_db = connect("[DATABASE_URI_1]")
 replica_db = connect("[DATABASE_URI_2]")
 ```
 
-Every occurrence of `secretA` becomes `[DATABASE_URI_1]`, while `secretB` consistently becomes `[DATABASE_URI_2]`. The AI retains 100% of the relational context, correctly identifies the logic flaw, and never sees your real credentials.
+Every occurrence of `secretA` becomes `[DATABASE_URI_1]`, while `secretB` consistently becomes `[DATABASE_URI_2]`. The AI keeps the relational context, can identify the logic flaw, and does not see the credentials that are detected.
 
 ---
 
@@ -66,7 +66,7 @@ The tool swaps back your local variables automatically.
 
 ## Automating Defense at the Developer Boundary
 
-The easiest way to prevent accidents is stopping them before data leaves your workstation:
+An easy way to catch accidents is to check for credentials before data leaves your workstation:
 
 1. **Automated Git Pre-Commit Hooks:** Intercept secrets before they reach GitHub or GitLab. The hook does not scan binary and UTF-16 files in a diff.
 2. **Clipboard Sanitiser:** Scrub credentials from your system clipboard with one command before you paste into your web browser (Windows and macOS; on Linux, use the documented `xclip` pipe).

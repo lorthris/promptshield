@@ -668,7 +668,7 @@
           </div>
           <h1>Lorthris | AI Security &amp; Privacy</h1>
           <p class="creator-bio">
-            Hi! I build local-first, zero-telemetry cybersecurity tools for developers working with LLMs. PromptShield keeps your API keys, secrets, and customer PII safe from accidental model leakage, and detects known patterns of prompt injection before a prompt reaches your model. 100% offline, zero data collection, engineered in Sydney, Australia.
+            Hi! I build local-first, zero-telemetry cybersecurity tools for developers working with LLMs. PromptShield masks the API keys, secrets and customer PII that it detects before they reach a model, and detects known patterns of prompt injection before a prompt reaches your model. 100% offline, zero data collection, engineered in Sydney, Australia.
           </p>
           <div class="creator-actions">
             <a href="https://lorthris.github.io/promptshield/" target="_blank" rel="noopener" class="btn-pill btn-pill-primary">
@@ -725,7 +725,7 @@
         <div class="section-heading">
           <h2>Security Engines &amp; Developer Tools</h2>
           <p>Local-first tools for your AI pipelines, developer workflows, and inference endpoints.</p>
-          <p>Free for non-commercial use; commercial use needs a paid licence. Pro covers the sanitiser, Git hook and GitHub Action. Guard covers the injection pattern detector. Suite covers both. Solo is one person; Team is up to five people in one organisation. The download is the same for all three products, and the code is also public. <a href="https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md" style="color: var(--accent-cyan);">Commercial licence terms</a>.</p>
+          <p>Free for non-commercial use; commercial use needs a paid licence. Pro covers the sanitiser, Git hook and GitHub Action. Guard covers the injection pattern detector. Suite covers both. Solo is one person; Team is up to five people in one organisation. The download is the same for all three products, and the code is also public. A business may evaluate PromptShield free for 30 days. <a href="https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md" style="color: var(--accent-cyan);">Commercial licence terms</a>.</p>
         </div>
 
         <ul class="products-grid">
@@ -887,7 +887,7 @@
           </div>
           <div class="faq-card">
             <h4 class="faq-q">Can I integrate this into GitHub Actions or pre-commit?</h4>
-            <p class="faq-a">Yes! PromptShield includes native pre-commit configuration hooks and a pre-built GitHub Actions security scanner (<code>uses: lorthris/promptshield@v1</code>) that scans for leaks before commits reach remote repositories. Commercial use needs a licence: see <a href="https://lorthris.github.io/promptshield/#pricing" style="color: var(--accent-cyan);">prices</a>. The hook does not scan binary and UTF-16 files in a diff.</p>
+            <p class="faq-a">Yes! PromptShield includes native pre-commit configuration hooks and a pre-built GitHub Actions security scanner (<code>uses: lorthris/promptshield@v1</code>) that scan for leaks: the pre-commit hook before a commit, the GitHub Action after a push or in a pull request. Commercial use needs a licence: see <a href="https://lorthris.github.io/promptshield/#pricing" style="color: var(--accent-cyan);">prices</a>. The hook does not scan binary and UTF-16 files in a diff.</p>
           </div>
           <div class="faq-card">
             <h4 class="faq-q">What if I encounter an issue or have a feature request?</h4>

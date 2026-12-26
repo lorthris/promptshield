@@ -10,7 +10,8 @@ from typing import Dict, List, Optional
 from promptshield.detector import Detector, Finding
 from promptshield.files import write_atomic
 
-NUMBERED_PSEUDONYM = re.compile(r"\[(.+)_(\d+)\]")
+# No bracket inside, so that a search stops at the next one.
+NUMBERED_PSEUDONYM = re.compile(r"\[([^\[\]\n]+)_(\d+)\]")
 # A digest of digits only has the numbered shape too.
 HASH_PSEUDONYM = re.compile(r"\[SECRET_HASH_[0-9a-f]{8}\]")
 NUMBERED_IN_TEXT = re.compile(r"\[[A-Z0-9_]+_\d+\]")

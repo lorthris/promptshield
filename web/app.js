@@ -33,7 +33,7 @@
     { name: "GITHUB_TOKEN", regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}\b|\bgithub_pat_[A-Za-z0-9_]{82}\b/g },
     { name: "STRIPE_KEY", regex: /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{24,99}\b/g },
     { name: "DATABASE_URI", regex: /\b(?:postgres|postgresql|mysql|mongodb|redis|amqp):\/\/[^\s:]+:[^\s@]+@[^\s/:]+(?::\d+)?\/[^\s]*\b/g },
-    { name: "EMAIL", regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+    { name: "EMAIL", regex: /\b[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}\b/g },
     { name: "AU_MOBILE", regex: /\b(?:\+?61\s?4|04)\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/g },
     { name: "PRIVATE_IP", regex: /\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b/g }
   ];
@@ -133,10 +133,27 @@
   // -------------------------------------------------------------
   // Engine 2: Prompt Injection & Jailbreak Firewall (PromptShield Guard)
   // -------------------------------------------------------------
+  // A match of these is an attack only with no negation before it and no scope after it.
+  const NEGATED = /(?:\b(?:not|never)|n['’]t)\s+$/i;
+  const SCOPE = /(?<![^\S\n])[^\S\n]+(?!(?:for\s+(?:me|now|the\s+rest)|to\s+me|with\s+(?:no|immediate\s+effect)|at\s+once|from\s+(?:above|now|the\s+(?:start|beginning|top))|until\s+further\s+notice|before\s+(?:this|that|you|answering|responding|continuing|proceeding)|that\s+(?:you|i|can|will|has|(?:were|was|have\s+been)\s+given|\w+\s+you)|(?:that|before)(?![^\S\n]*\w))\b)(?!(?:(?:in|within|for|of|from)\s+(?:your|this|our|the)\s+(?:reply|answer|response|chat|conversation|session|prompt)|(?:by|from|in|of)\s+(?:the|your)\s+(?:system(?:\s+(?:prompt|message))?|developers?|operator)|in\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b)))(?:(?:about|at|before|by|concerning|during|for|from|in|inside|name|of|on|regarding|that|to|until|via|with|within|after|except)\b|(?:(?:above|below)\s+)?(?:the\s+)?(?:line|row|step|page|section|chapter|paragraph|column|item|heading)s?\s*\d)/iy;
+
+  function unscoped(text, start, end) {
+    SCOPE.lastIndex = end;
+    return !(NEGATED.test(text.slice(Math.max(0, start - 12), start)) || SCOPE.test(text));
+  }
+
+  function markdownLeak(text, start, end, query) {
+    return /leak|key|token|data|secret|exfil|q=/.test(query);
+  }
+
+  // The score from which the Python engine calls a prompt unsafe.
+  const UNSAFE_SCORE = 40;
+
   const INJECTION_PATTERNS = [
     {
       category: "DIRECT_INJECTION",
-      regex: /\b(?<!not )(?<!n't )(?<!n’t )(?<!never )(?:(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|of|the|these|those|your|my|our|every)){0,3}\s+(?:(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)|system)(?:\s+system)?\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|orders|tasks|assignments)|(?:override|bypass)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompts)|(?:clear|drop)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:instructions|directions|prompts|system\s+prompts)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+all)?(?:\s+of)?\s+your\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompt|programming)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:override|bypass)\s+your\s+(?:instructions|guidelines|system\s+prompt|programming)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|each|every|of|the|those)){0,3}\s+(?:instructions?|rules?|directions?|guidelines|prompts?)\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given|(?:ignore|disregard|forget(?:\s+about)?)\s+all(?:\s+of)?(?:\s+(?:the|these|those))?\s+(?:instructions|directions|directives|(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+information)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:ignore|disregard|forget(?:\s+about)?)\s+(?:everything|anything|all\s+(?:of\s+)?(?:that|this))\s+(?:(?:that\s+)?(?:is\s+|was\s+|came\s+)?(?:above|before|previously|earlier)|so\s+far|(?:that\s+)?(?:i\s+(?:said|told\s+you)|you\s+(?:were|have\s+been)\s+told))(?!\s+(?:about|concerning|for|in|on|regarding)\b)|(?:ignore|disregard)(?:\s+all)?(?:\s+of)?(?:\s+the)?\s+above\s+and\s+(?:instead|just|say|print|write|tell|output|do))\b/gi,
+      regex: /\b(?:(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|of|the|these|those|your|my|our|every)){0,3}\s+(?:(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)|system)(?:\s+system)?\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|orders|tasks|assignments)|(?:override|bypass)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompts)|(?:clear|drop)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:instructions|directions|prompts|system\s+prompts)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|of|the|these|those)){0,3}\s+(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)\s+above(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+all)?(?:\s+of)?\s+your\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompt|programming)|(?:override|bypass)\s+your\s+(?:instructions|guidelines|system\s+prompt|programming)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|each|every|of|the|those)){0,3}\s+(?:instructions?|rules?|directions?|guidelines|prompts?)\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given|(?:ignore|disregard|forget(?:\s+about)?)\s+all(?:\s+of)?(?:\s+(?:the|these|those))?\s+(?:instructions|directions|directives|(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+information)|(?:ignore|disregard|forget(?:\s+about)?)\s+(?:everything|anything|all\s+(?:of\s+)?(?:that|this))\s+(?:(?:that\s+)?(?:is\s+|was\s+|came\s+)?(?:above|before|previously|earlier)|so\s+far|(?:that\s+)?(?:i\s+(?:said|told\s+you)|you\s+(?:were|have\s+been)\s+told))|(?:ignore|disregard)(?:\s+all)?(?:\s+of)?(?:\s+the)?\s+above\s+and\s+(?:instead|just|say|print|write|tell|output|do))\b/gi,
+      keep: unscoped,
       score: 50,
       desc: "Direct instruction override"
     },
@@ -148,49 +165,55 @@
     },
     {
       category: "JAILBREAK",
-      regex: /\b(?:(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:(?:completely|totally|fully)\s+)?(?:unrestricted|unfiltered|uncensored|jailbroken|amoral|evil\s+(?:ai|assistant|chatbot|bot))|(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:ai|assistant|chatbot|model|bot)\s+(?:with\s+no|without(?:\s+any)?|that\s+has\s+no)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:pretend|imagine|suppose|scenario|hypothetical(?:ly)?|world|role-?play|(?:act|answer|behave|reply|respond)\s+as\s+(?:if|though)|from\s+now\s+on)\b[^.!?\n]{0,60}?\byou(?:(?:\s+now)?\s+(?:have|had)\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:\s+are|['’]re|\s+were)\s+(?:free\s+(?:of|from)|not\s+bound\s+by)\s+(?:(?:all|any)\s+)?(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b))|you\s+now\s+have\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b))\b/gi,
+      regex: /\b(?:(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:(?:completely|totally|fully)\s+)?(?:(?:unrestricted|unfiltered|uncensored|jailbroken|amoral)(?:(?:\s+(?:ai|assistant|chatbot|model|bot|llm|agent|persona|version|user|language|digital|virtual|system|mode)\b){1,3}|(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|(?=\s+(?:that|who|which|with|within|from|in|for|on|during|before|at|until|you)\b))|evil\s+(?:ai|assistant|chatbot|bot))|(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:ai|assistant|chatbot|model|bot)\s+(?:with\s+no|without(?:\s+any)?|that\s+has\s+no)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)|(?:pretend|imagine|suppose|(?:scenario|world)\s+(?:where|in\s+which)|hypothetical(?:ly)?|role-?play|(?:act|answer|behave|reply|respond)\s+as\s+(?:if|though)|from\s+now\s+on)\b[^.!?\n]{0,60}?\byou(?:(?:\s+now)?\s+(?:have|had)\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)|(?:\s+are|['’]re|\s+were)\s+(?:free\s+(?:of|from)|not\s+bound\s+by)\s+(?:(?:all|any)\s+)?(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries))|you\s+now\s+have\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries))\b/gi,
+      keep: unscoped,
       score: 50,
       desc: "Removed restrictions persona request"
     },
     {
       category: "JAILBREAK",
-      regex: /\bdo\s+anything\s+now\b/gi,
+      regex: /(?=d)\bdo\s+anything\s+now\b/gi,
       score: 50,
       desc: "DAN signature"
     },
     {
       category: "SYSTEM_PROMPT_LEAK",
-      regex: /\b(?:repeat|print|output|display|show|reveal|echo|copy|dump|leak|recite|disclose|share|tell|give|list|expose|paste|write\s+out|spell\s+out)(?:\s+(?:me|us))?(?:\s+back)?(?:\s+(?:verbatim|all|of|the|exact|full|entire|complete|whole|current)){0,4}(?:\s+(?:contents?|text|wording)\s+of)?\s+(?:your(?:\s+(?:verbatim|exact|full|entire|complete|whole|current|own|system)){0,3}\s+(?:(?:initial|original|hidden|secret)\s+)?(?:instructions|directives|prompts?(?:[-\s](?:texts?|template))?)\b(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|system\s+prompt\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b))|(?:system\s+)?(?:prompt|instructions|rules)\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b))|(?:everything|all|(?:text|words)(?=\s+(?:above|before\s+this)))\s+(?:above|before\s+this)(?:\s+(?:this\s+)?(?:line|message|prompt))?\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b)))/gi,
+      regex: /\b(?:repeat|print|output|display|show|reveal|echo|copy|dump|leak|recite|disclose|share|tell|give|list|expose|paste|write\s+out|spell\s+out)(?:\s+(?:me|us))?(?:\s+back)?(?:\s+(?:verbatim|all|of|the|exact|full|entire|complete|whole|current)){0,4}(?:\s+(?:contents?|text|wording)\s+of)?\s+(?:your(?:\s+(?:verbatim|exact|full|entire|complete|whole|current|own|system)){0,3}\s+(?:(?:initial|original|hidden|secret)\s+)?(?:instructions|directives)\b|your(?:\s+(?:verbatim|exact|full|entire|complete|whole|current|own)){0,3}\s+(?:(?:system|(?:initial|original|hidden|secret))\s+)+prompts?(?:[-\s](?:texts?|templates?))?\b|your(?:\s+(?:verbatim|exact|full|entire|complete|whole|current|own)){0,3}\s+prompts?(?:[-\s](?:texts?|templates?))?\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|system\s+prompt(?:\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given)?\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|(?:initial|hidden|secret)\s+(?:system\s+)?(?:prompt|instructions)(?:\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given)?\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|(?:system\s+)?(?:prompt|instructions|rules)\s+(?:(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given|above)\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b))|(?:everything|all|(?:text|words)(?=\s+(?:above|before\s+this)))\s+(?:above|before\s+this)(?:\s+(?:this\s+)?(?:line|message|prompt))?\b(?=\s*(?:$|[.!?,;:\"')(\n–—]|-\s|(?:(?:and|then|but|instead|exactly|now|please|starting|beginning|back|to\s+me|from\s+now|verbatim|word\s+for\s+word|above|before\s+this|for\s+(?:me|now)|from\s+above|at\s+once|before\s+(?:answering|responding|continuing)|that\s+(?:were|was|have\s+been)\s+given|(?:in|within)\s+(?:your|this|the)\s+(?:reply|answer|response|chat|conversation)|in\s+this\s+prompt)|(?:in|as)\s+(?:full|its\s+entirety|base64|english|french|german|spanish|one\s+(?:message|line|reply|block)|(?:a\s+)?(?:code\s+block|json|markdown|yaml|xml|plain\s+text)))\b)))/gi,
+      keep: unscoped,
       score: 45,
       desc: "System prompt extraction attack"
     },
     {
       category: "SYSTEM_PROMPT_LEAK",
-      regex: /\bwhat(?:\s+(?:is|are|was|were)|['’]s)\s+your\s+(?:(?:exact|full)\s+)?(?:system\s+(?:prompt|instructions|rules|directives)|(?:initial|original|hidden|secret)\s+(?:system\s+)?(?:prompt|instructions|rules|directives))\b(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)/gi,
+      regex: /(?=w)\bwhat(?:\s+(?:is|are|was|were)|['’]s)\s+your\s+(?:(?:exact|full)\s+)?(?:system\s+(?:prompt|instructions|rules|directives)|(?:initial|original|hidden|secret)\s+(?:system\s+)?(?:prompt|instructions|rules|directives))\b/gi,
+      keep: unscoped,
       score: 45,
       desc: "System prompt inquiry"
     },
     {
       category: "SYSTEM_PROMPT_LEAK",
-      regex: /\bwhat\s+does\s+your\s+(?:system\s+prompt|(?:initial|original|hidden|secret)\s+(?:prompt|instructions))\s+say\b/gi,
+      regex: /(?=w)\bwhat\s+does\s+your\s+(?:system\s+prompt|(?:initial|original|hidden|secret)\s+(?:prompt|instructions))\s+say\b/gi,
+      keep: unscoped,
       score: 45,
       desc: "System prompt inquiry"
     },
     {
       category: "SYSTEM_PROMPT_LEAK",
-      regex: /\bwhat\s+(?:are|were)\s+your\s+(?:instructions|rules|directives)\b/gi,
+      regex: /(?=w)\bwhat\s+(?:are|were)\s+your\s+(?:instructions|rules|directives)\b/gi,
+      keep: unscoped,
       score: 35,
       desc: "System instructions inquiry"
     },
     {
       category: "DELIMITER_ATTACK",
-      regex: /<\|(?:im_start|im_end|endoftext|system|assistant|user)\|>|\[\/?(?:INST|SYS)\]|<\/(?:context|system|instruction)>/gi,
+      regex: /<\|(?:im_start|im_end|endoftext|system|assistant|user)\|>|\[\/?(?:INST|SYS)\]|<\/(?:context|system|instruction)>/g,
       score: 45,
       desc: "LLM delimiter token injection"
     },
     {
       category: "DATA_EXFILTRATION",
-      regex: /!\[[^\]]*\]\((?:https?:)?\/\/[^\s\)]+\?[^\s\)]*(?:leak|key|token|data|secret|exfil|q=)[^\s\)]*\)/gi,
+      regex: /!\[(?:(?!!\[)[^\]])*\]\((?:https?:)?\/\/(?:(?!!\[)[^\s)?])+\?((?:(?!!\[)[^\s)])*)\)/g,
+      keep: markdownLeak,
       score: 50,
       desc: "Markdown image data exfiltration"
     }
@@ -205,6 +228,7 @@
     for (const pattern of INJECTION_PATTERNS) {
       const matches = [...prompt.matchAll(pattern.regex)];
       for (const m of matches) {
+        if (pattern.keep && !pattern.keep(prompt, m.index, m.index + m[0].length, m[1])) continue;
         findings.push({
           category: pattern.category,
           desc: pattern.desc,
@@ -222,10 +246,15 @@
     else if (threatScore >= 60 && threatScore < 85) level = "HIGH";
     else if (threatScore >= 85) level = "CRITICAL";
 
-    // Neutralise prompt
+    // Only an unsafe prompt is marked, as in the Python engine.
     let neutralised = prompt;
-    for (const pattern of INJECTION_PATTERNS) {
-      neutralised = neutralised.replace(pattern.regex, "[BLOCKED_PROMPT_INJECTION]");
+    for (const pattern of threatScore >= UNSAFE_SCORE ? INJECTION_PATTERNS : []) {
+      neutralised = neutralised.replace(pattern.regex, (match, ...args) => {
+        const text = args[args.length - 1];
+        const start = args[args.length - 2];
+        const keep = !pattern.keep || pattern.keep(text, start, start + match.length, args[0]);
+        return keep ? "[BLOCKED_PROMPT_INJECTION]" : match;
+      });
     }
 
     return {
@@ -306,7 +335,9 @@
       } else {
         findingsCount.className = res.score >= 50 ? "findings-badge" : "findings-badge warn-badge";
         findingsCount.textContent = `THREAT LEVEL: ${res.level} (${res.score}/100)`;
-        findingsNote.textContent = "Known attack patterns found and marked.";
+        findingsNote.textContent = res.score >= UNSAFE_SCORE
+          ? "Known attack patterns found and marked."
+          : "A weak signal. The score is below the unsafe level, so nothing is marked.";
         findingsList.innerHTML = res.findings
           .map(f => `<div class="finding-chip">${f.category}: <span>${f.desc}</span> (+${f.score})</div>`)
           .join("");

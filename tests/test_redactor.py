@@ -1,5 +1,6 @@
 """Unit tests for the redactor engine and rehydration."""
 
+import json
 import os
 import shutil
 import tempfile
@@ -58,6 +59,20 @@ class TestRedactor(unittest.TestCase):
         os.utime(session, (1000000000, 1000000000))
         self.redactor.redact("public notes", session_id="s")
         self.assertEqual(session.stat().st_mtime, 1000000000)
+
+    def test_a_saved_session_restores_every_pseudonym_form(self):
+        saved = {
+            "[GITHUB_TOKEN_1]": "ghp_" + "a1" * 18,
+            "[SECRET_HASH_0123abcd]": "hashed value",
+            "[My Rule v2_3]": "value of a custom detector",
+        }
+        (self.temp_dir / "old.json").write_text(json.dumps(saved), encoding="utf-8")
+        new = "ghp_" + "b2" * 18
+        result = self.redactor.redact(new, session_id="old")
+        self.assertEqual(result.sanitised_text, "[GITHUB_TOKEN_2]")
+        text = " ".join([*saved, result.sanitised_text])
+        restored = self.redactor.restore(text, session_id="old")
+        self.assertEqual(restored, " ".join([*saved.values(), new]))
 
     def test_redacted_style_offers_no_restore(self):
         redactor = Redactor(style="redacted", session_dir=self.temp_dir)

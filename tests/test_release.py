@@ -54,7 +54,11 @@ class TestRelease(unittest.TestCase):
 
     def test_documents_use_no_banned_licence_words(self):
         banned = re.compile(
-            r"open[ -]?sourc|open[ -]?core|licen[cs]e[ -]?key|activat", re.IGNORECASE
+            r"open[ -]?sourc|open[ -]?core|licen[cs]e[ -]?key"
+            # Licence activation only: "activate the virtual environment" is ordinary.
+            r"|(?:licen[cs]e|product|key)[ -]?activat"
+            r"|activat\w*\s+(?:(?:a|the|your)\s+)?(?:licen[cs]e|product|copy|key)",
+            re.IGNORECASE,
         )
         patterns = ("*.md", "*.html", "*.yml", "*.yaml", "*.toml", "docs/*.html", "docs/*.js")
         patterns += ("web/*.html", "web/*.js", "articles/*.md", "distribution/**/*.md")

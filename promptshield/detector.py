@@ -157,7 +157,8 @@ class Detector:
         (
             "PII",
             "email_address",
-            re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+            # Bounded, so that the time stays linear. Mail systems make senders of over 64 characters.
+            re.compile(r"\b[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}\b"),
             0.85,
         ),
         (

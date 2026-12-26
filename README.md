@@ -12,7 +12,7 @@ Local cybersecurity and privacy tool suite for artificial intelligence workflows
 ## Purpose
 
 Artificial intelligence models can record data that users transmit in prompts. This suite has two tools:
-1. **PromptShield Pro:** Detects and masks credentials, passwords, database URIs, and identity numbers before data leaves your computer.
+1. **PromptShield Pro:** Detects credentials, passwords, database URIs, and identity numbers, and masks what it detects before data leaves your computer.
 2. **PromptShield Guard:** Detects known patterns of prompt injection, persona jailbreak and system prompt extraction in incoming prompts, in about 0.2 ms for an ordinary prompt of 500 characters.
 
 All calculations run locally on your device with zero telemetry and zero network calls.
@@ -91,7 +91,7 @@ python -m promptshield.cli guard system.txt user_prompt.txt
 ```
 `--sanitise` and `--out` write one text, so they take only one path.
 
-On the 116 test prompts of the public [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) data set, Guard 1.1.1 flagged 6 of the 60 attacks (10%) and none of the 56 harmless prompts (0% false alarms), but the harmless prompts of that set rarely mention instructions. On 40 harmless prompts written for this check, which use the trigger words in ordinary work, it flagged 4 (10%). This is a first filter with known English patterns: it misses most attacks in that set, which includes German prompts and many kinds of attack that Guard has no pattern for.
+On the 116 test prompts of the public [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) data set, Guard 1.1.1 flagged 6 of the 60 attacks (10%) and none of the 56 harmless prompts (0% false alarms), but the harmless prompts of that set rarely mention instructions. On 40 harmless prompts written for this check, which use the trigger words in ordinary work, it flagged 3 (8%). This is a first filter with known English patterns: it misses most attacks in that set, which includes German prompts and many kinds of attack that Guard has no pattern for.
 
 ### 5. Sanitise System Clipboard
 ```bash
@@ -124,7 +124,7 @@ Commercial use needs a licence: see [prices](https://lorthris.github.io/promptsh
 
 ## Licence and Prices
 
-PromptShield is source-available. It is free for non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/lorthris/promptshield/blob/master/LICENSE). Commercial use needs a paid licence under the [PromptShield Commercial Licence 1.0](https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md).
+PromptShield is source-available. It is free for non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/lorthris/promptshield/blob/master/LICENSE). Commercial use needs a paid licence under the [PromptShield Commercial Licence 1.0](https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md). A business may evaluate PromptShield free for 30 days.
 
 Versions up to 1.0.2 were published without licence terms. If you got a copy before 1.1.0 was released, you may keep using it for any purpose, free of charge. These terms apply to 1.1.0 and later, and to older versions obtained after that release.
 
