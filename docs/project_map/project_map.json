@@ -1,2924 +1,2013 @@
 {
-  "catalogues": [
-    {
-      "allow_empty": false,
-      "count": 7,
-      "exclude": [],
-      "id": "catalogue.engines",
-      "include": [],
-      "kind": "prefix",
-      "name": "Local processing engines",
-      "paths": [
-        "promptshield/__init__.py",
-        "promptshield/cli.py",
-        "promptshield/clipboard.py",
-        "promptshield/detector.py",
-        "promptshield/files.py",
-        "promptshield/guard.py",
-        "promptshield/redactor.py"
-      ],
-      "pattern": "promptshield/",
-      "purpose": "Find detection, masking, guard and clipboard modules."
-    },
-    {
-      "allow_empty": false,
-      "count": 7,
-      "exclude": [],
-      "id": "catalogue.tests",
-      "include": [],
-      "kind": "prefix",
-      "name": "Engine and interface tests",
-      "paths": [
-        "tests/__init__.py",
-        "tests/test_cli.py",
-        "tests/test_clipboard.py",
-        "tests/test_detector.py",
-        "tests/test_guard.py",
-        "tests/test_redactor.py",
-        "tests/test_release.py"
-      ],
-      "pattern": "tests/",
-      "purpose": "Find the unit tests for each local component."
-    },
-    {
-      "allow_empty": false,
-      "count": 3,
-      "exclude": [],
-      "id": "catalogue.browser",
-      "include": [],
-      "kind": "prefix",
-      "name": "Browser source assets",
-      "paths": [
-        "web/app.js",
-        "web/index.html",
-        "web/style.css"
-      ],
-      "pattern": "web/",
-      "purpose": "Find the source browser demonstration."
-    },
-    {
-      "allow_empty": false,
-      "count": 14,
-      "exclude": [],
-      "id": "catalogue.served",
-      "include": [],
-      "kind": "prefix",
-      "name": "Published browser assets and guides",
-      "paths": [
-        "docs/.nojekyll",
-        "docs/app.js",
-        "docs/australian-tfn-compliance-ai.html",
-        "docs/index.html",
-        "docs/llm-prompt-injection-defense.html",
-        "docs/prevent-api-key-leaks-ai.html",
-        "docs/project_map/CATALOGUE.md",
-        "docs/project_map/INDEX.md",
-        "docs/project_map/index.html",
-        "docs/project_map/project_map.json",
-        "docs/project_map/project_map_source.json",
-        "docs/robots.txt",
-        "docs/sitemap.xml",
-        "docs/style.css"
-      ],
-      "pattern": "docs/",
-      "purpose": "Find the GitHub Pages browser and documentation files."
-    },
-    {
-      "allow_empty": false,
-      "count": 5,
-      "exclude": [],
-      "id": "catalogue.distribution",
-      "include": [],
-      "kind": "prefix",
-      "name": "Distribution files",
-      "paths": [
-        "distribution/cover.jpg",
-        "distribution/dist_package.py",
-        "distribution/gumroad/CUSTOMER_GUIDE.md",
-        "distribution/gumroad/PRODUCT_LISTING.md",
-        "distribution/product_description.html"
-      ],
-      "pattern": "distribution/",
-      "purpose": "Find commercial package and distribution material."
-    }
-  ],
-  "conditional_artifacts": [],
-  "coverage": {
-    "access_counts": {
-      "content": 64,
-      "metadata": 1
-    },
-    "path_count": 65,
-    "provenance": "derived from inventory.manifest; no test execution claim",
-    "role_counts": {
-      "documentation": 15,
-      "generated": 5,
-      "source": 41,
-      "test": 6
-    },
-    "tracking_counts": {
-      "intended": 1,
-      "tracked": 64
-    }
-  },
-  "domain_relationships": [
-    {
-      "count": 1,
-      "source": "domain.application",
-      "target": "domain.application",
-      "types": {
-        "depends_on": 1
-      }
-    },
-    {
-      "count": 4,
-      "source": "domain.delivery",
-      "target": "domain.application",
-      "types": {
-        "depends_on": 4
-      }
-    },
-    {
-      "count": 2,
-      "source": "domain.delivery",
-      "target": "domain.delivery",
-      "types": {
-        "depends_on": 1,
-        "invokes": 1
-      }
-    },
-    {
-      "count": 8,
-      "source": "domain.operations",
-      "target": "domain.application",
-      "types": {
-        "tests": 8
-      }
-    },
-    {
-      "count": 3,
-      "source": "domain.operations",
-      "target": "domain.delivery",
-      "types": {
-        "tests": 3
-      }
-    },
-    {
-      "count": 3,
-      "source": "domain.project",
-      "target": "domain.application",
-      "types": {
-        "contains": 3
-      }
-    },
-    {
-      "count": 5,
-      "source": "domain.project",
-      "target": "domain.delivery",
-      "types": {
-        "contains": 5
-      }
-    },
-    {
-      "count": 3,
-      "source": "domain.project",
-      "target": "domain.operations",
-      "types": {
-        "contains": 3
-      }
-    },
-    {
-      "count": 1,
-      "source": "domain.project",
-      "target": "domain.project",
-      "types": {
-        "contains": 1
-      }
-    }
-  ],
-  "domains": [
-    {
-      "id": "domain.project",
-      "name": "Project",
-      "order": 0,
-      "purpose": "Project components."
-    },
-    {
-      "id": "domain.application",
-      "name": "Application",
-      "order": 1,
-      "purpose": "Application components."
-    },
-    {
-      "id": "domain.operations",
-      "name": "Operations",
-      "order": 2,
-      "purpose": "Operations components."
-    },
-    {
-      "id": "domain.delivery",
-      "name": "Delivery",
-      "order": 3,
-      "purpose": "Delivery components."
-    }
-  ],
-  "entry_points": [
-    {
-      "label": "Project contract",
-      "path": "README.md",
-      "purpose": "Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation."
-    },
-    {
-      "label": "Agent instructions",
-      "path": "AGENTS.md",
-      "purpose": "Read project rules and map commands."
-    },
-    {
-      "label": "Shared map launcher",
-      "path": "scripts/project_map.py",
-      "purpose": "Build, check and query repository navigation."
-    }
-  ],
-  "inventory": {
-    "coverage": {
-      "ambiguous_paths": [],
-      "unmapped_paths": []
-    },
-    "legacy_stub": {
-      "owner": "archive.legacy",
-      "represented_as_stub": true,
-      "tracked_path_count": 0
-    },
-    "manifest": {
-      ".editorconfig": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.7"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".gitattributes": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.8"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".github/ISSUE_TEMPLATE/config.yml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.ci",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.2"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".github/ISSUE_TEMPLATE/defect.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.ci",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.2"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      ".github/ISSUE_TEMPLATE/improvement.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.ci",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.2"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      ".github/workflows/publish.yml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.ci",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.2"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".github/workflows/security.yml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.ci",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.2"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".gitignore": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.9"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".pre-commit-config.yaml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.10"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      ".pre-commit-hooks.yaml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "interface.integrations",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.interface.integrations.44"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "AGENTS.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.12"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "CLAUDE.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.13"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "DEPLOY.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.14"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "DIRECTORY_SUBMISSIONS.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.15"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "LAUNCH_KIT.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.16"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "README.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.17"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "action.yml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "interface.integrations",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.interface.integrations.45"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "articles/defending-against-prompt-injections-in-production.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.content",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.6"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "articles/how-to-prevent-api-key-leaks-in-ai.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.content",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.6"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "articles/product-hunt-launch-kit.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.content",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.6"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "distribution/cover.jpg": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.release",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.5"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "distribution/dist_package.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.release",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.5"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "distribution/gumroad/CUSTOMER_GUIDE.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.release",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.5"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "distribution/gumroad/PRODUCT_LISTING.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.release",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.5"
-        },
-        "roles": [
-          "documentation"
-        ],
-        "tracking": "tracked"
-      },
-      "distribution/product_description.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "delivery.release",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.5"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/.nojekyll": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.19"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/app.js": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.web.public.41"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/australian-tfn-compliance-ai.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.21"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/index.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.web.public.43"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/llm-prompt-injection-defense.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.23"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/prevent-api-key-leaks-ai.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.24"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/CATALOGUE.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "documentation",
-          "generated"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/INDEX.md": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "documentation",
-          "generated"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/index.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "generated"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/project_map.json": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "generated"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/project_map_source.json": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/project_map/workspace.html": {
-        "access": "metadata",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": true,
-          "inventory_excluded": false,
-          "rule": "inventory.1"
-        },
-        "roles": [
-          "generated"
-        ],
-        "tracking": "intended"
-      },
-      "docs/robots.txt": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.25"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/sitemap.xml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.26"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "docs/style.css": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.web.public.42"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "profile.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.28"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/__init__.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "interface.cli",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.29"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/cli.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "interface.cli",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.30"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/clipboard.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "interface.clipboard",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.31"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/detector.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "engine.detector",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.32"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/files.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "engine.redactor",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.files"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/guard.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "engine.guard",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.33"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield/redactor.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "engine.redactor",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.34"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield_avatar.jpg": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.35"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield_avatar.png": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.36"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield_logo.png": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.37"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield_logo_220x220.png": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.38"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "promptshield_pro_thumb.jpg": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.docs",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.39"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "pyproject.toml": {
-        "access": "content",
-        "kind": "file",
-        "owner": "project.boundary",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.40"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "scripts/project_map.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "governance.map",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.41"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/__init__.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.3"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_cli.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests.interface_cli",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.quality.tests.interface_cli.49"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_clipboard.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests.interface_cli-interface_clipboard",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.quality.tests.interface_cli-interface_clipboard.50"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_detector.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests.engine_detector",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.quality.tests.engine_detector.46"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_guard.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests.engine_guard",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.quality.tests.engine_guard.47"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_redactor.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests.engine_redactor",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "owner.quality.tests.engine_redactor.48"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "tests/test_release.py": {
-        "access": "content",
-        "kind": "file",
-        "owner": "quality.tests",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.3"
-        },
-        "roles": [
-          "test"
-        ],
-        "tracking": "tracked"
-      },
-      "web/app.js": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.4"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "web/index.html": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.4"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      },
-      "web/style.css": {
-        "access": "content",
-        "kind": "file",
-        "owner": "web.public",
-        "policy": {
-          "basis": "authored inventory rule",
-          "index_excluded": false,
-          "inventory_excluded": false,
-          "rule": "inventory.4"
-        },
-        "roles": [
-          "source"
-        ],
-        "tracking": "tracked"
-      }
-    },
-    "path_index": {
-      ".editorconfig": "project.boundary",
-      ".gitattributes": "project.boundary",
-      ".github/ISSUE_TEMPLATE/config.yml": "governance.ci",
-      ".github/ISSUE_TEMPLATE/defect.md": "governance.ci",
-      ".github/ISSUE_TEMPLATE/improvement.md": "governance.ci",
-      ".github/workflows/publish.yml": "governance.ci",
-      ".github/workflows/security.yml": "governance.ci",
-      ".gitignore": "project.boundary",
-      ".pre-commit-config.yaml": "project.boundary",
-      ".pre-commit-hooks.yaml": "interface.integrations",
-      "AGENTS.md": "project.boundary",
-      "CLAUDE.md": "project.boundary",
-      "DEPLOY.md": "project.docs",
-      "DIRECTORY_SUBMISSIONS.md": "project.docs",
-      "LAUNCH_KIT.md": "project.docs",
-      "README.md": "project.docs",
-      "action.yml": "interface.integrations",
-      "articles/defending-against-prompt-injections-in-production.md": "delivery.content",
-      "articles/how-to-prevent-api-key-leaks-in-ai.md": "delivery.content",
-      "articles/product-hunt-launch-kit.md": "delivery.content",
-      "distribution/cover.jpg": "delivery.release",
-      "distribution/dist_package.py": "delivery.release",
-      "distribution/gumroad/CUSTOMER_GUIDE.md": "delivery.release",
-      "distribution/gumroad/PRODUCT_LISTING.md": "delivery.release",
-      "distribution/product_description.html": "delivery.release",
-      "docs/.nojekyll": "project.docs",
-      "docs/app.js": "web.public",
-      "docs/australian-tfn-compliance-ai.html": "project.docs",
-      "docs/index.html": "web.public",
-      "docs/llm-prompt-injection-defense.html": "project.docs",
-      "docs/prevent-api-key-leaks-ai.html": "project.docs",
-      "docs/project_map/CATALOGUE.md": "governance.map",
-      "docs/project_map/INDEX.md": "governance.map",
-      "docs/project_map/index.html": "governance.map",
-      "docs/project_map/project_map.json": "governance.map",
-      "docs/project_map/project_map_source.json": "governance.map",
-      "docs/robots.txt": "project.docs",
-      "docs/sitemap.xml": "project.docs",
-      "docs/style.css": "web.public",
-      "profile.html": "project.docs",
-      "promptshield/__init__.py": "interface.cli",
-      "promptshield/cli.py": "interface.cli",
-      "promptshield/clipboard.py": "interface.clipboard",
-      "promptshield/detector.py": "engine.detector",
-      "promptshield/files.py": "engine.redactor",
-      "promptshield/guard.py": "engine.guard",
-      "promptshield/redactor.py": "engine.redactor",
-      "promptshield_avatar.jpg": "project.docs",
-      "promptshield_avatar.png": "project.docs",
-      "promptshield_logo.png": "project.docs",
-      "promptshield_logo_220x220.png": "project.docs",
-      "promptshield_pro_thumb.jpg": "project.docs",
-      "pyproject.toml": "project.boundary",
-      "scripts/project_map.py": "governance.map",
-      "tests/__init__.py": "quality.tests",
-      "tests/test_cli.py": "quality.tests.interface_cli",
-      "tests/test_clipboard.py": "quality.tests.interface_cli-interface_clipboard",
-      "tests/test_detector.py": "quality.tests.engine_detector",
-      "tests/test_guard.py": "quality.tests.engine_guard",
-      "tests/test_redactor.py": "quality.tests.engine_redactor",
-      "tests/test_release.py": "quality.tests",
-      "web/app.js": "web.public",
-      "web/index.html": "web.public",
-      "web/style.css": "web.public"
-    }
-  },
-  "metadata": {
-    "generated_by": "scripts/project_map.py",
-    "generation_command": "python scripts/project_map.py build",
-    "inventory_path_sha256": "6e36fe367742656c6609335b8e7b204edae501ef7b26219cdfe71b52c871313c",
-    "source_sha256": "e1a169d925987a8b8512a3681e93bc4c9a5fcb293bdd6f27ca9038c4a60c182d"
-  },
-  "nodes": [
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 3
-        },
-        "path_count": 3,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 3
-        },
-        "tracking_counts": {
-          "tracked": 3
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Repository evidence for public articles and launch materials.",
-          "locator": "## Live Interactive Sandbox",
-          "path": "README.md"
-        }
-      ],
-      "id": "delivery.content",
-      "incoming_relationships": [
-        "relation.12"
-      ],
-      "inventory_count": 3,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Public articles and launch materials",
-      "outgoing_relationships": [],
-      "paths": [
-        "articles"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Public articles and launch materials.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 5
-        },
-        "path_count": 5,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 2,
-          "source": 3
-        },
-        "tracking_counts": {
-          "tracked": 5
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Repository evidence for commercial distribution.",
-          "locator": "def build_distribution():",
-          "path": "distribution/dist_package.py"
-        }
-      ],
-      "id": "delivery.release",
-      "incoming_relationships": [
-        "relation.11"
-      ],
-      "inventory_count": 5,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Commercial distribution",
-      "outgoing_relationships": [],
-      "paths": [
-        "distribution"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Commercial distribution.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.application",
-      "evidence": [
-        {
-          "claim": "Repository evidence for secret and pii detection.",
-          "locator": "Heuristics, signatures, Shannon entropy, and checksums",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "engine.detector",
-      "incoming_relationships": [
-        "relation.5",
-        "relation.depends_on.engine.redactor.engine.detector",
-        "relation.depends_on.interface.cli.engine.detector",
-        "relation.tests.quality.tests.engine_detector.engine.detector",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
-        "relation.tests.quality.tests.interface_cli.engine.detector"
-      ],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Secret and PII detection",
-      "outgoing_relationships": [],
-      "paths": [
-        "promptshield/detector.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Secret and PII detection.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.application",
-      "evidence": [
-        {
-          "claim": "Repository evidence for prompt injection checks.",
-          "locator": "Heuristic firewall against prompt injections and jailbreaks.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "engine.guard",
-      "incoming_relationships": [
-        "relation.7",
-        "relation.depends_on.interface.cli.engine.guard",
-        "relation.tests.quality.tests.engine_guard.engine.guard",
-        "relation.tests.quality.tests.interface_cli.engine.guard"
-      ],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Prompt injection checks",
-      "outgoing_relationships": [],
-      "paths": [
-        "promptshield/guard.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Prompt injection checks.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 2
-        },
-        "path_count": 2,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 2
-        },
-        "tracking_counts": {
-          "tracked": 2
-        }
-      },
-      "domain": "domain.application",
-      "evidence": [
-        {
-          "claim": "Repository evidence for redaction and restore mapping.",
-          "locator": "Deterministic pseudonym substitution and restore mapping.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "engine.redactor",
-      "incoming_relationships": [
-        "relation.6",
-        "relation.depends_on.interface.cli.engine.redactor",
-        "relation.depends_on.interface.clipboard.engine.redactor",
-        "relation.tests.quality.tests.engine_redactor.engine.redactor",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
-        "relation.tests.quality.tests.interface_cli.engine.redactor"
-      ],
-      "inventory_count": 2,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Redaction and restore mapping",
-      "outgoing_relationships": [
-        "relation.depends_on.engine.redactor.engine.detector"
-      ],
-      "paths": [
-        "promptshield/redactor.py",
-        "promptshield/files.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Redaction and restore mapping.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 5
-        },
-        "path_count": 5,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 2,
-          "source": 3
-        },
-        "tracking_counts": {
-          "tracked": 5
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Runs the verification gate on pushes and pull requests.",
-          "locator": "name: PromptShield Security CI",
-          "path": ".github/workflows/security.yml"
-        },
-        {
-          "claim": "Prompts bug reporters for evidence, impact and a completion check.",
-          "locator": "name: Defect",
-          "path": ".github/ISSUE_TEMPLATE/defect.md"
-        }
-      ],
-      "id": "governance.ci",
-      "incoming_relationships": [
-        "relation.2"
-      ],
-      "inventory_count": 5,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "GitHub workflows and issue templates",
-      "outgoing_relationships": [],
-      "paths": [
-        ".github"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Runs repository checks and provides forms for reporting bugs and proposing features.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 6,
-          "metadata": 1
-        },
-        "path_count": 7,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 2,
-          "generated": 5,
-          "source": 2
-        },
-        "tracking_counts": {
-          "intended": 1,
-          "tracked": 6
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Repository evidence for authored map and generated navigation.",
-          "locator": "## Project navigation",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "governance.map",
-      "incoming_relationships": [
-        "relation.1"
-      ],
-      "inventory_count": 6,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Authored map and generated navigation",
-      "outgoing_relationships": [],
-      "paths": [
-        "docs/project_map",
-        "scripts/project_map.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Authored map and generated navigation.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 2
-        },
-        "path_count": 2,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 2
-        },
-        "tracking_counts": {
-          "tracked": 2
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Repository evidence for command-line interface.",
-          "locator": "def cmd_scan(args: argparse.Namespace) -> int:",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "interface.cli",
-      "incoming_relationships": [
-        "relation.9",
-        "relation.invokes.interface.integrations.interface.cli",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
-        "relation.tests.quality.tests.interface_cli.interface.cli"
-      ],
-      "inventory_count": 2,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Command-line interface",
-      "outgoing_relationships": [
-        "relation.depends_on.interface.cli.engine.detector",
-        "relation.depends_on.interface.cli.engine.guard",
-        "relation.depends_on.interface.cli.engine.redactor",
-        "relation.depends_on.interface.cli.interface.clipboard"
-      ],
-      "paths": [
-        "promptshield/__init__.py",
-        "promptshield/cli.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Command-line interface.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Repository evidence for local clipboard sanitisation.",
-          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "interface.clipboard",
-      "incoming_relationships": [
-        "relation.8",
-        "relation.depends_on.interface.cli.interface.clipboard",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard"
-      ],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Local clipboard sanitisation",
-      "outgoing_relationships": [
-        "relation.depends_on.interface.clipboard.engine.redactor"
-      ],
-      "paths": [
-        "promptshield/clipboard.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Local clipboard sanitisation.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 2
-        },
-        "path_count": 2,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 2
-        },
-        "tracking_counts": {
-          "tracked": 2
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Defines the local scan hook.",
-          "locator": "entry: promptshield scan",
-          "path": ".pre-commit-hooks.yaml"
-        },
-        {
-          "claim": "Invokes the CLI from the composite action.",
-          "locator": "python -P -m promptshield.cli scan",
-          "path": "action.yml"
-        }
-      ],
-      "id": "interface.integrations",
-      "incoming_relationships": [],
-      "inventory_count": 2,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Git hooks and workflow integration",
-      "outgoing_relationships": [
-        "relation.invokes.interface.integrations.interface.cli"
-      ],
-      "paths": [
-        ".pre-commit-hooks.yaml",
-        "action.yml"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Invoke local scan and guard commands from pre-commit hooks and the composite action.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "Core processing is local. Do not add remote telemetry or network calls.",
-        "Exclude .promptshield_sessions from content queries because restore mappings can contain secrets. The local workspace snapshot records metadata without opening session payloads.",
-        "Use the promptshield vault collection and Brain scope. Other projects do not own these credentials."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 7
-        },
-        "path_count": 7,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 2,
-          "source": 5
-        },
-        "tracking_counts": {
-          "tracked": 7
-        }
-      },
-      "domain": "domain.project",
-      "evidence": [
-        {
-          "claim": "Repository evidence for project contract and configuration.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "project.boundary",
-      "incoming_relationships": [],
-      "inventory_count": 7,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Project contract and configuration",
-      "outgoing_relationships": [
-        "relation.1",
-        "relation.10",
-        "relation.11",
-        "relation.12",
-        "relation.2",
-        "relation.3",
-        "relation.4",
-        "relation.5",
-        "relation.6",
-        "relation.7",
-        "relation.8",
-        "relation.9"
-      ],
-      "paths": [
-        ".editorconfig",
-        ".gitattributes",
-        ".gitignore",
-        ".pre-commit-config.yaml",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "pyproject.toml"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Project contract and configuration.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 16
-        },
-        "path_count": 16,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "documentation": 4,
-          "source": 12
-        },
-        "tracking_counts": {
-          "tracked": 16
-        }
-      },
-      "domain": "domain.project",
-      "evidence": [
-        {
-          "claim": "Repository evidence for product guides and deployment documentation.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "project.docs",
-      "incoming_relationships": [
-        "relation.3"
-      ],
-      "inventory_count": 16,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Product guides and deployment documentation",
-      "outgoing_relationships": [],
-      "paths": [
-        "DEPLOY.md",
-        "DIRECTORY_SUBMISSIONS.md",
-        "LAUNCH_KIT.md",
-        "README.md",
-        "docs/.nojekyll",
-        "docs/australian-tfn-compliance-ai.html",
-        "docs/llm-prompt-injection-defense.html",
-        "docs/prevent-api-key-leaks-ai.html",
-        "docs/robots.txt",
-        "docs/sitemap.xml",
-        "profile.html",
-        "promptshield_avatar.jpg",
-        "promptshield_avatar.png",
-        "promptshield_logo.png",
-        "promptshield_logo_220x220.png",
-        "promptshield_pro_thumb.jpg"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Product guides and deployment documentation.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 2
-        },
-        "path_count": 2,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 1,
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 2
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Repository evidence for automated verification.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "quality.tests",
-      "incoming_relationships": [
-        "relation.4"
-      ],
-      "inventory_count": 2,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Automated verification",
-      "outgoing_relationships": [],
-      "paths": [
-        "tests"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Own shared test fixtures and tests whose component targets have no authored association.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "These are source associations. They do not prove runtime test coverage."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/detector.py for test assertions.",
-          "locator": "from promptshield.detector import (",
-          "path": "tests/test_detector.py"
-        }
-      ],
-      "id": "quality.tests.engine_detector",
-      "incoming_relationships": [],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Tests for Secret and PII detection",
-      "outgoing_relationships": [
-        "relation.tests.quality.tests.engine_detector.engine.detector"
-      ],
-      "paths": [
-        "tests/test_detector.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Test only the component contracts named by the source imports and assertions.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "These are source associations. They do not prove runtime test coverage."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/guard.py for test assertions.",
-          "locator": "from promptshield.guard import PromptGuard, ThreatCategory, ThreatLevel",
-          "path": "tests/test_guard.py"
-        }
-      ],
-      "id": "quality.tests.engine_guard",
-      "incoming_relationships": [],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Tests for Prompt injection checks",
-      "outgoing_relationships": [
-        "relation.tests.quality.tests.engine_guard.engine.guard"
-      ],
-      "paths": [
-        "tests/test_guard.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Test only the component contracts named by the source imports and assertions.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "These are source associations. They do not prove runtime test coverage."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/redactor.py for test assertions.",
-          "locator": "from promptshield.redactor import Redactor",
-          "path": "tests/test_redactor.py"
-        }
-      ],
-      "id": "quality.tests.engine_redactor",
-      "incoming_relationships": [],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Tests for Redaction and restore mapping",
-      "outgoing_relationships": [
-        "relation.tests.quality.tests.engine_redactor.engine.redactor"
-      ],
-      "paths": [
-        "tests/test_redactor.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Test only the component contracts named by the source imports and assertions.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "These are source associations. They do not prove runtime test coverage."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/cli.py for test assertions.",
-          "locator": "from promptshield.cli import main",
-          "path": "tests/test_cli.py"
-        }
-      ],
-      "id": "quality.tests.interface_cli",
-      "incoming_relationships": [],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Tests for Command-line interface",
-      "outgoing_relationships": [
-        "relation.tests.quality.tests.interface_cli.engine.detector",
-        "relation.tests.quality.tests.interface_cli.engine.guard",
-        "relation.tests.quality.tests.interface_cli.engine.redactor",
-        "relation.tests.quality.tests.interface_cli.interface.cli"
-      ],
-      "paths": [
-        "tests/test_cli.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Test only the component contracts named by the source imports and assertions.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [
-        "These are source associations. They do not prove runtime test coverage."
-      ],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 1
-        },
-        "path_count": 1,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "test": 1
-        },
-        "tracking_counts": {
-          "tracked": 1
-        }
-      },
-      "domain": "domain.operations",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/cli.py for test assertions.",
-          "locator": "from promptshield.cli import main",
-          "path": "tests/test_clipboard.py"
-        },
-        {
-          "claim": "Imports promptshield/clipboard.py for test assertions.",
-          "locator": "from promptshield.clipboard import sanitise_clipboard",
-          "path": "tests/test_clipboard.py"
-        }
-      ],
-      "id": "quality.tests.interface_cli-interface_clipboard",
-      "incoming_relationships": [],
-      "inventory_count": 1,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Tests for Command-line interface, Local clipboard sanitisation",
-      "outgoing_relationships": [
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
-        "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard"
-      ],
-      "paths": [
-        "tests/test_clipboard.py"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Test only the component contracts named by the source imports and assertions.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    },
-    {
-      "cautions": [],
-      "choices": [],
-      "classification": "current",
-      "confidence": null,
-      "coverage": {
-        "access_counts": {
-          "content": 6
-        },
-        "path_count": 6,
-        "provenance": "derived from inventory.manifest; no test execution claim",
-        "role_counts": {
-          "source": 6
-        },
-        "tracking_counts": {
-          "tracked": 6
-        }
-      },
-      "domain": "domain.delivery",
-      "evidence": [
-        {
-          "claim": "Repository evidence for browser demonstration.",
-          "locator": "Live interactive web application (GitHub Pages).",
-          "path": "CLAUDE.md"
-        }
-      ],
-      "id": "web.public",
-      "incoming_relationships": [
-        "relation.10"
-      ],
-      "inventory_count": 6,
-      "lifecycle": {
-        "governance": "not_applicable",
-        "implementation": "implemented",
-        "operation": "conditional"
-      },
-      "name": "Browser demonstration",
-      "outgoing_relationships": [],
-      "paths": [
-        "web",
-        "docs/app.js",
-        "docs/style.css",
-        "docs/index.html"
-      ],
-      "phases": [],
-      "plans": [],
-      "prerequisites": [],
-      "purpose": "Run the local browser security demonstration in the served and source copies.",
-      "rationale": null,
-      "tags": [],
-      "type": "component"
-    }
-  ],
-  "phases": [
-    {
-      "evidence": [
-        {
-          "claim": "Repository evidence for project contract and configuration.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "phase.maintenance",
-      "label": "P0",
-      "name": "Maintain the current project",
-      "order": 0,
-      "status": "in_progress",
-      "summary": "Maintain repository components and validate changes. This phase does not claim production approval."
-    }
-  ],
-  "project": {
-    "generation_command": "python scripts/project_map.py build",
-    "id": "promptshield",
-    "name": "PromptShield",
-    "orientation": [
-      "AGENTS.md",
-      "README.md"
-    ],
-    "purpose": "Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation.",
-    "source_of_truth": "docs/project_map/project_map_source.json and tracked repository files.",
-    "tagline": "Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation."
-  },
-  "relationships": [
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for authored map and generated navigation.",
-          "locator": "## Project navigation",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "relation.1",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "governance.map",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for browser demonstration.",
-          "locator": "Live interactive web application (GitHub Pages).",
-          "path": "CLAUDE.md"
-        }
-      ],
-      "id": "relation.10",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "web.public",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for commercial distribution.",
-          "locator": "def build_distribution():",
-          "path": "distribution/dist_package.py"
-        }
-      ],
-      "id": "relation.11",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "delivery.release",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for public articles and launch materials.",
-          "locator": "## Live Interactive Sandbox",
-          "path": "README.md"
-        }
-      ],
-      "id": "relation.12",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "delivery.content",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "The repository defines its security checks in a GitHub Actions workflow.",
-          "locator": "name: PromptShield Security CI",
-          "path": ".github/workflows/security.yml"
-        }
-      ],
-      "id": "relation.2",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "governance.ci",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for product guides and deployment documentation.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "relation.3",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "project.docs",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for automated verification.",
-          "locator": "# PromptShield",
-          "path": "README.md"
-        }
-      ],
-      "id": "relation.4",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "quality.tests",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for secret and pii detection.",
-          "locator": "Heuristics, signatures, Shannon entropy, and checksums",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "relation.5",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "engine.detector",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for redaction and restore mapping.",
-          "locator": "Deterministic pseudonym substitution and restore mapping.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "relation.6",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "engine.redactor",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for prompt injection checks.",
-          "locator": "Heuristic firewall against prompt injections and jailbreaks.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "relation.7",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "engine.guard",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for local clipboard sanitisation.",
-          "locator": "Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
-          "path": "AGENTS.md"
-        }
-      ],
-      "id": "relation.8",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "interface.clipboard",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for command-line interface.",
-          "locator": "def cmd_scan(args: argparse.Namespace) -> int:",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "relation.9",
-      "label": "Repository component",
-      "source": "project.boundary",
-      "target": "interface.cli",
-      "type": "contains"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/detector.py for this component.",
-          "locator": "from promptshield.detector import Detector, Finding",
-          "path": "promptshield/redactor.py"
-        }
-      ],
-      "id": "relation.depends_on.engine.redactor.engine.detector",
-      "source": "engine.redactor",
-      "target": "engine.detector",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/detector.py for this component.",
-          "locator": "from promptshield.detector import Detector, Finding",
-          "path": "promptshield/__init__.py"
-        },
-        {
-          "claim": "Imports promptshield/detector.py for this component.",
-          "locator": "from promptshield.detector import Detector",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "relation.depends_on.interface.cli.engine.detector",
-      "source": "interface.cli",
-      "target": "engine.detector",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/guard.py for this component.",
-          "locator": "from promptshield.guard import GuardResult, PromptGuard, ThreatCategory, ThreatLevel",
-          "path": "promptshield/__init__.py"
-        },
-        {
-          "claim": "Imports promptshield/guard.py for this component.",
-          "locator": "from promptshield.guard import GuardResult, PromptGuard",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "relation.depends_on.interface.cli.engine.guard",
-      "source": "interface.cli",
-      "target": "engine.guard",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/redactor.py for this component.",
-          "locator": "from promptshield.redactor import RedactionResult, Redactor",
-          "path": "promptshield/__init__.py"
-        },
-        {
-          "claim": "Imports promptshield/redactor.py for this component.",
-          "locator": "from promptshield.redactor import Redactor",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "relation.depends_on.interface.cli.engine.redactor",
-      "source": "interface.cli",
-      "target": "engine.redactor",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/clipboard.py for this component.",
-          "locator": "from promptshield.clipboard import ClipboardError, sanitise_clipboard",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "relation.depends_on.interface.cli.interface.clipboard",
-      "source": "interface.cli",
-      "target": "interface.clipboard",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/redactor.py for this component.",
-          "locator": "from promptshield.redactor import Redactor",
-          "path": "promptshield/clipboard.py"
-        }
-      ],
-      "id": "relation.depends_on.interface.clipboard.engine.redactor",
-      "source": "interface.clipboard",
-      "target": "engine.redactor",
-      "type": "depends_on"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Routes hook execution through the CLI.",
-          "locator": "entry: promptshield guard",
-          "path": ".pre-commit-hooks.yaml"
-        },
-        {
-          "claim": "Routes workflow scanning through the CLI.",
-          "locator": "python -P -m promptshield.cli scan",
-          "path": "action.yml"
-        }
-      ],
-      "id": "relation.invokes.interface.integrations.interface.cli",
-      "source": "interface.integrations",
-      "target": "interface.cli",
-      "type": "invokes"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/detector.py for test assertions.",
-          "locator": "from promptshield.detector import (",
-          "path": "tests/test_detector.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.engine_detector.engine.detector",
-      "source": "quality.tests.engine_detector",
-      "target": "engine.detector",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/guard.py for test assertions.",
-          "locator": "from promptshield.guard import PromptGuard, ThreatCategory, ThreatLevel",
-          "path": "tests/test_guard.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.engine_guard.engine.guard",
-      "source": "quality.tests.engine_guard",
-      "target": "engine.guard",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/redactor.py for test assertions.",
-          "locator": "from promptshield.redactor import Redactor",
-          "path": "tests/test_redactor.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.engine_redactor.engine.redactor",
-      "source": "quality.tests.engine_redactor",
-      "target": "engine.redactor",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Clipboard sanitisation asserts one detected secret.",
-          "locator": "def test_sanitise_clipboard_dirty(",
-          "path": "tests/test_clipboard.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
-      "source": "quality.tests.interface_cli-interface_clipboard",
-      "target": "engine.detector",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Clipboard sanitisation asserts replacement content and absence of the secret.",
-          "locator": "def test_sanitise_clipboard_dirty(",
-          "path": "tests/test_clipboard.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
-      "source": "quality.tests.interface_cli-interface_clipboard",
-      "target": "engine.redactor",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/cli.py for test assertions.",
-          "locator": "from promptshield.cli import main",
-          "path": "tests/test_clipboard.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
-      "source": "quality.tests.interface_cli-interface_clipboard",
-      "target": "interface.cli",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/clipboard.py for test assertions.",
-          "locator": "from promptshield.clipboard import sanitise_clipboard",
-          "path": "tests/test_clipboard.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard",
-      "source": "quality.tests.interface_cli-interface_clipboard",
-      "target": "interface.clipboard",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "CLI scan asserts a detected secret rule.",
-          "locator": "def test_cli_scan_json(",
-          "path": "tests/test_cli.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli.engine.detector",
-      "source": "quality.tests.interface_cli",
-      "target": "engine.detector",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "CLI guard asserts threat detection.",
-          "locator": "def test_cli_guard_threat(",
-          "path": "tests/test_cli.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli.engine.guard",
-      "source": "quality.tests.interface_cli",
-      "target": "engine.guard",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "CLI redaction and restore assert masked and restored content.",
-          "locator": "def test_cli_redact_and_restore(",
-          "path": "tests/test_cli.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli.engine.redactor",
-      "source": "quality.tests.interface_cli",
-      "target": "engine.redactor",
-      "type": "tests"
-    },
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Imports promptshield/cli.py for test assertions.",
-          "locator": "from promptshield.cli import main",
-          "path": "tests/test_cli.py"
-        }
-      ],
-      "id": "relation.tests.quality.tests.interface_cli.interface.cli",
-      "source": "quality.tests.interface_cli",
-      "target": "interface.cli",
-      "type": "tests"
-    }
-  ],
-  "schema_version": 1,
-  "sibling_sets": [
-    {
-      "contract": "The docs and web copies contain the same browser implementation, page and styles. A change must update both copies.",
-      "evidence": [
-        {
-          "claim": "Contains the browser detector copied in web/app.js.",
-          "locator": "SECRET_RULES",
-          "path": "docs/app.js"
-        },
-        {
-          "claim": "Contains the same browser detector as docs/app.js.",
-          "locator": "SECRET_RULES",
-          "path": "web/app.js"
-        }
-      ],
-      "guard": null,
-      "id": "siblings.browser_assets",
-      "member_paths": [
-        "docs/app.js",
-        "docs/index.html",
-        "docs/style.css",
-        "web/app.js",
-        "web/index.html",
-        "web/style.css"
-      ],
-      "members": [
-        "docs/app.js",
-        "web/app.js",
-        "docs/style.css",
-        "web/style.css",
-        "docs/index.html",
-        "web/index.html"
-      ],
-      "name": "Served and source browser assets",
-      "records": []
-    }
-  ],
-  "statistics": {
-    "by_classification": {
-      "current": 19
-    },
-    "by_domain": {
-      "domain.application": 3,
-      "domain.delivery": 6,
-      "domain.operations": 8,
-      "domain.project": 2
-    },
-    "by_type": {
-      "component": 19
-    },
-    "inventory_paths": 64,
-    "legacy_paths": 0,
-    "mapped_nonlegacy_paths": 64,
-    "nodes": 19,
-    "relationships": 30
-  },
-  "workflows": [
-    {
-      "classification": "current",
-      "evidence": [
-        {
-          "claim": "Repository evidence for command-line interface.",
-          "locator": "def cmd_scan(args: argparse.Namespace) -> int:",
-          "path": "promptshield/cli.py"
-        }
-      ],
-      "id": "workflow.primary",
-      "name": "Scan, redact and validate local processing",
-      "purpose": "Follow component ownership through the main project workflow. These steps do not authorise external operations.",
-      "steps": [
-        {
-          "label": "Command-line interface",
-          "node": "interface.cli"
-        },
-        {
-          "label": "Secret and PII detection",
-          "node": "engine.detector"
-        },
-        {
-          "label": "Redaction and restore mapping",
-          "node": "engine.redactor"
-        },
-        {
-          "label": "Automated verification",
-          "node": "quality.tests"
-        },
-        {
-          "label": "Commercial distribution",
-          "node": "delivery.release"
-        }
-      ]
-    }
-  ]
+"catalogues":[
+{
+"allow_empty":false,
+"count":7,
+"exclude":[],
+"id":"catalogue.engines",
+"include":[],
+"kind":"prefix",
+"name":"Local processing engines",
+"paths":[
+"promptshield/__init__.py",
+"promptshield/cli.py",
+"promptshield/clipboard.py",
+"promptshield/detector.py",
+"promptshield/files.py",
+"promptshield/guard.py",
+"promptshield/redactor.py"
+],
+"pattern":"promptshield/",
+"purpose":"Find detection, masking, guard and clipboard modules."
+},
+{
+"allow_empty":false,
+"count":7,
+"exclude":[],
+"id":"catalogue.tests",
+"include":[],
+"kind":"prefix",
+"name":"Engine and interface tests",
+"paths":[
+"tests/__init__.py",
+"tests/test_cli.py",
+"tests/test_clipboard.py",
+"tests/test_detector.py",
+"tests/test_guard.py",
+"tests/test_redactor.py",
+"tests/test_release.py"
+],
+"pattern":"tests/",
+"purpose":"Find the unit tests for each local component."
+},
+{
+"allow_empty":false,
+"count":3,
+"exclude":[],
+"id":"catalogue.browser",
+"include":[],
+"kind":"prefix",
+"name":"Browser source assets",
+"paths":[
+"web/app.js",
+"web/index.html",
+"web/style.css"
+],
+"pattern":"web/",
+"purpose":"Find the source browser demonstration."
+},
+{
+"allow_empty":false,
+"count":14,
+"exclude":[],
+"id":"catalogue.served",
+"include":[],
+"kind":"prefix",
+"name":"Published browser assets and guides",
+"paths":[
+"docs/.nojekyll",
+"docs/app.js",
+"docs/australian-tfn-compliance-ai.html",
+"docs/index.html",
+"docs/llm-prompt-injection-defense.html",
+"docs/prevent-api-key-leaks-ai.html",
+"docs/project_map/CATALOGUE.md",
+"docs/project_map/INDEX.md",
+"docs/project_map/index.html",
+"docs/project_map/project_map.json",
+"docs/project_map/project_map_source.json",
+"docs/robots.txt",
+"docs/sitemap.xml",
+"docs/style.css"
+],
+"pattern":"docs/",
+"purpose":"Find the GitHub Pages browser and documentation files."
+},
+{
+"allow_empty":false,
+"count":5,
+"exclude":[],
+"id":"catalogue.distribution",
+"include":[],
+"kind":"prefix",
+"name":"Distribution files",
+"paths":[
+"distribution/cover.jpg",
+"distribution/dist_package.py",
+"distribution/gumroad/CUSTOMER_GUIDE.md",
+"distribution/gumroad/PRODUCT_LISTING.md",
+"distribution/product_description.html"
+],
+"pattern":"distribution/",
+"purpose":"Find commercial package and distribution material."
+}
+],
+"conditional_artifacts":[],
+"coverage":{
+"access_counts":{
+"content":64,
+"metadata":1
+},
+"path_count":65,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":15,
+"generated":5,
+"source":41,
+"test":6
+},
+"tracking_counts":{
+"intended":1,
+"tracked":64
+}
+},
+"domain_relationships":[
+{
+"count":1,
+"source":"domain.application",
+"target":"domain.application",
+"types":{
+"depends_on":1
+}
+},
+{
+"count":4,
+"source":"domain.delivery",
+"target":"domain.application",
+"types":{
+"depends_on":4
+}
+},
+{
+"count":2,
+"source":"domain.delivery",
+"target":"domain.delivery",
+"types":{
+"depends_on":1,
+"invokes":1
+}
+},
+{
+"count":8,
+"source":"domain.operations",
+"target":"domain.application",
+"types":{
+"tests":8
+}
+},
+{
+"count":3,
+"source":"domain.operations",
+"target":"domain.delivery",
+"types":{
+"tests":3
+}
+},
+{
+"count":3,
+"source":"domain.project",
+"target":"domain.application",
+"types":{
+"contains":3
+}
+},
+{
+"count":5,
+"source":"domain.project",
+"target":"domain.delivery",
+"types":{
+"contains":5
+}
+},
+{
+"count":3,
+"source":"domain.project",
+"target":"domain.operations",
+"types":{
+"contains":3
+}
+},
+{
+"count":1,
+"source":"domain.project",
+"target":"domain.project",
+"types":{
+"contains":1
+}
+}
+],
+"domains":[
+{
+"id":"domain.project",
+"name":"Project",
+"order":0,
+"purpose":"Project components."
+},
+{
+"id":"domain.application",
+"name":"Application",
+"order":1,
+"purpose":"Application components."
+},
+{
+"id":"domain.operations",
+"name":"Operations",
+"order":2,
+"purpose":"Operations components."
+},
+{
+"id":"domain.delivery",
+"name":"Delivery",
+"order":3,
+"purpose":"Delivery components."
+}
+],
+"entry_points":[
+{
+"label":"Project contract",
+"path":"README.md",
+"purpose":"Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation."
+},
+{
+"label":"Agent instructions",
+"path":"AGENTS.md",
+"purpose":"Read project rules and map commands."
+},
+{
+"label":"Shared map launcher",
+"path":"scripts/project_map.py",
+"purpose":"Build, check and query repository navigation."
+}
+],
+"inventory":{
+"coverage":{
+"ambiguous_paths":[],
+"unmapped_paths":[]
+},
+"legacy_stub":{
+"owner":"archive.legacy",
+"represented_as_stub":true,
+"tracked_path_count":0
+},
+"manifest":{
+".editorconfig":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.7"},"roles":["source"],"tracking":"tracked"},
+".gitattributes":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.8"},"roles":["source"],"tracking":"tracked"},
+".github/ISSUE_TEMPLATE/config.yml":{"access":"content","kind":"file","owner":"governance.ci","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.2"},"roles":["source"],"tracking":"tracked"},
+".github/ISSUE_TEMPLATE/defect.md":{"access":"content","kind":"file","owner":"governance.ci","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.2"},"roles":["documentation"],"tracking":"tracked"},
+".github/ISSUE_TEMPLATE/improvement.md":{"access":"content","kind":"file","owner":"governance.ci","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.2"},"roles":["documentation"],"tracking":"tracked"},
+".github/workflows/publish.yml":{"access":"content","kind":"file","owner":"governance.ci","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.2"},"roles":["source"],"tracking":"tracked"},
+".github/workflows/security.yml":{"access":"content","kind":"file","owner":"governance.ci","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.2"},"roles":["source"],"tracking":"tracked"},
+".gitignore":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.9"},"roles":["source"],"tracking":"tracked"},
+".pre-commit-config.yaml":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.10"},"roles":["source"],"tracking":"tracked"},
+".pre-commit-hooks.yaml":{"access":"content","kind":"file","owner":"interface.integrations","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.interface.integrations.44"},"roles":["source"],"tracking":"tracked"},
+"AGENTS.md":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.12"},"roles":["documentation"],"tracking":"tracked"},
+"CLAUDE.md":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.13"},"roles":["documentation"],"tracking":"tracked"},
+"DEPLOY.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.14"},"roles":["documentation"],"tracking":"tracked"},
+"DIRECTORY_SUBMISSIONS.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.15"},"roles":["documentation"],"tracking":"tracked"},
+"LAUNCH_KIT.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.16"},"roles":["documentation"],"tracking":"tracked"},
+"README.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.17"},"roles":["documentation"],"tracking":"tracked"},
+"action.yml":{"access":"content","kind":"file","owner":"interface.integrations","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.interface.integrations.45"},"roles":["source"],"tracking":"tracked"},
+"articles/defending-against-prompt-injections-in-production.md":{"access":"content","kind":"file","owner":"delivery.content","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.6"},"roles":["documentation"],"tracking":"tracked"},
+"articles/how-to-prevent-api-key-leaks-in-ai.md":{"access":"content","kind":"file","owner":"delivery.content","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.6"},"roles":["documentation"],"tracking":"tracked"},
+"articles/product-hunt-launch-kit.md":{"access":"content","kind":"file","owner":"delivery.content","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.6"},"roles":["documentation"],"tracking":"tracked"},
+"distribution/cover.jpg":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"distribution/dist_package.py":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"distribution/gumroad/CUSTOMER_GUIDE.md":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["documentation"],"tracking":"tracked"},
+"distribution/gumroad/PRODUCT_LISTING.md":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["documentation"],"tracking":"tracked"},
+"distribution/product_description.html":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"docs/.nojekyll":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.19"},"roles":["source"],"tracking":"tracked"},
+"docs/app.js":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.web.public.41"},"roles":["source"],"tracking":"tracked"},
+"docs/australian-tfn-compliance-ai.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.21"},"roles":["source"],"tracking":"tracked"},
+"docs/index.html":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.web.public.43"},"roles":["source"],"tracking":"tracked"},
+"docs/llm-prompt-injection-defense.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.23"},"roles":["source"],"tracking":"tracked"},
+"docs/prevent-api-key-leaks-ai.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.24"},"roles":["source"],"tracking":"tracked"},
+"docs/project_map/CATALOGUE.md":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.1"},"roles":["documentation","generated"],"tracking":"tracked"},
+"docs/project_map/INDEX.md":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.1"},"roles":["documentation","generated"],"tracking":"tracked"},
+"docs/project_map/index.html":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.1"},"roles":["generated"],"tracking":"tracked"},
+"docs/project_map/project_map.json":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.1"},"roles":["generated"],"tracking":"tracked"},
+"docs/project_map/project_map_source.json":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.1"},"roles":["source"],"tracking":"tracked"},
+"docs/project_map/workspace.html":{"access":"metadata","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":true,"inventory_excluded":false,"rule":"inventory.1"},"roles":["generated"],"tracking":"intended"},
+"docs/robots.txt":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.25"},"roles":["source"],"tracking":"tracked"},
+"docs/sitemap.xml":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.26"},"roles":["source"],"tracking":"tracked"},
+"docs/style.css":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.web.public.42"},"roles":["source"],"tracking":"tracked"},
+"profile.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.28"},"roles":["source"],"tracking":"tracked"},
+"promptshield/__init__.py":{"access":"content","kind":"file","owner":"interface.cli","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.29"},"roles":["source"],"tracking":"tracked"},
+"promptshield/cli.py":{"access":"content","kind":"file","owner":"interface.cli","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.30"},"roles":["source"],"tracking":"tracked"},
+"promptshield/clipboard.py":{"access":"content","kind":"file","owner":"interface.clipboard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.31"},"roles":["source"],"tracking":"tracked"},
+"promptshield/detector.py":{"access":"content","kind":"file","owner":"engine.detector","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.32"},"roles":["source"],"tracking":"tracked"},
+"promptshield/files.py":{"access":"content","kind":"file","owner":"engine.redactor","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.files"},"roles":["source"],"tracking":"tracked"},
+"promptshield/guard.py":{"access":"content","kind":"file","owner":"engine.guard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.33"},"roles":["source"],"tracking":"tracked"},
+"promptshield/redactor.py":{"access":"content","kind":"file","owner":"engine.redactor","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.34"},"roles":["source"],"tracking":"tracked"},
+"promptshield_avatar.jpg":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.35"},"roles":["source"],"tracking":"tracked"},
+"promptshield_avatar.png":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.36"},"roles":["source"],"tracking":"tracked"},
+"promptshield_logo.png":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.37"},"roles":["source"],"tracking":"tracked"},
+"promptshield_logo_220x220.png":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.38"},"roles":["source"],"tracking":"tracked"},
+"promptshield_pro_thumb.jpg":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.39"},"roles":["source"],"tracking":"tracked"},
+"pyproject.toml":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.40"},"roles":["source"],"tracking":"tracked"},
+"scripts/project_map.py":{"access":"content","kind":"file","owner":"governance.map","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.41"},"roles":["source"],"tracking":"tracked"},
+"tests/__init__.py":{"access":"content","kind":"file","owner":"quality.tests","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.3"},"roles":["source"],"tracking":"tracked"},
+"tests/test_cli.py":{"access":"content","kind":"file","owner":"quality.tests.interface_cli","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.interface_cli.49"},"roles":["test"],"tracking":"tracked"},
+"tests/test_clipboard.py":{"access":"content","kind":"file","owner":"quality.tests.interface_cli-interface_clipboard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.interface_cli-interface_clipboard.50"},"roles":["test"],"tracking":"tracked"},
+"tests/test_detector.py":{"access":"content","kind":"file","owner":"quality.tests.engine_detector","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_detector.46"},"roles":["test"],"tracking":"tracked"},
+"tests/test_guard.py":{"access":"content","kind":"file","owner":"quality.tests.engine_guard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_guard.47"},"roles":["test"],"tracking":"tracked"},
+"tests/test_redactor.py":{"access":"content","kind":"file","owner":"quality.tests.engine_redactor","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_redactor.48"},"roles":["test"],"tracking":"tracked"},
+"tests/test_release.py":{"access":"content","kind":"file","owner":"quality.tests","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.3"},"roles":["test"],"tracking":"tracked"},
+"web/app.js":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.4"},"roles":["source"],"tracking":"tracked"},
+"web/index.html":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.4"},"roles":["source"],"tracking":"tracked"},
+"web/style.css":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.4"},"roles":["source"],"tracking":"tracked"}
+},
+"path_index":{
+".editorconfig":"project.boundary",
+".gitattributes":"project.boundary",
+".github/ISSUE_TEMPLATE/config.yml":"governance.ci",
+".github/ISSUE_TEMPLATE/defect.md":"governance.ci",
+".github/ISSUE_TEMPLATE/improvement.md":"governance.ci",
+".github/workflows/publish.yml":"governance.ci",
+".github/workflows/security.yml":"governance.ci",
+".gitignore":"project.boundary",
+".pre-commit-config.yaml":"project.boundary",
+".pre-commit-hooks.yaml":"interface.integrations",
+"AGENTS.md":"project.boundary",
+"CLAUDE.md":"project.boundary",
+"DEPLOY.md":"project.docs",
+"DIRECTORY_SUBMISSIONS.md":"project.docs",
+"LAUNCH_KIT.md":"project.docs",
+"README.md":"project.docs",
+"action.yml":"interface.integrations",
+"articles/defending-against-prompt-injections-in-production.md":"delivery.content",
+"articles/how-to-prevent-api-key-leaks-in-ai.md":"delivery.content",
+"articles/product-hunt-launch-kit.md":"delivery.content",
+"distribution/cover.jpg":"delivery.release",
+"distribution/dist_package.py":"delivery.release",
+"distribution/gumroad/CUSTOMER_GUIDE.md":"delivery.release",
+"distribution/gumroad/PRODUCT_LISTING.md":"delivery.release",
+"distribution/product_description.html":"delivery.release",
+"docs/.nojekyll":"project.docs",
+"docs/app.js":"web.public",
+"docs/australian-tfn-compliance-ai.html":"project.docs",
+"docs/index.html":"web.public",
+"docs/llm-prompt-injection-defense.html":"project.docs",
+"docs/prevent-api-key-leaks-ai.html":"project.docs",
+"docs/project_map/CATALOGUE.md":"governance.map",
+"docs/project_map/INDEX.md":"governance.map",
+"docs/project_map/index.html":"governance.map",
+"docs/project_map/project_map.json":"governance.map",
+"docs/project_map/project_map_source.json":"governance.map",
+"docs/robots.txt":"project.docs",
+"docs/sitemap.xml":"project.docs",
+"docs/style.css":"web.public",
+"profile.html":"project.docs",
+"promptshield/__init__.py":"interface.cli",
+"promptshield/cli.py":"interface.cli",
+"promptshield/clipboard.py":"interface.clipboard",
+"promptshield/detector.py":"engine.detector",
+"promptshield/files.py":"engine.redactor",
+"promptshield/guard.py":"engine.guard",
+"promptshield/redactor.py":"engine.redactor",
+"promptshield_avatar.jpg":"project.docs",
+"promptshield_avatar.png":"project.docs",
+"promptshield_logo.png":"project.docs",
+"promptshield_logo_220x220.png":"project.docs",
+"promptshield_pro_thumb.jpg":"project.docs",
+"pyproject.toml":"project.boundary",
+"scripts/project_map.py":"governance.map",
+"tests/__init__.py":"quality.tests",
+"tests/test_cli.py":"quality.tests.interface_cli",
+"tests/test_clipboard.py":"quality.tests.interface_cli-interface_clipboard",
+"tests/test_detector.py":"quality.tests.engine_detector",
+"tests/test_guard.py":"quality.tests.engine_guard",
+"tests/test_redactor.py":"quality.tests.engine_redactor",
+"tests/test_release.py":"quality.tests",
+"web/app.js":"web.public",
+"web/index.html":"web.public",
+"web/style.css":"web.public"
+}
+},
+"metadata":{
+"generated_by":"scripts/project_map.py",
+"generation_command":"python scripts/project_map.py build",
+"inventory_path_sha256":"6e36fe367742656c6609335b8e7b204edae501ef7b26219cdfe71b52c871313c",
+"output_format":1,
+"source_sha256":"e1a169d925987a8b8512a3681e93bc4c9a5fcb293bdd6f27ca9038c4a60c182d"
+},
+"nodes":[
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":3
+},
+"path_count":3,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":3
+},
+"tracking_counts":{
+"tracked":3
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Repository evidence for public articles and launch materials.",
+"locator":"## Live Interactive Sandbox",
+"path":"README.md"
+}
+],
+"id":"delivery.content",
+"incoming_relationships":[
+"relation.12"
+],
+"inventory_count":3,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Public articles and launch materials",
+"outgoing_relationships":[],
+"paths":[
+"articles"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Public articles and launch materials.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":5
+},
+"path_count":5,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":2,
+"source":3
+},
+"tracking_counts":{
+"tracked":5
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Repository evidence for commercial distribution.",
+"locator":"def build_distribution():",
+"path":"distribution/dist_package.py"
+}
+],
+"id":"delivery.release",
+"incoming_relationships":[
+"relation.11"
+],
+"inventory_count":5,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Commercial distribution",
+"outgoing_relationships":[],
+"paths":[
+"distribution"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Commercial distribution.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.application",
+"evidence":[
+{
+"claim":"Repository evidence for secret and pii detection.",
+"locator":"Heuristics, signatures, Shannon entropy, and checksums",
+"path":"AGENTS.md"
+}
+],
+"id":"engine.detector",
+"incoming_relationships":[
+"relation.5",
+"relation.depends_on.engine.redactor.engine.detector",
+"relation.depends_on.interface.cli.engine.detector",
+"relation.tests.quality.tests.engine_detector.engine.detector",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
+"relation.tests.quality.tests.interface_cli.engine.detector"
+],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Secret and PII detection",
+"outgoing_relationships":[],
+"paths":[
+"promptshield/detector.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Secret and PII detection.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.application",
+"evidence":[
+{
+"claim":"Repository evidence for prompt injection checks.",
+"locator":"Heuristic firewall against prompt injections and jailbreaks.",
+"path":"AGENTS.md"
+}
+],
+"id":"engine.guard",
+"incoming_relationships":[
+"relation.7",
+"relation.depends_on.interface.cli.engine.guard",
+"relation.tests.quality.tests.engine_guard.engine.guard",
+"relation.tests.quality.tests.interface_cli.engine.guard"
+],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Prompt injection checks",
+"outgoing_relationships":[],
+"paths":[
+"promptshield/guard.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Prompt injection checks.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":2
+},
+"path_count":2,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":2
+},
+"tracking_counts":{
+"tracked":2
+}
+},
+"domain":"domain.application",
+"evidence":[
+{
+"claim":"Repository evidence for redaction and restore mapping.",
+"locator":"Deterministic pseudonym substitution and restore mapping.",
+"path":"AGENTS.md"
+}
+],
+"id":"engine.redactor",
+"incoming_relationships":[
+"relation.6",
+"relation.depends_on.interface.cli.engine.redactor",
+"relation.depends_on.interface.clipboard.engine.redactor",
+"relation.tests.quality.tests.engine_redactor.engine.redactor",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
+"relation.tests.quality.tests.interface_cli.engine.redactor"
+],
+"inventory_count":2,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Redaction and restore mapping",
+"outgoing_relationships":[
+"relation.depends_on.engine.redactor.engine.detector"
+],
+"paths":[
+"promptshield/redactor.py",
+"promptshield/files.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Redaction and restore mapping.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":5
+},
+"path_count":5,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":2,
+"source":3
+},
+"tracking_counts":{
+"tracked":5
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Runs the verification gate on pushes and pull requests.",
+"locator":"name: PromptShield Security CI",
+"path":".github/workflows/security.yml"
+},
+{
+"claim":"Prompts bug reporters for evidence, impact and a completion check.",
+"locator":"name: Defect",
+"path":".github/ISSUE_TEMPLATE/defect.md"
+}
+],
+"id":"governance.ci",
+"incoming_relationships":[
+"relation.2"
+],
+"inventory_count":5,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"GitHub workflows and issue templates",
+"outgoing_relationships":[],
+"paths":[
+".github"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Runs repository checks and provides forms for reporting bugs and proposing features.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":6,
+"metadata":1
+},
+"path_count":7,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":2,
+"generated":5,
+"source":2
+},
+"tracking_counts":{
+"intended":1,
+"tracked":6
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Repository evidence for authored map and generated navigation.",
+"locator":"## Project navigation",
+"path":"AGENTS.md"
+}
+],
+"id":"governance.map",
+"incoming_relationships":[
+"relation.1"
+],
+"inventory_count":6,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Authored map and generated navigation",
+"outgoing_relationships":[],
+"paths":[
+"docs/project_map",
+"scripts/project_map.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Authored map and generated navigation.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":2
+},
+"path_count":2,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":2
+},
+"tracking_counts":{
+"tracked":2
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Repository evidence for command-line interface.",
+"locator":"def cmd_scan(args: argparse.Namespace) -> int:",
+"path":"promptshield/cli.py"
+}
+],
+"id":"interface.cli",
+"incoming_relationships":[
+"relation.9",
+"relation.invokes.interface.integrations.interface.cli",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
+"relation.tests.quality.tests.interface_cli.interface.cli"
+],
+"inventory_count":2,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Command-line interface",
+"outgoing_relationships":[
+"relation.depends_on.interface.cli.engine.detector",
+"relation.depends_on.interface.cli.engine.guard",
+"relation.depends_on.interface.cli.engine.redactor",
+"relation.depends_on.interface.cli.interface.clipboard"
+],
+"paths":[
+"promptshield/__init__.py",
+"promptshield/cli.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Command-line interface.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Repository evidence for local clipboard sanitisation.",
+"locator":"Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
+"path":"AGENTS.md"
+}
+],
+"id":"interface.clipboard",
+"incoming_relationships":[
+"relation.8",
+"relation.depends_on.interface.cli.interface.clipboard",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard"
+],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Local clipboard sanitisation",
+"outgoing_relationships":[
+"relation.depends_on.interface.clipboard.engine.redactor"
+],
+"paths":[
+"promptshield/clipboard.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Local clipboard sanitisation.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":2
+},
+"path_count":2,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":2
+},
+"tracking_counts":{
+"tracked":2
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Defines the local scan hook.",
+"locator":"entry: promptshield scan",
+"path":".pre-commit-hooks.yaml"
+},
+{
+"claim":"Invokes the CLI from the composite action.",
+"locator":"python -P -m promptshield.cli scan",
+"path":"action.yml"
+}
+],
+"id":"interface.integrations",
+"incoming_relationships":[],
+"inventory_count":2,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Git hooks and workflow integration",
+"outgoing_relationships":[
+"relation.invokes.interface.integrations.interface.cli"
+],
+"paths":[
+".pre-commit-hooks.yaml",
+"action.yml"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Invoke local scan and guard commands from pre-commit hooks and the composite action.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"Core processing is local. Do not add remote telemetry or network calls.",
+"Exclude .promptshield_sessions from content queries because restore mappings can contain secrets. The local workspace snapshot records metadata without opening session payloads.",
+"Use the promptshield vault collection and Brain scope. Other projects do not own these credentials."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":7
+},
+"path_count":7,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":2,
+"source":5
+},
+"tracking_counts":{
+"tracked":7
+}
+},
+"domain":"domain.project",
+"evidence":[
+{
+"claim":"Repository evidence for project contract and configuration.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"project.boundary",
+"incoming_relationships":[],
+"inventory_count":7,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Project contract and configuration",
+"outgoing_relationships":[
+"relation.1",
+"relation.10",
+"relation.11",
+"relation.12",
+"relation.2",
+"relation.3",
+"relation.4",
+"relation.5",
+"relation.6",
+"relation.7",
+"relation.8",
+"relation.9"
+],
+"paths":[
+".editorconfig",
+".gitattributes",
+".gitignore",
+".pre-commit-config.yaml",
+"AGENTS.md",
+"CLAUDE.md",
+"pyproject.toml"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Project contract and configuration.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":16
+},
+"path_count":16,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"documentation":4,
+"source":12
+},
+"tracking_counts":{
+"tracked":16
+}
+},
+"domain":"domain.project",
+"evidence":[
+{
+"claim":"Repository evidence for product guides and deployment documentation.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"project.docs",
+"incoming_relationships":[
+"relation.3"
+],
+"inventory_count":16,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Product guides and deployment documentation",
+"outgoing_relationships":[],
+"paths":[
+"DEPLOY.md",
+"DIRECTORY_SUBMISSIONS.md",
+"LAUNCH_KIT.md",
+"README.md",
+"docs/.nojekyll",
+"docs/australian-tfn-compliance-ai.html",
+"docs/llm-prompt-injection-defense.html",
+"docs/prevent-api-key-leaks-ai.html",
+"docs/robots.txt",
+"docs/sitemap.xml",
+"profile.html",
+"promptshield_avatar.jpg",
+"promptshield_avatar.png",
+"promptshield_logo.png",
+"promptshield_logo_220x220.png",
+"promptshield_pro_thumb.jpg"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Product guides and deployment documentation.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":2
+},
+"path_count":2,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":1,
+"test":1
+},
+"tracking_counts":{
+"tracked":2
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Repository evidence for automated verification.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"quality.tests",
+"incoming_relationships":[
+"relation.4"
+],
+"inventory_count":2,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Automated verification",
+"outgoing_relationships":[],
+"paths":[
+"tests"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Own shared test fixtures and tests whose component targets have no authored association.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"These are source associations. They do not prove runtime test coverage."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"test":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Imports promptshield/detector.py for test assertions.",
+"locator":"from promptshield.detector import (",
+"path":"tests/test_detector.py"
+}
+],
+"id":"quality.tests.engine_detector",
+"incoming_relationships":[],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Tests for Secret and PII detection",
+"outgoing_relationships":[
+"relation.tests.quality.tests.engine_detector.engine.detector"
+],
+"paths":[
+"tests/test_detector.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Test only the component contracts named by the source imports and assertions.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"These are source associations. They do not prove runtime test coverage."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"test":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Imports promptshield/guard.py for test assertions.",
+"locator":"from promptshield.guard import PromptGuard, ThreatCategory, ThreatLevel",
+"path":"tests/test_guard.py"
+}
+],
+"id":"quality.tests.engine_guard",
+"incoming_relationships":[],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Tests for Prompt injection checks",
+"outgoing_relationships":[
+"relation.tests.quality.tests.engine_guard.engine.guard"
+],
+"paths":[
+"tests/test_guard.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Test only the component contracts named by the source imports and assertions.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"These are source associations. They do not prove runtime test coverage."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"test":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Imports promptshield/redactor.py for test assertions.",
+"locator":"from promptshield.redactor import Redactor",
+"path":"tests/test_redactor.py"
+}
+],
+"id":"quality.tests.engine_redactor",
+"incoming_relationships":[],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Tests for Redaction and restore mapping",
+"outgoing_relationships":[
+"relation.tests.quality.tests.engine_redactor.engine.redactor"
+],
+"paths":[
+"tests/test_redactor.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Test only the component contracts named by the source imports and assertions.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"These are source associations. They do not prove runtime test coverage."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"test":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Imports promptshield/cli.py for test assertions.",
+"locator":"from promptshield.cli import main",
+"path":"tests/test_cli.py"
+}
+],
+"id":"quality.tests.interface_cli",
+"incoming_relationships":[],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Tests for Command-line interface",
+"outgoing_relationships":[
+"relation.tests.quality.tests.interface_cli.engine.detector",
+"relation.tests.quality.tests.interface_cli.engine.guard",
+"relation.tests.quality.tests.interface_cli.engine.redactor",
+"relation.tests.quality.tests.interface_cli.interface.cli"
+],
+"paths":[
+"tests/test_cli.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Test only the component contracts named by the source imports and assertions.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[
+"These are source associations. They do not prove runtime test coverage."
+],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":1
+},
+"path_count":1,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"test":1
+},
+"tracking_counts":{
+"tracked":1
+}
+},
+"domain":"domain.operations",
+"evidence":[
+{
+"claim":"Imports promptshield/cli.py for test assertions.",
+"locator":"from promptshield.cli import main",
+"path":"tests/test_clipboard.py"
+},
+{
+"claim":"Imports promptshield/clipboard.py for test assertions.",
+"locator":"from promptshield.clipboard import sanitise_clipboard",
+"path":"tests/test_clipboard.py"
+}
+],
+"id":"quality.tests.interface_cli-interface_clipboard",
+"incoming_relationships":[],
+"inventory_count":1,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Tests for Command-line interface, Local clipboard sanitisation",
+"outgoing_relationships":[
+"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
+"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard"
+],
+"paths":[
+"tests/test_clipboard.py"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Test only the component contracts named by the source imports and assertions.",
+"rationale":null,
+"tags":[],
+"type":"component"
+},
+{
+"cautions":[],
+"choices":[],
+"classification":"current",
+"confidence":null,
+"coverage":{
+"access_counts":{
+"content":6
+},
+"path_count":6,
+"provenance":"derived from inventory.manifest; no test execution claim",
+"role_counts":{
+"source":6
+},
+"tracking_counts":{
+"tracked":6
+}
+},
+"domain":"domain.delivery",
+"evidence":[
+{
+"claim":"Repository evidence for browser demonstration.",
+"locator":"Live interactive web application (GitHub Pages).",
+"path":"CLAUDE.md"
+}
+],
+"id":"web.public",
+"incoming_relationships":[
+"relation.10"
+],
+"inventory_count":6,
+"lifecycle":{
+"governance":"not_applicable",
+"implementation":"implemented",
+"operation":"conditional"
+},
+"name":"Browser demonstration",
+"outgoing_relationships":[],
+"paths":[
+"web",
+"docs/app.js",
+"docs/style.css",
+"docs/index.html"
+],
+"phases":[],
+"plans":[],
+"prerequisites":[],
+"purpose":"Run the local browser security demonstration in the served and source copies.",
+"rationale":null,
+"tags":[],
+"type":"component"
+}
+],
+"phases":[
+{
+"evidence":[
+{
+"claim":"Repository evidence for project contract and configuration.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"phase.maintenance",
+"label":"P0",
+"name":"Maintain the current project",
+"order":0,
+"status":"in_progress",
+"summary":"Maintain repository components and validate changes. This phase does not claim production approval."
+}
+],
+"project":{
+"generation_command":"python scripts/project_map.py build",
+"id":"promptshield",
+"name":"PromptShield",
+"orientation":[
+"AGENTS.md",
+"README.md"
+],
+"purpose":"Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation.",
+"source_of_truth":"docs/project_map/project_map_source.json and tracked repository files.",
+"tagline":"Local secret and PII detection, deterministic redaction, prompt injection checks and clipboard sanitisation."
+},
+"relationships":[
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for authored map and generated navigation.",
+"locator":"## Project navigation",
+"path":"AGENTS.md"
+}
+],
+"id":"relation.1",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"governance.map",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for browser demonstration.",
+"locator":"Live interactive web application (GitHub Pages).",
+"path":"CLAUDE.md"
+}
+],
+"id":"relation.10",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"web.public",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for commercial distribution.",
+"locator":"def build_distribution():",
+"path":"distribution/dist_package.py"
+}
+],
+"id":"relation.11",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"delivery.release",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for public articles and launch materials.",
+"locator":"## Live Interactive Sandbox",
+"path":"README.md"
+}
+],
+"id":"relation.12",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"delivery.content",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"The repository defines its security checks in a GitHub Actions workflow.",
+"locator":"name: PromptShield Security CI",
+"path":".github/workflows/security.yml"
+}
+],
+"id":"relation.2",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"governance.ci",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for product guides and deployment documentation.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"relation.3",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"project.docs",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for automated verification.",
+"locator":"# PromptShield",
+"path":"README.md"
+}
+],
+"id":"relation.4",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"quality.tests",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for secret and pii detection.",
+"locator":"Heuristics, signatures, Shannon entropy, and checksums",
+"path":"AGENTS.md"
+}
+],
+"id":"relation.5",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"engine.detector",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for redaction and restore mapping.",
+"locator":"Deterministic pseudonym substitution and restore mapping.",
+"path":"AGENTS.md"
+}
+],
+"id":"relation.6",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"engine.redactor",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for prompt injection checks.",
+"locator":"Heuristic firewall against prompt injections and jailbreaks.",
+"path":"AGENTS.md"
+}
+],
+"id":"relation.7",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"engine.guard",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for local clipboard sanitisation.",
+"locator":"Clipboard sanitiser for Windows (ctypes) and macOS (Tk); other systems are refused.",
+"path":"AGENTS.md"
+}
+],
+"id":"relation.8",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"interface.clipboard",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for command-line interface.",
+"locator":"def cmd_scan(args: argparse.Namespace) -> int:",
+"path":"promptshield/cli.py"
+}
+],
+"id":"relation.9",
+"label":"Repository component",
+"source":"project.boundary",
+"target":"interface.cli",
+"type":"contains"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/detector.py for this component.",
+"locator":"from promptshield.detector import Detector, Finding",
+"path":"promptshield/redactor.py"
+}
+],
+"id":"relation.depends_on.engine.redactor.engine.detector",
+"source":"engine.redactor",
+"target":"engine.detector",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/detector.py for this component.",
+"locator":"from promptshield.detector import Detector, Finding",
+"path":"promptshield/__init__.py"
+},
+{
+"claim":"Imports promptshield/detector.py for this component.",
+"locator":"from promptshield.detector import Detector",
+"path":"promptshield/cli.py"
+}
+],
+"id":"relation.depends_on.interface.cli.engine.detector",
+"source":"interface.cli",
+"target":"engine.detector",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/guard.py for this component.",
+"locator":"from promptshield.guard import GuardResult, PromptGuard, ThreatCategory, ThreatLevel",
+"path":"promptshield/__init__.py"
+},
+{
+"claim":"Imports promptshield/guard.py for this component.",
+"locator":"from promptshield.guard import GuardResult, PromptGuard",
+"path":"promptshield/cli.py"
+}
+],
+"id":"relation.depends_on.interface.cli.engine.guard",
+"source":"interface.cli",
+"target":"engine.guard",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/redactor.py for this component.",
+"locator":"from promptshield.redactor import RedactionResult, Redactor",
+"path":"promptshield/__init__.py"
+},
+{
+"claim":"Imports promptshield/redactor.py for this component.",
+"locator":"from promptshield.redactor import Redactor",
+"path":"promptshield/cli.py"
+}
+],
+"id":"relation.depends_on.interface.cli.engine.redactor",
+"source":"interface.cli",
+"target":"engine.redactor",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/clipboard.py for this component.",
+"locator":"from promptshield.clipboard import ClipboardError, sanitise_clipboard",
+"path":"promptshield/cli.py"
+}
+],
+"id":"relation.depends_on.interface.cli.interface.clipboard",
+"source":"interface.cli",
+"target":"interface.clipboard",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/redactor.py for this component.",
+"locator":"from promptshield.redactor import Redactor",
+"path":"promptshield/clipboard.py"
+}
+],
+"id":"relation.depends_on.interface.clipboard.engine.redactor",
+"source":"interface.clipboard",
+"target":"engine.redactor",
+"type":"depends_on"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Routes hook execution through the CLI.",
+"locator":"entry: promptshield guard",
+"path":".pre-commit-hooks.yaml"
+},
+{
+"claim":"Routes workflow scanning through the CLI.",
+"locator":"python -P -m promptshield.cli scan",
+"path":"action.yml"
+}
+],
+"id":"relation.invokes.interface.integrations.interface.cli",
+"source":"interface.integrations",
+"target":"interface.cli",
+"type":"invokes"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/detector.py for test assertions.",
+"locator":"from promptshield.detector import (",
+"path":"tests/test_detector.py"
+}
+],
+"id":"relation.tests.quality.tests.engine_detector.engine.detector",
+"source":"quality.tests.engine_detector",
+"target":"engine.detector",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/guard.py for test assertions.",
+"locator":"from promptshield.guard import PromptGuard, ThreatCategory, ThreatLevel",
+"path":"tests/test_guard.py"
+}
+],
+"id":"relation.tests.quality.tests.engine_guard.engine.guard",
+"source":"quality.tests.engine_guard",
+"target":"engine.guard",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/redactor.py for test assertions.",
+"locator":"from promptshield.redactor import Redactor",
+"path":"tests/test_redactor.py"
+}
+],
+"id":"relation.tests.quality.tests.engine_redactor.engine.redactor",
+"source":"quality.tests.engine_redactor",
+"target":"engine.redactor",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Clipboard sanitisation asserts one detected secret.",
+"locator":"def test_sanitise_clipboard_dirty(",
+"path":"tests/test_clipboard.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.detector",
+"source":"quality.tests.interface_cli-interface_clipboard",
+"target":"engine.detector",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Clipboard sanitisation asserts replacement content and absence of the secret.",
+"locator":"def test_sanitise_clipboard_dirty(",
+"path":"tests/test_clipboard.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli-interface_clipboard.engine.redactor",
+"source":"quality.tests.interface_cli-interface_clipboard",
+"target":"engine.redactor",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/cli.py for test assertions.",
+"locator":"from promptshield.cli import main",
+"path":"tests/test_clipboard.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.cli",
+"source":"quality.tests.interface_cli-interface_clipboard",
+"target":"interface.cli",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/clipboard.py for test assertions.",
+"locator":"from promptshield.clipboard import sanitise_clipboard",
+"path":"tests/test_clipboard.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli-interface_clipboard.interface.clipboard",
+"source":"quality.tests.interface_cli-interface_clipboard",
+"target":"interface.clipboard",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"CLI scan asserts a detected secret rule.",
+"locator":"def test_cli_scan_json(",
+"path":"tests/test_cli.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli.engine.detector",
+"source":"quality.tests.interface_cli",
+"target":"engine.detector",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"CLI guard asserts threat detection.",
+"locator":"def test_cli_guard_threat(",
+"path":"tests/test_cli.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli.engine.guard",
+"source":"quality.tests.interface_cli",
+"target":"engine.guard",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"CLI redaction and restore assert masked and restored content.",
+"locator":"def test_cli_redact_and_restore(",
+"path":"tests/test_cli.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli.engine.redactor",
+"source":"quality.tests.interface_cli",
+"target":"engine.redactor",
+"type":"tests"
+},
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Imports promptshield/cli.py for test assertions.",
+"locator":"from promptshield.cli import main",
+"path":"tests/test_cli.py"
+}
+],
+"id":"relation.tests.quality.tests.interface_cli.interface.cli",
+"source":"quality.tests.interface_cli",
+"target":"interface.cli",
+"type":"tests"
+}
+],
+"schema_version":1,
+"sibling_sets":[
+{
+"contract":"The docs and web copies contain the same browser implementation, page and styles. A change must update both copies.",
+"evidence":[
+{
+"claim":"Contains the browser detector copied in web/app.js.",
+"locator":"SECRET_RULES",
+"path":"docs/app.js"
+},
+{
+"claim":"Contains the same browser detector as docs/app.js.",
+"locator":"SECRET_RULES",
+"path":"web/app.js"
+}
+],
+"guard":null,
+"id":"siblings.browser_assets",
+"member_paths":[
+"docs/app.js",
+"docs/index.html",
+"docs/style.css",
+"web/app.js",
+"web/index.html",
+"web/style.css"
+],
+"members":[
+"docs/app.js",
+"web/app.js",
+"docs/style.css",
+"web/style.css",
+"docs/index.html",
+"web/index.html"
+],
+"name":"Served and source browser assets",
+"records":[]
+}
+],
+"statistics":{
+"by_classification":{
+"current":19
+},
+"by_domain":{
+"domain.application":3,
+"domain.delivery":6,
+"domain.operations":8,
+"domain.project":2
+},
+"by_type":{
+"component":19
+},
+"inventory_paths":64,
+"legacy_paths":0,
+"mapped_nonlegacy_paths":64,
+"nodes":19,
+"relationships":30
+},
+"workflows":[
+{
+"classification":"current",
+"evidence":[
+{
+"claim":"Repository evidence for command-line interface.",
+"locator":"def cmd_scan(args: argparse.Namespace) -> int:",
+"path":"promptshield/cli.py"
+}
+],
+"id":"workflow.primary",
+"name":"Scan, redact and validate local processing",
+"purpose":"Follow component ownership through the main project workflow. These steps do not authorise external operations.",
+"steps":[
+{
+"label":"Command-line interface",
+"node":"interface.cli"
+},
+{
+"label":"Secret and PII detection",
+"node":"engine.detector"
+},
+{
+"label":"Redaction and restore mapping",
+"node":"engine.redactor"
+},
+{
+"label":"Automated verification",
+"node":"quality.tests"
+},
+{
+"label":"Commercial distribution",
+"node":"delivery.release"
+}
+]
+}
+]
 }

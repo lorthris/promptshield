@@ -22,7 +22,7 @@ missing or stale evidence. Related tests do not prove coverage.
 | Which tests relate to this file? | `python scripts/project_map.py tests <path>` |
 | Which callers and components could a change affect? | `python scripts/project_map.py impact <path>` |
 | Where is this function defined and used? | `python scripts/project_map.py q <symbol>` |
-| Which tracked files match this pattern and who owns them? | `python scripts/project_map.py grep <regex>` |
+| Which lines of these files match this pattern? | `python scripts/project_map.py grep <regex> [path...]` |
 | What does this component do and depend on? | `python scripts/project_map.py q <component id>` |
 | Which doc section, component or file covers a topic? | `python scripts/project_map.py q <words>` |
 | Who owns this directory? | `python scripts/project_map.py q <directory>/` |
