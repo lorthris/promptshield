@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PromptShield - Zero-Telemetry Security &amp; Privacy Suite for AI Workflows</title>
-  <meta name="description" content="Local, zero-telemetry cybersecurity suite for developers. Automatically redacts API keys and PII with deterministic pseudonyms, and blocks prompt injections and jailbreaks in under 0.2ms.">
+  <meta name="description" content="Local, zero-telemetry cybersecurity suite for developers. Automatically redacts API keys and PII with deterministic pseudonyms, and detects known patterns of prompt injection and jailbreaks.">
   <meta name="keywords" content="prompt injection detector, sanitize secrets ai, prevent api key leak, llm guardrails, redacting pii chatgpt, australian tfn validator python, dan jailbreak firewall">
   <link rel="canonical" href="https://lorthris.github.io/promptshield/">
 
@@ -13,13 +13,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorthris.github.io/promptshield/">
   <meta property="og:title" content="PromptShield - Zero-Telemetry Security &amp; Privacy Suite for AI">
-  <meta property="og:description" content="Stop credential leaks and block prompt injection attacks in local developer workflows. 100% offline, zero network telemetry.">
+  <meta property="og:description" content="Detect credential leaks and known prompt injection patterns in local developer workflows. 100% offline, zero network telemetry.">
   <meta property="og:image" content="https://public-files.gumroad.com/syroqy34c7atufwiaa058pnzbt9k">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PromptShield - Full AI Security &amp; Privacy Suite">
-  <meta name="twitter:description" content="Zero-telemetry credential sanitiser and prompt injection firewall for developers. Try the interactive live sandbox.">
+  <meta name="twitter:description" content="Zero-telemetry credential sanitiser and prompt injection detector for developers. Try the interactive live sandbox.">
   <meta name="twitter:image" content="https://public-files.gumroad.com/syroqy34c7atufwiaa058pnzbt9k">
 
   <!-- Structured Data (JSON-LD) -->
@@ -49,7 +49,7 @@
       <div class="brand">
         <span class="logo-shield">🛡️</span>
         <span class="brand-title">PromptShield</span>
-        <span class="version-tag">v1.0.2</span>
+        <span class="version-tag">v1.1.0</span>
       </div>
       <nav class="nav-links">
         <a href="#playground" class="nav-link">Interactive Sandbox</a>
@@ -64,7 +64,7 @@
       <div class="badge">100% Client-Side &amp; Local Execution &bull; Zero Telemetry</div>
       <h1 class="hero-heading">Full-Stack Security &amp; Privacy for AI Developers.</h1>
       <p class="hero-subheading">
-        Protect your company from API key and PII data leaks while shielding your LLM applications against prompt injections, persona jailbreaks, and system prompt extraction attacks.
+        Mask API keys and PII before they leave your computer, and detect known patterns of prompt injection, persona jailbreaks and system prompt extraction in your LLM applications.
       </p>
     </section>
 
@@ -72,12 +72,12 @@
     <aside class="promo-callout" style="margin-bottom: 2.5rem; background: linear-gradient(90deg, rgba(6, 182, 212, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 0.75rem; padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: 0.65rem;">
       <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; font-size: 0.95rem; color: #f1f5f9;">
         <span style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: #38bdf8; text-transform: uppercase;">🚀 Launch Special</span>
-        <span>Take <strong>20% off</strong> both tools with coupon code <span style="font-family: monospace; font-weight: 700; background: #0f172a; color: #f59e0b; padding: 0.15rem 0.5rem; border-radius: 0.35rem; border: 1px dashed rgba(245, 158, 11, 0.4);">LAUNCH20</span> at checkout.</span>
+        <span>Take <strong>20% off</strong> all three products with coupon code <span style="font-family: monospace; font-weight: 700; background: #0f172a; color: #f59e0b; padding: 0.15rem 0.5rem; border-radius: 0.35rem; border: 1px dashed rgba(245, 158, 11, 0.4);">LAUNCH20</span> at checkout.</span>
       </div>
       <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; font-size: 0.825rem; color: #94a3b8; padding-top: 0.5rem; border-top: 1px solid rgba(255, 255, 255, 0.07);">
         <span>⚡ Instant digital download</span>
         <span style="opacity: 0.5;">&bull;</span>
-        <span>🔑 Perpetual commercial licence key</span>
+        <span>🔑 Perpetual commercial licence</span>
         <span style="opacity: 0.5;">&bull;</span>
         <span>🛡️ 100% Offline &amp; local evaluation</span>
         <span style="opacity: 0.5;">&bull;</span>
@@ -118,17 +118,17 @@
 
         <div class="editor-pane">
           <div class="pane-bar">
-            <span id="output-label" class="pane-label">Protected Output (Safe for LLM)</span>
+            <span id="output-label" class="pane-label">Processed Output</span>
             <button id="btn-copy" class="btn-sm">Copy Output</button>
           </div>
-          <textarea id="clean-output" readonly placeholder="Processed safe output will appear here..."></textarea>
+          <textarea id="clean-output" readonly placeholder="Processed output will appear here..."></textarea>
         </div>
       </div>
 
       <div id="findings-summary" class="findings-box hidden">
         <div class="findings-header">
           <span id="findings-count" class="findings-badge">0 Detections</span>
-          <span id="findings-note" class="findings-note">Masked deterministically. Reverse rehydration available in Pro edition.</span>
+          <span id="findings-note" class="findings-note">Masked deterministically. This page cannot restore; the command line can, when you redact with --session.</span>
         </div>
         <div id="findings-list" class="findings-items"></div>
       </div>
@@ -151,7 +151,7 @@
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
         <h3>Prompt Injection Firewall</h3>
-        <p>Inspects incoming prompts in &lt; 0.2ms. Neutralises DAN jailbreaks, system prompt extraction leaks, and delimiter manipulation.</p>
+        <p>Detects known patterns of DAN jailbreaks, system prompt extraction and delimiter attacks. About 0.2 ms for a prompt of 500 characters.</p>
       </div>
 
       <div class="feature-card">
@@ -164,7 +164,7 @@
     <!-- Pricing / Commercial Licence Section -->
     <section id="pricing" class="pricing-section">
       <h2 class="section-title">Commercial Developer Licences</h2>
-      <p class="section-subtitle">No recurring subscriptions. One-time licence for perpetual local use with free updates.</p>
+      <p class="section-subtitle">Free for non-commercial use; commercial use needs a paid licence. One payment, no time limit, and every later version that we publish.</p>
 
       <div class="pricing-grid">
         <!-- Pro Tier Card (Whole-card clickable) -->
@@ -188,19 +188,34 @@
         <a href="https://lorthris.gumroad.com/l/promptshield-guard" target="_blank" rel="noopener" class="pricing-card whole-card-link">
           <div class="pricing-badge">Inbound Defence</div>
           <div class="pricing-price">$19 <span>USD Solo ($49 Team)</span></div>
-          <p class="pricing-tagline">Zero-latency prompt injection, jailbreak, and system prompt leak defence.</p>
+          <p class="pricing-tagline">Detects known patterns of prompt injection, jailbreaks and system prompt leaks.</p>
           <ul class="pricing-list">
-            <li><strong>Prompt Injection Interception</strong></li>
-            <li><strong>DAN, AIM &amp; Jailbreak Persona Neutralisation</strong></li>
-            <li><strong>System Prompt Extraction Shield</strong></li>
-            <li><strong>Markdown &amp; HTML Exfiltration Blocker</strong></li>
-            <li><strong>ChatML &amp; Delimiter Attack Firewall</strong></li>
-            <li><strong>Sub-millisecond latency (&lt; 0.2ms)</strong></li>
+            <li><strong>Instruction Override Patterns</strong></li>
+            <li><strong>DAN, AIM &amp; Jailbreak Persona Patterns</strong></li>
+            <li><strong>System Prompt Extraction Phrases</strong></li>
+            <li><strong>Markdown &amp; HTML Image Exfiltration Patterns</strong></li>
+            <li><strong>ChatML &amp; Delimiter Tokens</strong></li>
+            <li><strong>About 0.2 ms for a 500-character prompt</strong></li>
             <li><strong>Perpetual commercial licence</strong></li>
           </ul>
           <span class="card-action-btn btn btn-outline">Buy PromptShield Guard - $19</span>
         </a>
+
+        <!-- Suite Bundle Card (Featured, Whole-card clickable) -->
+        <a href="https://lorthris.gumroad.com/l/promptshield-suite" target="_blank" rel="noopener" class="pricing-card featured-suite whole-card-link">
+          <div class="pricing-badge suite-badge">Complete Suite</div>
+          <div class="pricing-price">$29 <span>USD Solo (Save $9)</span></div>
+          <p class="pricing-tagline">One licence for both tools: the outbound sanitiser and the inbound pattern detector.</p>
+          <ul class="pricing-list">
+            <li><strong>PromptShield Pro</strong> (CLI, Git Hook, Clipboard)</li>
+            <li><strong>PromptShield Guard</strong> (Injection &amp; Jailbreak Patterns)</li>
+            <li><strong>Multi-Seat Team Options Available</strong> ($79)</li>
+            <li><strong>Every later version that we publish</strong></li>
+          </ul>
+          <span class="card-action-btn btn btn-suite">Buy Complete Suite - $29</span>
+        </a>
       </div>
+      <p class="section-subtitle" style="margin: 1.5rem auto 0; max-width: 760px;">Free for non-commercial use; commercial use needs a paid licence. Pro covers the sanitiser, Git hook and GitHub Action. Guard covers the injection pattern detector. Suite covers both. Solo is one person; Team is up to five people in one organisation. The download is the same for all three products, and the code is also public. <a href="https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md" style="color: #38bdf8;">Commercial licence terms</a>.</p>
     </section>
   </main>
 

@@ -12,7 +12,7 @@ def build_distribution():
     source = (base_dir / "promptshield" / "__init__.py").read_text(encoding="utf-8")
     version = re.search(r'^__version__ = "([^"]+)"', source, re.MULTILINE)[1]
     dist_output = base_dir / "dist_output"
-    staging_dir = dist_output / f"PromptShield-Pro-v{version}"
+    staging_dir = dist_output / f"PromptShield-v{version}"
 
     # Reset staging
     if dist_output.exists():
@@ -38,14 +38,15 @@ def build_distribution():
     shutil.copytree(base_dir / "web", staging_dir / "web")
 
     # Copy root documentation
-    for doc in ["README.md", "DEPLOY.md"]:
-        if (base_dir / doc).exists():
-            shutil.copy(base_dir / doc, staging_dir / doc)
+    for doc in ["README.md", "LICENSE", "NOTICE", "COMMERCIAL-LICENCE.md"]:
+        shutil.copy(base_dir / doc, staging_dir / doc)
 
     # Create quickstart guide in package
-    quickstart_content = """# PromptShield Pro - Quickstart Guide
+    quickstart_content = """# PromptShield - Quickstart Guide
 
-Thank you for purchasing PromptShield Pro.
+Thank you for purchasing PromptShield.
+
+Non-commercial use is free; commercial use needs a paid licence. Pro covers the sanitiser, Guard covers the prompt check and Suite covers both. See `COMMERCIAL-LICENCE.md`. A Solo seat is one person; Team is up to five people in one organisation. The download is the same for all products, and the code is also public.
 
 ## 1. Quick Installation
 
@@ -64,6 +65,13 @@ python3 -m pip install -e .
 ```
 
 ## 2. Typical Workflows
+
+### Check a prompt for injection and jailbreak patterns (Guard):
+```bash
+python -m promptshield.cli guard user_prompt.txt
+python -m promptshield.cli guard user_prompt.txt --sanitise --out clean_prompt.txt
+```
+Guard detects known patterns and will miss others.
 
 ### A. Sanitise a log file before pasting into Claude or ChatGPT:
 ```bash
@@ -104,6 +112,8 @@ setup(
     version="{version}",
     description="Local zero-telemetry secret and PII sanitiser for developer AI workflows",
     author="PromptShield",
+    license="PolyForm-Noncommercial-1.0.0 OR LicenseRef-PromptShield-Commercial",
+    license_files=["LICENSE", "NOTICE", "COMMERCIAL-LICENCE.md"],
     packages=find_packages(),
     entry_points={{
         "console_scripts": [
@@ -116,7 +126,7 @@ setup(
     (staging_dir / "setup.py").write_text(setup_content, encoding="utf-8")
 
     # Create ZIP archive
-    zip_path = dist_output / f"PromptShield-Pro-v{version}.zip"
+    zip_path = dist_output / f"PromptShield-v{version}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
         for root, _, files in os.walk(staging_dir):
             for file in files:

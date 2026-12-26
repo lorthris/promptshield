@@ -105,20 +105,20 @@
 "conditional_artifacts":[],
 "coverage":{
 "access_counts":{
-"content":64,
+"content":67,
 "metadata":1
 },
-"path_count":65,
+"path_count":68,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
-"documentation":15,
+"documentation":16,
 "generated":5,
-"source":41,
+"source":43,
 "test":6
 },
 "tracking_counts":{
 "intended":1,
-"tracked":64
+"tracked":67
 }
 },
 "domain_relationships":[
@@ -262,9 +262,12 @@
 ".pre-commit-hooks.yaml":{"access":"content","kind":"file","owner":"interface.integrations","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.interface.integrations.44"},"roles":["source"],"tracking":"tracked"},
 "AGENTS.md":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.12"},"roles":["documentation"],"tracking":"tracked"},
 "CLAUDE.md":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.13"},"roles":["documentation"],"tracking":"tracked"},
+"COMMERCIAL-LICENCE.md":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.licence.1"},"roles":["documentation"],"tracking":"tracked"},
 "DEPLOY.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.14"},"roles":["documentation"],"tracking":"tracked"},
 "DIRECTORY_SUBMISSIONS.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.15"},"roles":["documentation"],"tracking":"tracked"},
 "LAUNCH_KIT.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.16"},"roles":["documentation"],"tracking":"tracked"},
+"LICENSE":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.licence.2"},"roles":["source"],"tracking":"tracked"},
+"NOTICE":{"access":"content","kind":"file","owner":"project.boundary","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.licence.3"},"roles":["source"],"tracking":"tracked"},
 "README.md":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.17"},"roles":["documentation"],"tracking":"tracked"},
 "action.yml":{"access":"content","kind":"file","owner":"interface.integrations","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.interface.integrations.45"},"roles":["source"],"tracking":"tracked"},
 "articles/defending-against-prompt-injections-in-production.md":{"access":"content","kind":"file","owner":"delivery.content","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.6"},"roles":["documentation"],"tracking":"tracked"},
@@ -329,9 +332,12 @@
 ".pre-commit-hooks.yaml":"interface.integrations",
 "AGENTS.md":"project.boundary",
 "CLAUDE.md":"project.boundary",
+"COMMERCIAL-LICENCE.md":"project.boundary",
 "DEPLOY.md":"project.docs",
 "DIRECTORY_SUBMISSIONS.md":"project.docs",
 "LAUNCH_KIT.md":"project.docs",
+"LICENSE":"project.boundary",
+"NOTICE":"project.boundary",
 "README.md":"project.docs",
 "action.yml":"interface.integrations",
 "articles/defending-against-prompt-injections-in-production.md":"delivery.content",
@@ -386,9 +392,9 @@
 "metadata":{
 "generated_by":"scripts/project_map.py",
 "generation_command":"python scripts/project_map.py build",
-"inventory_path_sha256":"6e36fe367742656c6609335b8e7b204edae501ef7b26219cdfe71b52c871313c",
+"inventory_path_sha256":"2857a582205f37689327a0b11c6baaa297b138f94c19b6898743f473f54ca888",
 "output_format":1,
-"source_sha256":"e1a169d925987a8b8512a3681e93bc4c9a5fcb293bdd6f27ca9038c4a60c182d"
+"source_sha256":"c0a582f607e1724916e287ce4cfe8b4382160e5bbcd15d59f900197c034aaae4"
 },
 "nodes":[
 {
@@ -939,16 +945,16 @@
 "confidence":null,
 "coverage":{
 "access_counts":{
-"content":7
+"content":10
 },
-"path_count":7,
+"path_count":10,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
-"documentation":2,
-"source":5
+"documentation":3,
+"source":7
 },
 "tracking_counts":{
-"tracked":7
+"tracked":10
 }
 },
 "domain":"domain.project",
@@ -961,7 +967,7 @@
 ],
 "id":"project.boundary",
 "incoming_relationships":[],
-"inventory_count":7,
+"inventory_count":10,
 "lifecycle":{
 "governance":"not_applicable",
 "implementation":"implemented",
@@ -989,6 +995,9 @@
 ".pre-commit-config.yaml",
 "AGENTS.md",
 "CLAUDE.md",
+"COMMERCIAL-LICENCE.md",
+"LICENSE",
+"NOTICE",
 "pyproject.toml"
 ],
 "phases":[],
@@ -1967,9 +1976,9 @@
 "by_type":{
 "component":19
 },
-"inventory_paths":64,
+"inventory_paths":67,
 "legacy_paths":0,
-"mapped_nonlegacy_paths":64,
+"mapped_nonlegacy_paths":67,
 "nodes":19,
 "relationships":30
 },

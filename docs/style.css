@@ -465,7 +465,7 @@ textarea:focus {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
@@ -504,6 +504,16 @@ textarea:focus {
   background: linear-gradient(180deg, #16243d 0%, #131b2e 100%);
 }
 
+.pricing-card.featured-suite {
+  border-color: var(--accent-violet);
+  background: linear-gradient(180deg, #1e1938 0%, #131b2e 100%);
+}
+
+.pricing-card.featured-suite:hover {
+  border-color: var(--accent-violet);
+  box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.35);
+}
+
 .pricing-badge {
   font-size: 0.75rem;
   font-weight: 700;
@@ -515,6 +525,10 @@ textarea:focus {
 
 .pricing-badge.featured-badge {
   color: var(--accent-cyan);
+}
+
+.pricing-badge.suite-badge {
+  color: var(--accent-violet);
 }
 
 .pricing-price {
@@ -562,6 +576,16 @@ textarea:focus {
 .card-action-btn {
   width: 100%;
   text-align: center;
+}
+
+.btn-suite {
+  background-color: var(--accent-violet);
+  color: #fff;
+}
+
+.btn-suite:hover {
+  background-color: #a78bfa;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
 }
 
 /* Footer */

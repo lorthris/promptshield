@@ -9,7 +9,7 @@
 
 - id: promptshield-guard
   name: PromptShield Prompt Injection Firewall
-  description: Verify prompts and templates do not contain direct injections or jailbreak vectors.
+  description: Check prompts and templates for known injection and jailbreak patterns.
   entry: promptshield guard
   language: python
   types: [text]

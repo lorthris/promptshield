@@ -9,7 +9,7 @@ Inside that stack trace was an active PostgreSQL connection string with producti
 
 Once that prompt hits the network, those bytes reside in vendor session histories, telemetry pools, and inference logs.
 
-In this guide, we examine why traditional regex find-and-replace fails, how deterministic pseudonyms preserve reasoning context, and how to automate local sanitisation with zero performance penalty.
+In this guide, we examine why traditional regex find-and-replace fails, how deterministic pseudonyms preserve reasoning context, and how to automate local sanitisation.
 
 ---
 

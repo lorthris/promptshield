@@ -1,6 +1,16 @@
 # PromptShield Customer Guide
 
-Welcome to PromptShield Pro. This guide covers setup and daily operation.
+Welcome to PromptShield. This guide covers setup and daily operation.
+
+## Your Licence
+
+Non-commercial use is free; commercial use needs a paid licence. Your Gumroad receipt is the proof of purchase. The terms are in `COMMERCIAL-LICENCE.md`.
+
+- **Pro** covers `scan`, `redact`, `restore`, `clip`, `install-hook`, the `promptshield-scan` hook, the GitHub Action, and `promptshield.redactor` and `promptshield.detector` in Python.
+- **Guard** covers the `guard` command, the `promptshield-guard` hook and `promptshield.guard` in Python.
+- **Suite** covers both. Each includes the shared code and the web page.
+
+A Solo seat is one person. Team is up to five people in one organisation. The download is the same for all three products, and the code is also public.
 
 ## System Requirements
 
@@ -10,7 +20,7 @@ Welcome to PromptShield Pro. This guide covers setup and daily operation.
 
 ## Step 1: Unpack and Verify
 
-1. Extract the `PromptShield-Pro` ZIP file to your chosen directory.
+1. Extract the `PromptShield-v<version>.zip` file to your chosen directory.
 2. Open a terminal or PowerShell prompt in that directory.
 3. Test execution:
    ```bash
@@ -18,6 +28,15 @@ Welcome to PromptShield Pro. This guide covers setup and daily operation.
    ```
 
 ## Step 2: Everyday Usage
+
+The sections below on input, rehydration, Git commits and the clipboard are the sanitiser (Pro). The prompt check is Guard.
+
+### Checking a Prompt for Attack Patterns
+```bash
+python -m promptshield.cli guard user_prompt.txt
+python -m promptshield.cli guard user_prompt.txt --sanitise --out clean_prompt.txt
+```
+Guard detects known patterns and will miss others. Exit code 1 means it found the prompt unsafe; your program decides what to do with it.
 
 ### 1. Sanitising Piped Input
 Pipe terminal logs directly into PromptShield:

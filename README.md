@@ -5,15 +5,15 @@ Local cybersecurity and privacy tool suite for artificial intelligence workflows
 [![PyPI](https://img.shields.io/pypi/v/promptshield-core.svg)](https://pypi.org/project/promptshield-core/)
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
-[![Licence](https://img.shields.io/badge/licence-Commercial%20%2F%20Open%20Core-cyan)](https://lorthris.github.io/promptshield/#pricing)
+[![Licence](https://img.shields.io/badge/licence-PolyForm%20NC%20or%20Commercial-cyan)](https://lorthris.github.io/promptshield/#pricing)
 [![Interactive Sandbox](https://img.shields.io/badge/demo-live%20sandbox-emerald)](https://lorthris.github.io/promptshield/)
 [![Coupon](https://img.shields.io/badge/launch%20coupon-20%25%20off%20(LAUNCH20)-orange)](https://lorthris.github.io/promptshield/#pricing)
 
 ## Purpose
 
-Artificial intelligence models can record data that users transmit in prompts. This tool suite gives full-stack protection:
+Artificial intelligence models can record data that users transmit in prompts. This suite has two tools:
 1. **PromptShield Pro:** Detects and masks credentials, passwords, database URIs, and identity numbers before data leaves your computer.
-2. **PromptShield Guard:** Analyses incoming user prompts in less than 0.2 milliseconds to block prompt injections, persona jailbreaks, and system prompt extraction.
+2. **PromptShield Guard:** Detects known patterns of prompt injection, persona jailbreak and system prompt extraction in incoming prompts, in about 0.2 ms for a prompt of 500 characters.
 
 All calculations run locally on your device with zero telemetry and zero network calls.
 
@@ -34,7 +34,7 @@ PromptShield/
 ├── promptshield/
 │   ├── detector.py      # 11 secret signatures, Luhn CC, ATO TFN, Medicare, Shannon entropy
 │   ├── redactor.py      # Deterministic pseudonym substitution and restore mapping
-│   ├── guard.py         # Prompt injection, jailbreak, and leak defense engine
+│   ├── guard.py         # Prompt injection, jailbreak, and leak pattern detector
 │   ├── clipboard.py     # Clipboard sanitiser for Windows and macOS
 │   └── cli.py           # Unified command-line interface
 ├── docs/                # Live interactive web application (GitHub Pages)
@@ -44,6 +44,8 @@ PromptShield/
 ---
 
 ## Quick Install
+
+Commercial use needs a licence: see [prices](https://lorthris.github.io/promptshield/#pricing).
 
 Install directly from PyPI:
 ```bash
@@ -80,7 +82,7 @@ python -m promptshield.cli redact dirty.log --out clean.log --session incident42
 python -m promptshield.cli restore ai_reply.txt --session incident42 --out final.txt
 ```
 
-### 4. Guard LLMs Against Prompt Injections and Jailbreaks
+### 4. Check Prompts for Injection and Jailbreak Patterns
 ```bash
 python -m promptshield.cli guard user_prompt.txt
 python -m promptshield.cli guard user_prompt.txt --sanitise --out clean_prompt.txt
@@ -99,12 +101,16 @@ text=$(xclip -o -selection clipboard) && clean=$(printf '%s' "$text" | promptshi
 ```
 
 ### 6. Install Automated Git Pre-Commit Hook
+Commercial use needs a licence: see [prices](https://lorthris.github.io/promptshield/#pricing).
+
 ```bash
 python -m promptshield.cli install-hook
 ```
 The hook calls the `promptshield` command, so install the package first; without it the hook blocks every commit. The hook does not scan binary and UTF-16 files in a diff.
 
 ### 7. GitHub Actions CI/CD Integration
+Commercial use needs a licence: see [prices](https://lorthris.github.io/promptshield/#pricing).
+
 ```yaml
 # .github/workflows/security.yml
 - uses: actions/checkout@v7
@@ -114,16 +120,25 @@ The hook calls the `promptshield` command, so install the package first; without
 
 ---
 
-## Commercial Licences
+## Licence and Prices
 
-Commercial developer packages are available on Gumroad with perpetual rights and free updates.
+PromptShield is source-available. It is free for non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/lorthris/promptshield/blob/master/LICENSE). Commercial use needs a paid licence under the [PromptShield Commercial Licence 1.0](https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md).
 
-🎉 **Launch Special:** Use code **`LAUNCH20`** at checkout for **20% off** either tool.
+Versions up to 1.0.2 were published without licence terms. If you got a copy before 1.1.0 was released, you may keep using it for any purpose, free of charge. These terms apply to 1.1.0 and later, and to older versions obtained after that release.
 
-| Package | Purpose | Price (USD) | Link |
+- **Pro** covers `scan`, `redact`, `restore`, `clip`, `install-hook`, the `promptshield-scan` hook, the GitHub Action, and `promptshield.redactor` and `promptshield.detector` in Python.
+- **Guard** covers the `guard` command, the `promptshield-guard` hook and `promptshield.guard` in Python.
+- **Suite** covers both. Each includes the shared code and the web page.
+
+A Solo seat is one person. Team is up to five people in one organisation. The download is the same for all three products, and the code is also public. A paid licence has no time limit and includes every later version that we publish.
+
+🎉 **Launch Special:** Use code **`LAUNCH20`** at checkout for **20% off** all three products.
+
+| Package | Purpose | Price (USD, Solo / Team) | Link |
 | :--- | :--- | :--- | :--- |
-| **PromptShield Pro** | Outbound secret & PII sanitiser, Git hook, clipboard sanitiser | \$19 | [Buy Pro Edition](https://lorthris.gumroad.com/l/promptshield-pro) |
-| **PromptShield Guard** | Inbound prompt injection, jailbreak & leak firewall | \$19 | [Buy Guard Edition](https://lorthris.gumroad.com/l/promptshield-guard) |
+| **PromptShield Pro** | Outbound secret & PII sanitiser, Git hook, clipboard sanitiser | \$19 / \$49 | [Buy Pro Edition](https://lorthris.gumroad.com/l/promptshield-pro) |
+| **PromptShield Guard** | Detects known patterns of prompt injection, jailbreak and prompt leaks | \$19 / \$49 | [Buy Guard Edition](https://lorthris.gumroad.com/l/promptshield-guard) |
+| **Complete AI Security Suite** | One licence for both tools (Solo saves \$9) | \$29 / \$79 | [Buy Complete Suite](https://lorthris.gumroad.com/l/promptshield-suite) |
 
 ---
 

@@ -1,21 +1,32 @@
 <p>Stop leaking API keys, database passwords, internal tokens, and customer PII into ChatGPT, Claude, Gemini, or remote AI workflows.</p>
 
-<p><strong>PromptShield Pro</strong> is a local, zero-telemetry cybersecurity utility for developers, security engineers, and devops teams. It detects sensitive credentials and masks them with consistent pseudonyms before your data leaves your computer.</p>
+<p><strong>PromptShield Pro</strong> is a local, zero-telemetry cybersecurity utility for developers, security engineers, and devops teams. It detects sensitive credentials and masks them with consistent pseudonyms before your data leaves your computer. Detection works with patterns and will miss things.</p>
 
-<p>🧪 <strong>Test Before You Buy:</strong> Try the live interactive browser sandbox directly in your browser: <a href="https://lorthris.github.io/promptshield/" target="_blank">https://lorthris.github.io/promptshield/</a></p>
+<p><strong>Who needs this licence:</strong> the code is public and free for non-commercial use (PolyForm Noncommercial 1.0.0). Commercial use needs a paid licence. A Pro licence covers <code>scan</code>, <code>redact</code>, <code>restore</code>, <code>clip</code>, <code>install-hook</code>, the <code>promptshield-scan</code> hook, the GitHub Action, <code>promptshield.redactor</code>, <code>promptshield.detector</code>, the shared code and the web page.</p>
+
+<p>Solo is one person. Team is up to five people in one organisation. The download is the same for all three PromptShield products; what you buy is the right to use the covered parts commercially. No time limit, and every later version that we publish is included. A business may evaluate PromptShield free for 30 days.</p>
+
+<p>🧪 <strong>Test Before You Buy:</strong> Try the browser sandbox, a smaller version of the Python engine: <a href="https://lorthris.github.io/promptshield/" target="_blank">https://lorthris.github.io/promptshield/</a></p>
 
 <p>⭐ <strong>GitHub Repository:</strong> Inspect the repository and documentation: <a href="https://github.com/lorthris/promptshield" target="_blank">https://github.com/lorthris/promptshield</a></p>
 
 <h3>Key Capabilities</h3>
 
 <ul>
-  <li><strong>Deterministic Pseudonyms:</strong> Identical secrets receive the same pseudonym throughout the prompt (e.g. <code>[ANTHROPIC_KEY_1]</code>). The AI model retains full relational context and code reasoning without ever seeing your actual keys.</li>
-  <li><strong>Two-Way Session Rehydration:</strong> Send masked logs or prompts to Claude or ChatGPT, then run <code>promptshield restore</code> on the AI response to automatically swap back your real local variables.</li>
-  <li><strong>11 Secret Detectors + Shannon Entropy:</strong> Catches OpenAI, Anthropic, Gemini, AWS, Stripe, GitHub, Slack tokens, database connection strings, RSA private keys, JWTs, and high-entropy passwords.</li>
-  <li><strong>Australian &amp; International Identity Rules:</strong> Native algorithmic verification for Australian Tax File Numbers (ATO Mod 11), Medicare numbers, Australian mobiles, credit cards (Luhn check), and private IP blocks.</li>
-  <li><strong>Automated Git Pre-Commit Hook:</strong> One-command install blocks sensitive commits before they are pushed to GitHub or GitLab. The hook does not scan binary and UTF-16 files in a diff.</li>
-  <li><strong>System Clipboard Sanitiser:</strong> Sanitise whatever is copied to your clipboard with a single command before pasting into web browsers (Windows and macOS; on Linux, use the documented <code>xclip</code> pipe).</li>
-  <li><strong>Offline Web Sandbox:</strong> Standalone browser-based inspection interface included (zero network connection required).</li>
+  <li>
+<strong>Deterministic Pseudonyms:</strong> Identical secrets receive the same pseudonym throughout the prompt (e.g. <code>[ANTHROPIC_KEY_1]</code>). The AI model keeps the context of your code without seeing the keys that are detected.</li>
+  <li>
+<strong>Two-Way Session Rehydration:</strong> Send masked logs or prompts to Claude or ChatGPT, then run <code>promptshield restore</code> on the AI response to automatically swap back your real local variables.</li>
+  <li>
+<strong>11 Secret Detectors + Shannon Entropy:</strong> Detects OpenAI, Anthropic, Gemini, AWS, Stripe, GitHub, Slack tokens, database connection strings, private keys, SendGrid keys, JWTs, and long high-entropy strings.</li>
+  <li>
+<strong>Australian &amp; International Identity Rules:</strong> Native algorithmic verification for Australian Tax File Numbers (ATO Mod 11), Medicare numbers, Australian mobiles, credit cards (Luhn check), and private IP blocks.</li>
+  <li>
+<strong>Automated Git Pre-Commit Hook:</strong> The installed hook stops a commit in which it detects a secret or personal data. The hook does not scan binary and UTF-16 files in a diff.</li>
+  <li>
+<strong>System Clipboard Sanitiser:</strong> Sanitise whatever is copied to your clipboard with a single command before pasting into web browsers (Windows and macOS; on Linux, use the documented <code>xclip</code> pipe).</li>
+  <li>
+<strong>Offline Web Sandbox:</strong> Standalone browser-based inspection interface included (zero network connection required).</li>
 </ul>
 
 <h3>What You Receive</h3>
@@ -23,6 +34,6 @@
   <li>Full Python CLI source code (zero external package dependencies, standard library only).</li>
   <li>Automated Git pre-commit hook installer.</li>
   <li>Offline web application for local browser use.</li>
-  <li>Quickstart documentation and production workflows.</li>
-  <li>Perpetual personal and commercial licence with free updates.</li>
+  <li>Quickstart documentation and command examples.</li>
+  <li>Perpetual commercial licence (PromptShield Commercial Licence 1.0).</li>
 </ul>

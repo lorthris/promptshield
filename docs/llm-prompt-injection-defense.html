@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Production Prompt Injection &amp; Jailbreak Defense in Python - PromptShield</title>
-  <meta name="description" content="Sub-millisecond pattern and heuristic firewall to block prompt injections, DAN jailbreaks, system prompt extraction, and delimiter exploits in Python LLMs.">
+  <meta name="description" content="Pattern and heuristic checks that detect known prompt injections, DAN jailbreaks, system prompt extraction and delimiter exploits in Python LLM applications.">
   <link rel="canonical" href="https://lorthris.github.io/promptshield/llm-prompt-injection-defense.html">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,7 +29,7 @@
       Production Prompt Injection &amp; Jailbreak Defense in Python
     </h1>
     <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">
-      How to intercept malicious adversarial payloads before they reach OpenAI, Claude, Gemini, or self-hosted models in under 0.2 milliseconds.
+      How to detect known adversarial payloads before they reach OpenAI, Claude, Gemini or self-hosted models.
     </p>
 
     <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 0.75rem; padding: 2rem; margin-bottom: 2.5rem;">
@@ -46,20 +46,21 @@
 
       <h3 style="font-size: 1.15rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Why Heavy ML Classifiers Are Impractical</h3>
       <p style="color: #cbd5e1; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.6;">
-        Running a secondary 7B-parameter model or calling a remote classification API adds 300ms to 800ms of latency per query and doubles API costs. <strong>PromptShield Guard</strong> operates in pure Python standard library, evaluating prompts in under 0.2ms with zero external network overhead.
+        Running a secondary 7B-parameter model or calling a remote classification API adds 300ms to 800ms of latency per query and doubles API costs. <strong>PromptShield Guard</strong> operates in pure Python standard library, evaluating a prompt of 500 characters in about 0.2 ms with no network calls.
       </p>
     </div>
 
     <div style="text-align: center; margin: 3rem 0;">
       <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Deploy Production Prompt Defence Today</h2>
       <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-        Get PromptShield Guard with full source code, test suites, and integration wrappers for OpenAI, Claude, and LangChain.
+        PromptShield Guard is source-available. Free for non-commercial use; commercial use needs a paid licence.
       </p>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="index.html#playground" class="btn btn-secondary">Test In Browser</a>
         <a href="https://lorthris.gumroad.com/l/promptshield-guard" target="_blank" rel="noopener" class="btn btn-primary">Buy PromptShield Guard ($19 USD)</a>
       </div>
       <p style="font-size: 0.85rem; color: var(--accent-amber); margin-top: 0.75rem;">🎉 Launch Special: Use code <strong>LAUNCH20</strong> at checkout for 20% off.</p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">Free for non-commercial use; commercial use needs a paid licence. Pro covers the sanitiser, Git hook and GitHub Action. Guard covers the injection pattern detector. Suite covers both. Solo is one person; Team is up to five people in one organisation. The download is the same for all three products, and the code is also public. <a href="https://github.com/lorthris/promptshield/blob/master/COMMERCIAL-LICENCE.md" style="color: #38bdf8;">Commercial licence terms</a>.</p>
     </div>
   </main>
 

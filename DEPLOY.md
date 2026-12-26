@@ -65,4 +65,4 @@ To generate sales without advertising expenses:
 
 1. Post a **Show HN** on Hacker News: "Show HN: PromptShield - Offline secret scrubber for AI prompts".
 2. Post on relevant technical forums: Reddit `r/programming`, `r/LocalLLaMA`, and `r/ClaudeAI`.
-3. Open-source the base engine on GitHub and offer the Pro features, git hooks, and rehydration tools in the commercial bundle.
+3. Keep the code source-available on GitHub and sell commercial licences for Pro, Guard and Suite.

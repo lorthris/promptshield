@@ -23,16 +23,17 @@ Two problems kept biting teams we spoke with:
 1. Developers accidentally pasting database URLs, OpenAI/AWS tokens, and customer PII into web chats or terminal CLI tools.
 2. Prompt injection and jailbreaks bypassing basic rules in customer-facing LLM agents.
 
-PromptShield solves both with zero external packages (pure standard library Python) and zero telemetry:
+PromptShield addresses both with zero external packages (pure standard library Python) and zero telemetry:
 - Outbound (PromptShield Pro): Masks credentials using deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM reasoning remains intact. Supports two-way rehydration to swap real variables back into AI replies, an automated Git pre-commit hook, and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux). Includes ATO TFN Mod 11, Medicare, and Luhn checks.
-- Inbound (PromptShield Guard): An ultra-fast (<0.2ms) pattern and heuristic firewall that blocks direct overrides, DAN/jailbreak personas, system prompt extraction leaks, and invisible unicode payloads before queries hit model APIs.
+- Inbound (PromptShield Guard): A pattern and heuristic check that detects known patterns of direct overrides, DAN/jailbreak personas, system prompt extraction and invisible unicode (about 0.2 ms for a prompt of 500 characters).
 
-You can test both live in your browser (all client-side WebAssembly/JS, nothing sent over the wire):
+You can test both live in your browser (all client-side JavaScript, nothing sent over the wire):
 https://lorthris.github.io/promptshield/
 
 Quick install: pip install promptshield-core
-Code is open on GitHub: https://github.com/lorthris/promptshield
-Commercial standalone packages and team licences: https://lorthris.gumroad.com
+Commercial use needs a licence: https://lorthris.github.io/promptshield/#pricing
+Source-available on GitHub: https://github.com/lorthris/promptshield
+Commercial licences: https://lorthris.gumroad.com
 
 Feedback on detection heuristics and evasion edge cases is very welcome!
 ```
@@ -51,11 +52,12 @@ I wanted to share PromptShield, a lightweight, zero-telemetry Python security su
 
 It addresses two major risks:
 1. Outbound leaks: Redacts API keys, private keys, database connection strings, and PII with consistent pseudonyms before sending prompts, with a reverse-rehydration command to restore live variables in AI responses.
-2. Inbound attacks: A sub-millisecond (< 0.2ms) firewall that catches prompt injections, DAN/jailbreak personas, system prompt extraction attempts, and hidden zero-width unicode attacks.
+2. Inbound attacks: A check that detects known patterns of prompt injection, DAN/jailbreak personas, system prompt extraction and hidden zero-width unicode (about 0.2 ms for a prompt of 500 characters).
 
 Zero external dependencies (pure Python standard library).
 
 - Quick install: pip install promptshield-core
+- Commercial use needs a licence: https://lorthris.github.io/promptshield/#pricing
 - GitHub: https://github.com/lorthris/promptshield
 - Interactive Web Demo: https://lorthris.github.io/promptshield/
 - Gumroad Store: https://lorthris.gumroad.com
@@ -64,18 +66,19 @@ Would love feedback on our regex suites and edge case coverage!
 ```
 
 ### B. r/LocalLLaMA / r/cybersecurity
-**Title:** `Tool: Local prompt sanitiser & injection firewall (0.2ms latency, zero telemetry)`  
+**Title:** `Tool: Local prompt sanitiser & injection pattern detector (zero telemetry)`\
 **Body:**
 ```
 If you run LLM pipelines or terminal AI tools, credential leaks and prompt injection are persistent headaches.
 
-I open-sourced PromptShield:
+I published PromptShield as source-available code:
 - Detects 11 secret signatures (OpenAI, Anthropic, AWS, Stripe, etc.) + Shannon entropy.
-- Intercepts ChatML/LLaMA delimiter injection, markdown image data exfiltration, and DAN jailbreak patterns.
+- Detects ChatML/LLaMA delimiter injection, markdown image data exfiltration, and DAN jailbreak patterns.
 - Runs 100% locally with zero external network calls.
 
 Try the interactive browser playground: https://lorthris.github.io/promptshield/
 Install: pip install promptshield-core
+Commercial use needs a licence: https://lorthris.github.io/promptshield/#pricing
 Source: https://github.com/lorthris/promptshield
 ```
 
@@ -86,7 +89,7 @@ Source: https://github.com/lorthris/promptshield
 **Post 1:**
 > Stop leaking database passwords and API keys into ChatGPT and Claude prompts.
 >
-> Introducing PromptShield: a local, zero-telemetry security suite that sanitises credentials with deterministic pseudonyms AND blocks prompt injections in < 0.2ms.
+> Introducing PromptShield: a local, zero-telemetry security suite that sanitises credentials with deterministic pseudonyms AND detects known prompt injection patterns.
 >
 > 🛡️ 100% offline. Zero tracking.
 >
@@ -100,7 +103,7 @@ Source: https://github.com/lorthris/promptshield
 
 **Post 3:**
 > 2/ Inbound Defence (PromptShield Guard):
-> A sub-millisecond firewall that intercepts:
+> A check that detects known patterns of:
 > - DAN & persona jailbreaks
 > - System prompt extraction attacks
 > - Markdown image tracking pixels
@@ -110,5 +113,6 @@ Source: https://github.com/lorthris/promptshield
 > Full source code, CLI installer, and automated Git pre-commit hooks are available now:
 >
 > 🐍 PyPI: pip install promptshield-core
+> Commercial use needs a licence: https://lorthris.github.io/promptshield/#pricing
 > 📦 GitHub: https://github.com/lorthris/promptshield
 > 🛒 Gumroad Store: https://lorthris.gumroad.com

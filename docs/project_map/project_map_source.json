@@ -92,6 +92,9 @@
         ".pre-commit-config.yaml",
         "AGENTS.md",
         "CLAUDE.md",
+        "COMMERCIAL-LICENCE.md",
+        "LICENSE",
+        "NOTICE",
         "pyproject.toml"
       ],
       "evidence": [
@@ -1395,6 +1398,27 @@
       "owner": "project.docs",
       "kind": "exact",
       "pattern": "promptshield_pro_thumb.jpg",
+      "priority": 10
+    },
+    {
+      "id": "inventory.licence.1",
+      "owner": "project.boundary",
+      "kind": "exact",
+      "pattern": "COMMERCIAL-LICENCE.md",
+      "priority": 10
+    },
+    {
+      "id": "inventory.licence.2",
+      "owner": "project.boundary",
+      "kind": "exact",
+      "pattern": "LICENSE",
+      "priority": 10
+    },
+    {
+      "id": "inventory.licence.3",
+      "owner": "project.boundary",
+      "kind": "exact",
+      "pattern": "NOTICE",
       "priority": 10
     },
     {

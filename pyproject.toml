@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "Local zero-telemetry secret sanitiser and LLM prompt injection firewall"
 readme = "README.md"
 requires-python = ">=3.8"
-license = "LicenseRef-Commercial-Open-Core"
+license = "PolyForm-Noncommercial-1.0.0 OR LicenseRef-PromptShield-Commercial"
+license-files = ["LICENSE", "NOTICE", "COMMERCIAL-LICENCE.md"]
 authors = [
     {name = "Lorthris", email = "lorthris@gmail.com"}
 ]

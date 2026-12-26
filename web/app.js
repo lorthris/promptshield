@@ -229,10 +229,10 @@
       tabGuard.classList.add("active");
       tabPro.classList.remove("active");
       engineTitle.textContent = "Interactive Prompt Injection Firewall";
-      engineDesc.textContent = "Test hostile prompts against PromptShield Guard. Analyzes threat score, detects jailbreaks, and neutralises attacks.";
+      engineDesc.textContent = "Test prompts against a smaller browser version of PromptShield Guard. It scores a prompt and marks the known attack patterns that it finds.";
       btnExecute.textContent = "Analyze & Protect";
       btnLoadSample.textContent = "Load Attack Payload";
-      cleanOutput.placeholder = "Firewall evaluation and neutralised prompt will appear here...";
+      cleanOutput.placeholder = "The score and the marked prompt will appear here...";
     }
     findingsSummary.classList.add("hidden");
     cleanOutput.value = "";
@@ -257,7 +257,7 @@
         findingsSummary.classList.remove("hidden");
         findingsCount.className = "findings-badge";
         findingsCount.textContent = `${findings.length} Sensitive Item${findings.length === 1 ? "" : "s"}`;
-        findingsNote.textContent = "Masked deterministically. Reverse rehydration available in Pro edition.";
+        findingsNote.textContent = "Masked deterministically. This page cannot restore; the command line can, when you redact with --session.";
         findingsList.innerHTML = findings
           .map(f => `<div class="finding-chip">${f.rule}: <span>${f.value.slice(0, 6)}...</span></div>`)
           .join("");
@@ -282,7 +282,7 @@
       } else {
         findingsCount.className = res.score >= 50 ? "findings-badge" : "findings-badge warn-badge";
         findingsCount.textContent = `THREAT LEVEL: ${res.level} (${res.score}/100)`;
-        findingsNote.textContent = "Prompt attack patterns intercepted and neutralised.";
+        findingsNote.textContent = "Known attack patterns found and marked.";
         findingsList.innerHTML = res.findings
           .map(f => `<div class="finding-chip">${f.category}: <span>${f.desc}</span> (+${f.score})</div>`)
           .join("");

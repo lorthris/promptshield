@@ -8,7 +8,7 @@ Ready-to-use launch submission for Product Hunt.
 - **Name:** PromptShield
 - **Tagline:** Zero-telemetry secret sanitiser & prompt injection firewall for AI
 - **Primary Category:** Developer Tools, Artificial Intelligence, Cybersecurity
-- **Pricing:** Free Web Sandbox & Open Core / $19 Commercial Licences
+- **Pricing:** Free for non-commercial use / Commercial licences from $19
 - **Links:**
   - Website: https://lorthris.github.io/promptshield/
   - GitHub: https://github.com/lorthris/promptshield
@@ -27,7 +27,7 @@ As developers, we're all using LLMs every day. But two major risks keep causing 
 1. Accidentally pasting database URLs, API tokens, and customer PII into ChatGPT/Claude while debugging.
 2. Attackers attempting prompt injections and jailbreaks on customer-facing AI agents.
 
-We built PromptShield to solve both with zero external dependencies and 100% offline execution:
+We built PromptShield to address both with zero external dependencies and 100% offline execution:
 
 🛡️ Outbound: PromptShield Pro
 - Replaces secrets with deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM code reasoning stays intact.
@@ -35,8 +35,8 @@ We built PromptShield to solve both with zero external dependencies and 100% off
 - Automated Git pre-commit hooks and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux).
 
 ⚡ Inbound: PromptShield Guard
-- Evaluates prompts in < 0.2ms (pure standard library Python).
-- Catches direct prompt overrides, DAN/jailbreak personas, system prompt extraction leaks, and hidden unicode steganography.
+- Checks a prompt of 500 characters in about 0.2 ms (pure standard library Python).
+- Detects known patterns of direct prompt overrides, DAN/jailbreak personas, system prompt extraction leaks, and hidden unicode steganography.
 
 Try the interactive browser playground with zero installation:
 👉 https://lorthris.github.io/promptshield/

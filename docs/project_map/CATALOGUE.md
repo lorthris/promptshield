@@ -47,9 +47,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 65 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 64
-- Non-legacy content ownership projection paths: 64
+- Complete manifest paths: 68 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 67
+- Non-legacy content ownership projection paths: 67
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -386,7 +386,7 @@ directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 - `interface.cli` (2): promptshield/ (2)
 - `interface.clipboard` (1): promptshield/ (1)
 - `interface.integrations` (2): (repository root) (2)
-- `project.boundary` (7): (repository root) (7)
+- `project.boundary` (10): (repository root) (10)
 - `project.docs` (16): (repository root) (10), docs/ (6)
 - `quality.tests` (2): tests/ (2)
 - `quality.tests.engine_detector` (1): tests/ (1)
