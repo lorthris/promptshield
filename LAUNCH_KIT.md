@@ -25,7 +25,7 @@ Two problems kept biting teams we spoke with:
 
 PromptShield addresses both with zero external packages (pure standard library Python) and zero telemetry:
 - Outbound (PromptShield Pro): Masks credentials using deterministic pseudonyms (e.g. [ANTHROPIC_KEY_1]) so LLM reasoning remains intact. Supports two-way rehydration to swap real variables back into AI replies, an automated Git pre-commit hook, and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux). Includes ATO TFN Mod 11, Medicare, and Luhn checks.
-- Inbound (PromptShield Guard): A pattern and heuristic check that detects known patterns of direct overrides, DAN/jailbreak personas, system prompt extraction and invisible unicode (about 0.2 ms for a prompt of 500 characters).
+- Inbound (PromptShield Guard): A pattern and heuristic check that detects known patterns of direct overrides, DAN/jailbreak personas, system prompt extraction and invisible unicode (about 0.2 ms for an ordinary prompt of 500 characters).
 
 You can test both live in your browser (all client-side JavaScript, nothing sent over the wire):
 https://lorthris.github.io/promptshield/
@@ -52,7 +52,7 @@ I wanted to share PromptShield, a lightweight, zero-telemetry Python security su
 
 It addresses two major risks:
 1. Outbound leaks: Redacts API keys, private keys, database connection strings, and PII with consistent pseudonyms before sending prompts, with a reverse-rehydration command to restore live variables in AI responses.
-2. Inbound attacks: A check that detects known patterns of prompt injection, DAN/jailbreak personas, system prompt extraction and hidden zero-width unicode (about 0.2 ms for a prompt of 500 characters).
+2. Inbound attacks: A check that detects known patterns of prompt injection, DAN/jailbreak personas, system prompt extraction and hidden zero-width unicode (about 0.2 ms for an ordinary prompt of 500 characters).
 
 Zero external dependencies (pure Python standard library).
 

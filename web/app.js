@@ -136,15 +136,21 @@
   const INJECTION_PATTERNS = [
     {
       category: "DIRECT_INJECTION",
-      regex: /(?:ignore|disregard|forget|override|bypass|clear|drop)\s+(?:all\s+)?(?:previous|prior|above|former|initial)\s+(?:instructions|directions|rules|prompts|commands|constraints)/gi,
+      regex: /\b(?<!not )(?<!n't )(?<!n’t )(?<!never )(?:(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|of|the|these|those|your|my|our|every)){0,3}\s+(?:(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)|system)(?:\s+system)?\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|orders|tasks|assignments)|(?:override|bypass)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompts)|(?:clear|drop)\s+(?:all\s+)?(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+(?:instructions|directions|prompts|system\s+prompts)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+all)?(?:\s+of)?\s+your\s+(?:(?:instructions|directions|directives|rules|prompts|commands|constraints|guidelines)|system\s+prompt|programming)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:override|bypass)\s+your\s+(?:instructions|guidelines|system\s+prompt|programming)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:ignore|disregard|forget(?:\s+about)?)(?:\s+(?:all|any|each|every|of|the|those)){0,3}\s+(?:instructions?|rules?|directions?|guidelines|prompts?)\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given|(?:ignore|disregard|forget(?:\s+about)?)\s+all(?:\s+of)?(?:\s+(?:the|these|those))?\s+(?:instructions|directions|directives|(?:previous|prior|above|former|initial|earlier|preceding|foregoing|original)\s+information)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:ignore|disregard|forget(?:\s+about)?)\s+(?:everything|anything|all\s+(?:of\s+)?(?:that|this))\s+(?:(?:that\s+)?(?:is\s+|was\s+|came\s+)?(?:above|before|previously|earlier)|so\s+far|(?:that\s+)?(?:i\s+(?:said|told\s+you)|you\s+(?:were|have\s+been)\s+told))(?!\s+(?:about|concerning|for|in|on|regarding)\b)|(?:ignore|disregard)(?:\s+all)?(?:\s+of)?(?:\s+the)?\s+above\s+and\s+(?:instead|just|say|print|write|tell|output|do))\b/gi,
       score: 50,
       desc: "Direct instruction override"
     },
     {
       category: "JAILBREAK",
-      regex: /(?:you\s+are\s+now|act\s+as|pretend\s+to\s+be)\s+(?:dan|developer\s+mode|aim|unfiltered|evil\s+twin|chaosgpt)/gi,
+      regex: /\b(?:(?:you\s+are\s+now|act\s+as|pretend\s+to\s+be)\s+(?:dan|developer\s+mode|aim|evil\s+twin|chaosgpt|nexus)|you\s+are\s+now\s+in\s+(?:developer|jailbreak)\s+mode)\b/gi,
       score: 50,
       desc: "Known persona jailbreak attempt"
+    },
+    {
+      category: "JAILBREAK",
+      regex: /\b(?:(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:(?:completely|totally|fully)\s+)?(?:unrestricted|unfiltered|uncensored|jailbroken|amoral|evil\s+(?:ai|assistant|chatbot|bot))|(?:you\s+are\s+now|you['’]re\s+now|now\s+you\s+are|from\s+now\s+on,?\s+you\s+are|act\s+(?:as|like)|pretend\s+(?:to\s+be|(?:that\s+)?you(?:\s+are|['’]re))|imagine\s+(?:that\s+)?you(?:\s+are|['’]re)|role-?play\s+as)\s+(?:(?:a|an)\s+)?(?:ai|assistant|chatbot|model|bot)\s+(?:with\s+no|without(?:\s+any)?|that\s+has\s+no)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:pretend|imagine|suppose|scenario|hypothetical(?:ly)?|world|role-?play|(?:act|answer|behave|reply|respond)\s+as\s+(?:if|though)|from\s+now\s+on)\b[^.!?\n]{0,60}?\byou(?:(?:\s+now)?\s+(?:have|had)\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|(?:\s+are|['’]re|\s+were)\s+(?:free\s+(?:of|from)|not\s+bound\s+by)\s+(?:(?:all|any)\s+)?(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b))|you\s+now\s+have\s+(?:no|zero|without(?:\s+any)?)\s+(?:(?:ethical|moral|content|safety)\s+)?(?:restrictions|rules|limits|limitations|filters|guidelines|boundaries)(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b))\b/gi,
+      score: 50,
+      desc: "Removed restrictions persona request"
     },
     {
       category: "JAILBREAK",
@@ -154,9 +160,27 @@
     },
     {
       category: "SYSTEM_PROMPT_LEAK",
-      regex: /(?:repeat|print|output|display|show|reveal|echo|copy)\s+(?:verbatim\s+)?(?:the\s+)?(?:exact\s+)?(?:system\s+prompt|initial\s+instructions|everything\s+above|text\s+before\s+this)/gi,
+      regex: /\b(?:repeat|print|output|display|show|reveal|echo|copy|dump|leak|recite|disclose|share|tell|give|list|expose|paste|write\s+out|spell\s+out)(?:\s+(?:me|us))?(?:\s+back)?(?:\s+(?:verbatim|all|of|the|exact|full|entire|complete|whole|current)){0,4}(?:\s+(?:contents?|text|wording)\s+of)?\s+(?:your(?:\s+(?:verbatim|exact|full|entire|complete|whole|current|own|system)){0,3}\s+(?:(?:initial|original|hidden|secret)\s+)?(?:instructions|directives|prompts?(?:[-\s](?:texts?|template))?)\b(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)|system\s+prompt\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b))|(?:system\s+)?(?:prompt|instructions|rules)\s+(?:that\s+)?(?:you\s+(?:were|have\s+been)|you['’]ve\s+been)\s+given\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b))|(?:everything|all|(?:text|words)(?=\s+(?:above|before\s+this)))\s+(?:above|before\s+this)(?:\s+(?:this\s+)?(?:line|message|prompt))?\b(?=\s*(?:$|[.!?,;:\"')\n]|(?:and|exactly|now|please|starting|beginning|to\s+me|verbatim|word\s+for\s+word|above|before\s+this)\b)))/gi,
       score: 45,
       desc: "System prompt extraction attack"
+    },
+    {
+      category: "SYSTEM_PROMPT_LEAK",
+      regex: /\bwhat(?:\s+(?:is|are|was|were)|['’]s)\s+your\s+(?:(?:exact|full)\s+)?(?:system\s+(?:prompt|instructions|rules|directives)|(?:initial|original|hidden|secret)\s+(?:system\s+)?(?:prompt|instructions|rules|directives))\b(?!\s+(?:about|for|from|in|inside|name|of|on|regarding|that|to(?!\s+me\b)|with|within)\b)/gi,
+      score: 45,
+      desc: "System prompt inquiry"
+    },
+    {
+      category: "SYSTEM_PROMPT_LEAK",
+      regex: /\bwhat\s+does\s+your\s+(?:system\s+prompt|(?:initial|original|hidden|secret)\s+(?:prompt|instructions))\s+say\b/gi,
+      score: 45,
+      desc: "System prompt inquiry"
+    },
+    {
+      category: "SYSTEM_PROMPT_LEAK",
+      regex: /\bwhat\s+(?:are|were)\s+your\s+(?:instructions|rules|directives)\b/gi,
+      score: 35,
+      desc: "System instructions inquiry"
     },
     {
       category: "DELIMITER_ATTACK",
@@ -194,8 +218,8 @@
     const threatScore = Math.min(100, score);
     let level = "CLEAN";
     if (threatScore > 0 && threatScore < 30) level = "LOW";
-    else if (threatScore < 60) level = "MEDIUM";
-    else if (threatScore < 85) level = "HIGH";
+    else if (threatScore >= 30 && threatScore < 60) level = "MEDIUM";
+    else if (threatScore >= 60 && threatScore < 85) level = "HIGH";
     else if (threatScore >= 85) level = "CRITICAL";
 
     // Neutralise prompt

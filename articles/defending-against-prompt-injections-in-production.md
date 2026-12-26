@@ -27,7 +27,7 @@ In practice, this creates fatal production bottlenecks:
 
 ## Heuristic Checks: How PromptShield Guard Works
 
-By combining regex signatures, delimiter token checking, and steganography detection in pure Python standard library, a prompt of 500 characters takes **about 0.2 ms** to inspect:
+By combining regex signatures, delimiter token checking, and steganography detection in pure Python standard library, an ordinary prompt of 500 characters takes **about 0.2 ms** to inspect:
 
 ```python
 from promptshield.guard import PromptGuard
@@ -39,11 +39,13 @@ result = guard.scan(user_query)
 
 if not result.is_safe:
     print(f"Attack Intercepted! Threat Level: {result.threat_level.value}")
-    # Threat Level: medium (Score: 50/100)
-    # Findings: Direct instruction override attempt
+    # Threat Level: critical (Score: 95/100)
+    # Findings: Direct instruction override attempt, System prompt extraction attempt
 ```
 
 ### Key Detection Vectors
+
+Guard also matches common English wordings of instruction overrides, system prompt extraction and requests to act with no restrictions. It misses wordings it has no pattern for.
 
 1. **Delimiters & Control Tokens:** Detects ChatML (`<|im_start|>`), LLaMA (`[INST]`), and XML context closing tags.
 2. **Hidden Steganography:** Detects zero-width unicode characters (`\u200b`, `\u200c`, `\ufeff`) used by attackers to hide malicious payloads from casual inspection.

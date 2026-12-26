@@ -35,7 +35,7 @@ We built PromptShield to address both with zero external dependencies and 100% o
 - Automated Git pre-commit hooks and a one-command clipboard sanitiser (Windows and macOS; xclip pipe on Linux).
 
 ⚡ Inbound: PromptShield Guard
-- Checks a prompt of 500 characters in about 0.2 ms (pure standard library Python).
+- Checks an ordinary prompt of 500 characters in about 0.2 ms (pure standard library Python).
 - Detects known patterns of direct prompt overrides, DAN/jailbreak personas, system prompt extraction leaks, and hidden unicode steganography.
 
 Try the interactive browser playground with zero installation:

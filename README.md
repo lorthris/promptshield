@@ -13,7 +13,7 @@ Local cybersecurity and privacy tool suite for artificial intelligence workflows
 
 Artificial intelligence models can record data that users transmit in prompts. This suite has two tools:
 1. **PromptShield Pro:** Detects and masks credentials, passwords, database URIs, and identity numbers before data leaves your computer.
-2. **PromptShield Guard:** Detects known patterns of prompt injection, persona jailbreak and system prompt extraction in incoming prompts, in about 0.2 ms for a prompt of 500 characters.
+2. **PromptShield Guard:** Detects known patterns of prompt injection, persona jailbreak and system prompt extraction in incoming prompts, in about 0.2 ms for an ordinary prompt of 500 characters.
 
 All calculations run locally on your device with zero telemetry and zero network calls.
 
@@ -90,6 +90,8 @@ python -m promptshield.cli guard user_prompt.txt --json
 python -m promptshield.cli guard system.txt user_prompt.txt
 ```
 `--sanitise` and `--out` write one text, so they take only one path.
+
+On the 116 test prompts of the public [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) data set, Guard 1.1.1 flagged 6 of the 60 attacks (10%) and none of the 56 harmless prompts (0% false alarms), but the harmless prompts of that set rarely mention instructions. On 40 harmless prompts written for this check, which use the trigger words in ordinary work, it flagged 4 (10%). This is a first filter with known English patterns: it misses most attacks in that set, which includes German prompts and many kinds of attack that Guard has no pattern for.
 
 ### 5. Sanitise System Clipboard
 ```bash
