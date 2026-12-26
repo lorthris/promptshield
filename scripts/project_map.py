@@ -120,6 +120,8 @@ def _load(name, path):
     if module is not None and getattr(module, "__file__", None) == str(path):
         return module
     spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise LauncherError(f"cannot import the engine file: {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     try:
