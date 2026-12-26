@@ -821,6 +821,7 @@ class TestCLI(unittest.TestCase):
             "README.md",
             "LAUNCH_KIT.md",
             "distribution/gumroad/pro.html",
+            "distribution/gumroad/suite.html",
             "docs/index.html",
             "web/index.html",
         )

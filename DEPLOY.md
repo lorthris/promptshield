@@ -29,10 +29,9 @@ Three products are published on Gumroad. The code `LAUNCH20` takes 20 percent of
 | Guard | [promptshield-guard](https://lorthris.gumroad.com/l/promptshield-guard) | $19 USD |
 | Suite | [promptshield-suite](https://lorthris.gumroad.com/l/promptshield-suite) | $29 USD |
 
-After a release, build the archive and put it in the shop. The texts are in `distribution/gumroad/`. Without `--apply` the second command only shows what the shop holds.
+After a release, put it in the shop with the command below. It builds the archive and takes the texts from `distribution/gumroad/`. Without `--apply` it only shows what the shop holds. It names a Receipt tab with an old file name; change that text by hand on Gumroad, because the CLI cannot.
 
 ```bash
-python distribution/dist_package.py
 python distribution/gumroad/publish.py --apply
 ```
 

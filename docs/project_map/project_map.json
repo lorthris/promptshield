@@ -22,7 +22,7 @@
 },
 {
 "allow_empty":false,
-"count":7,
+"count":8,
 "exclude":[],
 "id":"catalogue.tests",
 "include":[],
@@ -34,6 +34,7 @@
 "tests/test_clipboard.py",
 "tests/test_detector.py",
 "tests/test_guard.py",
+"tests/test_publish.py",
 "tests/test_redactor.py",
 "tests/test_release.py"
 ],
@@ -85,7 +86,7 @@
 },
 {
 "allow_empty":false,
-"count":3,
+"count":7,
 "exclude":[],
 "id":"catalogue.distribution",
 "include":[],
@@ -94,7 +95,11 @@
 "paths":[
 "distribution/cover.jpg",
 "distribution/dist_package.py",
-"distribution/gumroad/CUSTOMER_GUIDE.md"
+"distribution/gumroad/CUSTOMER_GUIDE.md",
+"distribution/gumroad/guard.html",
+"distribution/gumroad/pro.html",
+"distribution/gumroad/publish.py",
+"distribution/gumroad/suite.html"
 ],
 "pattern":"distribution/",
 "purpose":"Find commercial package and distribution material."
@@ -103,20 +108,20 @@
 "conditional_artifacts":[],
 "coverage":{
 "access_counts":{
-"content":65,
+"content":70,
 "metadata":1
 },
-"path_count":66,
+"path_count":71,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
 "documentation":15,
 "generated":5,
-"source":42,
-"test":6
+"source":46,
+"test":7
 },
 "tracking_counts":{
 "intended":1,
-"tracked":65
+"tracked":70
 }
 },
 "domain_relationships":[
@@ -274,6 +279,10 @@
 "distribution/cover.jpg":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "distribution/dist_package.py":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "distribution/gumroad/CUSTOMER_GUIDE.md":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["documentation"],"tracking":"tracked"},
+"distribution/gumroad/guard.html":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"distribution/gumroad/pro.html":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"distribution/gumroad/publish.py":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
+"distribution/gumroad/suite.html":{"access":"content","kind":"file","owner":"delivery.release","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.5"},"roles":["source"],"tracking":"tracked"},
 "docs/.nojekyll":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.19"},"roles":["source"],"tracking":"tracked"},
 "docs/app.js":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.web.public.41"},"roles":["source"],"tracking":"tracked"},
 "docs/australian-tfn-compliance-ai.html":{"access":"content","kind":"file","owner":"project.docs","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.21"},"roles":["source"],"tracking":"tracked"},
@@ -309,6 +318,7 @@
 "tests/test_clipboard.py":{"access":"content","kind":"file","owner":"quality.tests.interface_cli-interface_clipboard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.interface_cli-interface_clipboard.50"},"roles":["test"],"tracking":"tracked"},
 "tests/test_detector.py":{"access":"content","kind":"file","owner":"quality.tests.engine_detector","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_detector.46"},"roles":["test"],"tracking":"tracked"},
 "tests/test_guard.py":{"access":"content","kind":"file","owner":"quality.tests.engine_guard","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_guard.47"},"roles":["test"],"tracking":"tracked"},
+"tests/test_publish.py":{"access":"content","kind":"file","owner":"quality.tests","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.3"},"roles":["test"],"tracking":"tracked"},
 "tests/test_redactor.py":{"access":"content","kind":"file","owner":"quality.tests.engine_redactor","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"owner.quality.tests.engine_redactor.48"},"roles":["test"],"tracking":"tracked"},
 "tests/test_release.py":{"access":"content","kind":"file","owner":"quality.tests","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.3"},"roles":["test"],"tracking":"tracked"},
 "web/app.js":{"access":"content","kind":"file","owner":"web.public","policy":{"basis":"authored inventory rule","index_excluded":false,"inventory_excluded":false,"rule":"inventory.4"},"roles":["source"],"tracking":"tracked"},
@@ -342,6 +352,10 @@
 "distribution/cover.jpg":"delivery.release",
 "distribution/dist_package.py":"delivery.release",
 "distribution/gumroad/CUSTOMER_GUIDE.md":"delivery.release",
+"distribution/gumroad/guard.html":"delivery.release",
+"distribution/gumroad/pro.html":"delivery.release",
+"distribution/gumroad/publish.py":"delivery.release",
+"distribution/gumroad/suite.html":"delivery.release",
 "docs/.nojekyll":"project.docs",
 "docs/app.js":"web.public",
 "docs/australian-tfn-compliance-ai.html":"project.docs",
@@ -376,6 +390,7 @@
 "tests/test_clipboard.py":"quality.tests.interface_cli-interface_clipboard",
 "tests/test_detector.py":"quality.tests.engine_detector",
 "tests/test_guard.py":"quality.tests.engine_guard",
+"tests/test_publish.py":"quality.tests",
 "tests/test_redactor.py":"quality.tests.engine_redactor",
 "tests/test_release.py":"quality.tests",
 "web/app.js":"web.public",
@@ -386,7 +401,7 @@
 "metadata":{
 "generated_by":"scripts/project_map.py",
 "generation_command":"python scripts/project_map.py build",
-"inventory_path_sha256":"903c6cd7789f29c9355c46ba982766b51f1bd2768f29f82e7db5ae163532bb2c",
+"inventory_path_sha256":"d74f2acd9dd7a5ba2a5e2f1f01150131ea5470ba25079ff7951b5eec4ad81270",
 "output_format":1,
 "source_sha256":"c0a582f607e1724916e287ce4cfe8b4382160e5bbcd15d59f900197c034aaae4"
 },
@@ -447,16 +462,16 @@
 "confidence":null,
 "coverage":{
 "access_counts":{
-"content":3
+"content":7
 },
-"path_count":3,
+"path_count":7,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
 "documentation":1,
-"source":2
+"source":6
 },
 "tracking_counts":{
-"tracked":3
+"tracked":7
 }
 },
 "domain":"domain.delivery",
@@ -471,7 +486,7 @@
 "incoming_relationships":[
 "relation.11"
 ],
-"inventory_count":3,
+"inventory_count":7,
 "lifecycle":{
 "governance":"not_applicable",
 "implementation":"implemented",
@@ -1074,16 +1089,16 @@
 "confidence":null,
 "coverage":{
 "access_counts":{
-"content":2
+"content":3
 },
-"path_count":2,
+"path_count":3,
 "provenance":"derived from inventory.manifest; no test execution claim",
 "role_counts":{
 "source":1,
-"test":1
+"test":2
 },
 "tracking_counts":{
-"tracked":2
+"tracked":3
 }
 },
 "domain":"domain.operations",
@@ -1098,7 +1113,7 @@
 "incoming_relationships":[
 "relation.4"
 ],
-"inventory_count":2,
+"inventory_count":3,
 "lifecycle":{
 "governance":"not_applicable",
 "implementation":"implemented",
@@ -1970,9 +1985,9 @@
 "by_type":{
 "component":19
 },
-"inventory_paths":65,
+"inventory_paths":70,
 "legacy_paths":0,
-"mapped_nonlegacy_paths":65,
+"mapped_nonlegacy_paths":70,
 "nodes":19,
 "relationships":30
 },

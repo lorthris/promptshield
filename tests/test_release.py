@@ -37,7 +37,7 @@ class TestRelease(unittest.TestCase):
             archive = script["build_distribution"]()
             self.assertEqual(archive.name, f"PromptShield-v{__version__}.zip")
             first = archive.read_bytes()
-            os.utime(copy / "README.md", (1e9, 1e9))
+            os.utime(copy / "promptshield" / "cli.py", (1e9, 1e9))
             self.assertEqual(script["build_distribution"]().read_bytes(), first)
             with ZipFile(archive) as package:
                 names = set(package.namelist())
@@ -66,7 +66,7 @@ class TestRelease(unittest.TestCase):
         )
         patterns = ("*.md", "*.html", "*.yml", "*.yaml", "*.toml", "docs/*.html", "docs/*.js")
         patterns += ("web/*.html", "web/*.js", "articles/*.md", "distribution/**/*.md")
-        patterns += ("distribution/**/*.html", "distribution/*.py")
+        patterns += ("distribution/**/*.html", "distribution/**/*.py")
         for path in (p for pattern in patterns for p in ROOT.glob(pattern)):
             with self.subTest(document=path.relative_to(ROOT).as_posix()):
                 self.assertEqual(banned.findall(unquote(path.read_text(encoding="utf-8"))), [])

@@ -102,7 +102,7 @@ The hook calls the `promptshield` command, so install the package first; without
 ### E. Offline Browser Sandbox:
 Open `web/index.html` in any modern web browser. No internet connection or server required.
 """
-    (staging_dir / "QUICKSTART.md").write_text(quickstart_content, encoding="utf-8")
+    (staging_dir / "QUICKSTART.md").write_bytes(quickstart_content.encode("utf-8"))
 
     # Create setup.py for pip install
     setup_content = f"""from setuptools import setup, find_packages
@@ -123,13 +123,14 @@ setup(
     python_requires=">=3.8",
 )
 """
-    (staging_dir / "setup.py").write_text(setup_content, encoding="utf-8")
+    (staging_dir / "setup.py").write_bytes(setup_content.encode("utf-8"))
 
     # A fixed order, date and mode give the same bytes for the same files, so that
     # gumroad/publish.py can tell by the digest whether the shop already holds this archive.
     zip_path = dist_output / f"PromptShield-v{version}.zip"
     with zipfile.ZipFile(zip_path, "w") as zipf:
-        for file_path in sorted(path for path in staging_dir.rglob("*") if path.is_file()):
+        files = (path for path in staging_dir.rglob("*") if path.is_file())
+        for file_path in sorted(files, key=lambda path: path.as_posix()):
             entry = zipfile.ZipInfo(file_path.relative_to(dist_output).as_posix())
             entry.create_system = 3
             entry.external_attr = 0o644 << 16
@@ -137,7 +138,6 @@ setup(
 
     size_kb = zip_path.stat().st_size / 1024
     print(f"[PromptShield] Package created: {zip_path} ({size_kb:.1f} KB)")
-    print("[PromptShield] Next: python distribution/gumroad/publish.py")
     return zip_path
 
 

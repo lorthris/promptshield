@@ -47,9 +47,9 @@ All entry points in their authored order.
 
 - Components: 19
 - Directed relationships: 30
-- Complete manifest paths: 66 (all Git tracked paths and intended map outputs)
-- Content ownership projection paths: 65
-- Non-legacy content ownership projection paths: 65
+- Complete manifest paths: 71 (all Git tracked paths and intended map outputs)
+- Content ownership projection paths: 70
+- Non-legacy content ownership projection paths: 70
 - Legacy paths with one semantic owner and exact metadata records: 0
 - Roadmap: P0 in progress
 - Rebuild: `python scripts/project_map.py build`
@@ -189,7 +189,7 @@ Include: none. Exclude: none.
 - [promptshield/guard.py](../../promptshield/guard.py)
 - [promptshield/redactor.py](../../promptshield/redactor.py)
 
-### Engine and interface tests (7)
+### Engine and interface tests (8)
 
 Find the unit tests for each local component. Primary pattern: `tests/`.
 Include: none. Exclude: none.
@@ -199,6 +199,7 @@ Include: none. Exclude: none.
 - [tests/test_clipboard.py](../../tests/test_clipboard.py)
 - [tests/test_detector.py](../../tests/test_detector.py)
 - [tests/test_guard.py](../../tests/test_guard.py)
+- [tests/test_publish.py](../../tests/test_publish.py)
 - [tests/test_redactor.py](../../tests/test_redactor.py)
 - [tests/test_release.py](../../tests/test_release.py)
 
@@ -231,7 +232,7 @@ Include: none. Exclude: none.
 - [docs/sitemap.xml](../../docs/sitemap.xml)
 - [docs/style.css](../../docs/style.css)
 
-### Distribution files (3)
+### Distribution files (7)
 
 Find commercial package and distribution material. Primary pattern: `distribution/`.
 Include: none. Exclude: none.
@@ -239,6 +240,10 @@ Include: none. Exclude: none.
 - [distribution/cover.jpg](../../distribution/cover.jpg)
 - [distribution/dist_package.py](../../distribution/dist_package.py)
 - [distribution/gumroad/CUSTOMER_GUIDE.md](../../distribution/gumroad/CUSTOMER_GUIDE.md)
+- [distribution/gumroad/guard.html](../../distribution/gumroad/guard.html)
+- [distribution/gumroad/pro.html](../../distribution/gumroad/pro.html)
+- [distribution/gumroad/publish.py](../../distribution/gumroad/publish.py)
+- [distribution/gumroad/suite.html](../../distribution/gumroad/suite.html)
 
 ## Directed relationship vocabulary
 
@@ -375,7 +380,7 @@ Complete manifest ownership per component, collapsed to the first two
 directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 
 - `delivery.content` (3): articles/ (3)
-- `delivery.release` (3): distribution/ (2), distribution/gumroad/ (1)
+- `delivery.release` (7): distribution/ (2), distribution/gumroad/ (5)
 - `engine.detector` (1): promptshield/ (1)
 - `engine.guard` (1): promptshield/ (1)
 - `engine.redactor` (2): promptshield/ (2)
@@ -386,7 +391,7 @@ directory levels. Exact file metadata and ownership are in `inventory.manifest`.
 - `interface.integrations` (2): (repository root) (2)
 - `project.boundary` (10): (repository root) (10)
 - `project.docs` (16): (repository root) (10), docs/ (6)
-- `quality.tests` (2): tests/ (2)
+- `quality.tests` (3): tests/ (3)
 - `quality.tests.engine_detector` (1): tests/ (1)
 - `quality.tests.engine_guard` (1): tests/ (1)
 - `quality.tests.engine_redactor` (1): tests/ (1)
