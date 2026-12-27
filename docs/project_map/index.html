@@ -2069,7 +2069,7 @@ footer p {
 "metadata":{
 "generated_by":"scripts/project_map.py",
 "generation_command":"python scripts/project_map.py build",
-"output_format":1,
+"output_format":2,
 "source_sha256":"c0a582f607e1724916e287ce4cfe8b4382160e5bbcd15d59f900197c034aaae4",
 "inventory_path_sha256":"d74f2acd9dd7a5ba2a5e2f1f01150131ea5470ba25079ff7951b5eec4ad81270"
 },
@@ -5400,14 +5400,25 @@ footer p {
     state.node = nodesById.has(requestedNode) ? requestedNode : "";
     const requestedWorkflow = parameters.get("workflow") || "";
     state.workflow = workflowsById.has(requestedWorkflow) ? requestedWorkflow : "";
-    state.path = parameters.get("path") || "";
     state.fileOwner = nodesById.has(parameters.get("owner")) ? parameters.get("owner") : "";
+    setRepositoryPath(parameters.get("path") || "");
     state.search = parameters.get("q") || "";
     state.dependencyDepth = parameters.get("depth") === "2" ? 2 : 1;
     Object.keys(state.filters).forEach((key) => {
       const value = parameters.get(key) || "";
       state.filters[key] = filterOptions[key].has(value) ? value : "";
     });
+  }
+
+  function pathOwner(path) {
+    const term = path.trim().replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "").toLocaleLowerCase("en-AU");
+    return term.startsWith("owner:") ? term.slice(6) : "";
+  }
+
+  // An `owner:` path replaces the owner filter, which the file list would otherwise prefer.
+  function setRepositoryPath(path) {
+    state.path = path;
+    if (pathOwner(path)) state.fileOwner = "";
   }
 
   function serialiseState() {
@@ -6106,6 +6117,7 @@ footer p {
     open.addEventListener("click", () => {
       state.view = "repository";
       state.path = path;
+      if (state.fileOwner !== record.owner) state.fileOwner = "";
       invalidateViews();
       pushHash();
       render();
@@ -6189,7 +6201,7 @@ footer p {
     resolvePathLookup(state.path);
     const visible = new Set(visibleNodes().map((node) => node.id));
     const rawTerm = state.path.trim().replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "").toLocaleLowerCase("en-AU");
-    const ownerTerm = rawTerm.startsWith("owner:") ? rawTerm.slice(6) : "";
+    const ownerTerm = pathOwner(state.path);
     const term = ownerTerm ? "" : rawTerm;
     const selectedOwner = state.fileOwner || state.inventoryOwner || "";
     const controls = element("div", { className: "file-controls" });
@@ -6204,7 +6216,7 @@ footer p {
         repositoryFilters[key] = select.value;
         if (key === "owner") {
           state.fileOwner = select.value;
-          if (state.path.startsWith("owner:")) state.path = "";
+          if (pathOwner(state.path)) state.path = "";
         }
         repositoryPageNumber = 0;
         dirtyViews.add("repository");
@@ -7085,7 +7097,8 @@ footer p {
     });
     files.addEventListener("click", () => {
       state.view = "repository";
-      state.path = "owner:" + node.id;
+      setRepositoryPath("owner:" + node.id);
+      repositoryPageNumber = 0;
       state.search = "";
       invalidateViews();
       pushHash();
@@ -7143,7 +7156,8 @@ footer p {
       const browse = element("button", {type: "button", text: "Browse all owned paths"});
       browse.addEventListener("click", () => {
         state.view = "repository";
-        state.path = "owner:" + node.id;
+        setRepositoryPath("owner:" + node.id);
+        repositoryPageNumber = 0;
         state.search = "";
         invalidateViews();
         pushHash();
@@ -7324,7 +7338,7 @@ footer p {
     elements["path-lookup-form"].addEventListener("submit", (event) => {
       event.preventDefault();
       window.clearTimeout(pathTimer);
-      state.path = elements["path-lookup"].value;
+      setRepositoryPath(elements["path-lookup"].value);
       replaceHash();
       repositoryPageNumber = 0;
       dirtyViews.add("repository");
@@ -7334,7 +7348,7 @@ footer p {
       window.clearTimeout(pathTimer);
       const value = event.target.value;
       pathTimer = window.setTimeout(() => {
-        state.path = value;
+        setRepositoryPath(value);
         replaceHash();
         repositoryPageNumber = 0;
       dirtyViews.add("repository");
