@@ -29,7 +29,7 @@ Three products are published on Gumroad. The code `LAUNCH20` takes 20 percent of
 | Guard | [promptshield-guard](https://lorthris.gumroad.com/l/promptshield-guard) | $19 USD |
 | Suite | [promptshield-suite](https://lorthris.gumroad.com/l/promptshield-suite) | $29 USD |
 
-After a release, put it in the shop with the command below. It builds the archive and takes the texts from `distribution/gumroad/`. Without `--apply` it only shows what the shop holds. It names a Receipt tab with an old file name; change that text by hand on Gumroad, because the CLI cannot.
+After a release, put it in the shop with the command below. It needs the `gumroad` CLI on `PATH` and its token in the environment variable `GUMROAD_ACCESS_TOKEN`. [AGENTS.md](AGENTS.md) shows how to supply the token. The command builds the archive and takes the texts from `distribution/gumroad/`. Without `--apply` it only shows what the shop holds. It names a Receipt tab with an old file name; change that text by hand on Gumroad, because the CLI cannot.
 
 ```bash
 python distribution/gumroad/publish.py --apply
