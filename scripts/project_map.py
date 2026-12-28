@@ -24,6 +24,8 @@ INSTALLED_TREE = ".claude/tools/project-map"
 _engine = None
 # What reading a damaged or hand-edited copy can raise.
 _DAMAGE = (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError)
+# Path.home() raises RuntimeError where it finds no home directory.
+_NOT_INSTALLED = (OSError, RuntimeError)
 
 
 class LauncherError(RuntimeError):
@@ -70,18 +72,39 @@ def _verify_copy(folder):
             raise ValueError(f"unlisted files: {', '.join(unlisted)}")
     except _DAMAGE as exc:
         raise LauncherError(f"the engine copy in {folder} is damaged: {exc}") from exc
+    return listed
+
+
+def _installed_twin(listed):
+    """Return the installed engine's folder if it holds the listed engine files, else None."""
+    # A list without the engine would leave nothing to compare for the file that runs.
+    if ENGINE_NAME not in listed:
+        return None
+    try:
+        folder = Path.home() / INSTALLED_TREE
+        same = all(
+            hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
+            for name, digest in listed.items()
+            if not name.startswith(".git")  # only a copy has Git's own files
+        )
+    except _NOT_INSTALLED:
+        return None
+    return folder if same else None
 
 
 def find_engine(root, map_dir):
-    """Return the engine's project_map.py. A named or copied engine never falls back."""
+    """Return the engine's project_map.py.
+
+    A named engine never falls back. A copy must verify; the installed engine then runs
+    in its place if it holds the same files, because its bytecode is stored.
+    """
     override = os.environ.get("PROJECT_MAP_ENGINE")
     copy = root / map_dir / COPY_NAME
     own = root / OWN_TREE / ENGINE_NAME
     if override:
         engine = Path(override).expanduser()
     elif os.path.lexists(copy):
-        _verify_copy(copy)
-        engine = copy / ENGINE_NAME
+        engine = (_installed_twin(_verify_copy(copy)) or copy) / ENGINE_NAME
     elif own.is_file():
         engine = own
     else:
